@@ -487,7 +487,6 @@ These plots offer us a way to directly compare prison locations and population (
 It is worth noting that Hispanic people are not counted in nonwhite, since this data comes from the census and they are not listed as a race. If they were, the choropleth map may look very different.
 
 
-
 ## How to understand these results
 
 As discussed above, there seems to be a correlation between the population of nonwhite people and prison location. However, we cannot determine race as direct factor in prison locations from this visualization alone, but it matches with prior research, like Eason's work (-@eason2010mapping). 
