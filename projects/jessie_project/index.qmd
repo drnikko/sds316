@@ -161,7 +161,7 @@ It is pretty surprising to me that Florida has the most public prisons despite T
 
 I hoped to examine whether or not Florida's nonwhite demographics match with its prison locations. To do that, I first needed to visualize the demographics
 
-Because of the magnitude of Florida's county demographics, I thought that a choropleth map would be best suited to comparing and contrasting non-white population density in each county.
+Because of the magnitude of Florida's county demographics, I thought that a choropleth map would be best suited to comparing and contrasting non-white population density in each county, where the darker colors have more nonwhite people.
 
 ```{python}
 #| echo: false
@@ -392,7 +392,7 @@ fig3.show()
 
 ```
 
-Looking at the map, I saw that there are places where prisons are clumped together closely and I wondered if total population was a contributing factor, so I made a choropleth map for total population density.
+Looking at the map, I saw that there are places where prisons are clumped together closely and I wondered if total population was a contributing factor, so I made a choropleth map for total population density. Here, the darker colors also symbolize a higher density.
 
 ```{python}
 #| echo: false
