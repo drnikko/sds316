@@ -1,0 +1,263 @@
+---
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.5in
+      y: 0.45in
+    fontsize: 9.5pt
+---
+
+```{=typst}
+#set text(size: 9.2pt, fill: rgb("#1e293b"))
+#set par(leading: 0.52em, justify: false)
+
+// High-contrast, grayscale-safe palette
+#let navy = rgb("#0f172a")
+#let slate = rgb("#334155")
+#let muted = rgb("#64748b")
+#let border = rgb("#cbd5e1")
+#let tint = rgb("#f8fafc")
+#let accent-bg = rgb("#f1f5f9")
+
+// Vector checkbox (avoids missing-glyph issues across system fonts)
+#let chk = box(
+  width: 8.5pt,
+  height: 8.5pt,
+  stroke: 0.85pt + slate,
+  radius: 1pt,
+  baseline: 1.5pt,
+)
+
+// Ruled handwriting lines for Part 2
+#let writing-lines(count) = {
+  for i in range(count) {
+    v(15.5pt)
+    line(length: 100%, stroke: 0.55pt + rgb("#94a3b8"))
+  }
+}
+
+// Rubric cell with aligned checkbox and compact behavioral cue
+#let rubric-cell(desc) = {
+  grid(
+    columns: (12pt, 1fr),
+    column-gutter: 4pt,
+    align: (left + top, left + top),
+    [#v(1pt)#chk],
+    [
+      #set par(leading: 0.44em)
+      #text(size: 8.2pt)[#desc]
+    ],
+  )
+}
+
+// ---------------------------------------------------------------------------
+// HEADER BANNER
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: navy,
+  inset: (x: 10pt, y: 7pt),
+  radius: 3pt,
+)[
+  #grid(
+    columns: (1fr, auto),
+    align: (left + horizon, right + horizon),
+    [
+      #text(fill: white, weight: "bold", size: 11.5pt)[
+        SDS 316 — RESEARCH PROJECT PEER EVALUATION
+      ]
+    ],
+    [
+      #text(fill: rgb("#cbd5e1"), size: 8.2pt, weight: "medium")[
+        Stage 3.5 Presentations
+      ]
+    ],
+  )
+]
+
+#v(5pt)
+
+// ---------------------------------------------------------------------------
+// METADATA FIELDS
+// ---------------------------------------------------------------------------
+#table(
+  columns: (1.35fr, 1.1fr),
+  stroke: 0.6pt + border,
+  inset: (x: 7pt, y: 5.5pt),
+  fill: tint,
+  [
+    #text(size: 7.5pt, weight: "bold", fill: muted)[PRESENTER:]
+    #v(6pt)
+  ],
+  [
+    #text(size: 7.5pt, weight: "bold", fill: muted)[RESEARCH CLUSTER:]
+    #v(6pt)
+  ],
+  [
+    #text(size: 7.5pt, weight: "bold", fill: muted)[PROJECT TOPIC:]
+    #v(6pt)
+  ],
+  [
+    #text(size: 7.5pt, weight: "bold", fill: muted)[YOUR NAME:]
+    #v(6pt)
+  ],
+)
+
+#v(8pt)
+
+// ---------------------------------------------------------------------------
+// PART 1: DURING THE PRESENTATION (SCANNABLE 5-7 MIN TALK RUBRIC)
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: accent-bg,
+  stroke: (left: 3pt + navy),
+  inset: (x: 8pt, y: 4.5pt),
+)[
+  #text(weight: "bold", size: 9.2pt, fill: navy)[
+    PART 1: DURING THE PRESENTATION
+  ]
+  #h(6pt)
+  #text(size: 8.2pt, fill: slate)[
+    (Check one box per row as you listen.)
+  ]
+]
+
+#v(4pt)
+
+#table(
+  columns: (1.05fr, 1.35fr, 1.35fr, 1.35fr, 0.36fr),
+  stroke: 0.6pt + border,
+  inset: (x: 5.5pt, y: 5.5pt),
+  align: (left + top, left + top, left + top, left + top, center + horizon),
+  fill: (x, y) => {
+    if y == 0 { slate }
+    else if calc.odd(y) { white }
+    else { tint }
+  },
+  // Header Row
+  [#text(fill: white, weight: "bold", size: 8.2pt)[Criterion]],
+  [#text(fill: white, weight: "bold", size: 8.2pt)[Emerging]],
+  [#text(fill: white, weight: "bold", size: 8.2pt)[Competent]],
+  [#text(fill: white, weight: "bold", size: 8.2pt)[Exemplary]],
+  [#text(fill: white, weight: "bold", size: 8.2pt)[N/A]],
+
+  // Row 1
+  [
+    #text(weight: "bold", size: 8.4pt, fill: navy)[1. Question & Context]\
+    #text(size: 7.3pt, fill: muted)[Inquiry, dataset & domain stakes]
+  ],
+  [#rubric-cell[Research question or dataset is unclear.]],
+  [#rubric-cell[States question and data; minor context gaps.]],
+  [#rubric-cell[Compelling question grounded in clear data context.]],
+  [#chk],
+
+  // Row 2
+  [
+    #text(weight: "bold", size: 8.4pt, fill: navy)[2. Use of Evidence]\
+    #text(size: 7.3pt, fill: muted)[Analysis, methods & skepticism]
+  ],
+  [#rubric-cell[Thin analysis or claims unsupported by data.]],
+  [#rubric-cell[Sound basic analysis; limited data critique.]],
+  [#rubric-cell[Rigorous evidence; questions what data shows.]],
+  [#chk],
+
+  // Row 3
+  [
+    #text(weight: "bold", size: 8.4pt, fill: navy)[3. Data Visualizations]\
+    #text(size: 7.3pt, fill: muted)[Chart design & readability]
+  ],
+  [#rubric-cell[Cluttered, misleading, or hard-to-read plots.]],
+  [#rubric-cell[Clear charts; minor label or encoding clutter.]],
+  [#rubric-cell[Purposeful visuals that reveal patterns quickly.]],
+  [#chk],
+
+  // Row 4
+  [
+    #text(weight: "bold", size: 8.4pt, fill: navy)[4. Clear Narrative]\
+    #text(size: 7.3pt, fill: muted)[Story arc & key takeaways]
+  ],
+  [#rubric-cell[Disconnected outputs without a clear story.]],
+  [#rubric-cell[Logical flow; takeaways need sharpening.]],
+  [#rubric-cell[Cohesive data story with memorable takeaways.]],
+  [#chk],
+
+  // Row 5
+  [
+    #text(weight: "bold", size: 8.4pt, fill: navy)[5. Delivery & Pacing]\
+    #text(size: 7.3pt, fill: muted)[Clarity & 5–7 minute timing]
+  ],
+  [#rubric-cell[Reads slides verbatim or rushes/runs over time.]],
+  [#rubric-cell[Steady pace; occasional slide reliance.]],
+  [#rubric-cell[Engaging, well-paced talk; slides support speech.]],
+  [#chk],
+)
+
+#v(9pt)
+
+// ---------------------------------------------------------------------------
+// PART 2: 5-MINUTE POST-TALK REFLECTION
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: accent-bg,
+  stroke: (left: 3pt + navy),
+  inset: (x: 8pt, y: 4.5pt),
+)[
+  #text(weight: "bold", size: 9.2pt, fill: navy)[
+    PART 2: 5-MINUTE POST-TALK REFLECTION
+  ]
+  #h(6pt)
+  #text(size: 8.2pt, fill: slate)[
+    (Used by the presenter to refine their Stage 4 final report—be specific.)
+  ]
+]
+
+#v(5pt)
+
+#block(
+  width: 100%,
+  stroke: 0.6pt + border,
+  inset: (x: 8pt, y: 7pt),
+  radius: 2pt,
+)[
+  #text(weight: "bold", size: 8.5pt, fill: navy)[1. Analytical or Visual Strength (Keep): ]
+  #text(size: 8.4pt, style: "italic", fill: slate)[
+    One finding, chart, or narrative choice that made this data story effective was...
+  ]
+  #writing-lines(2)
+
+  #v(8pt)
+
+  #text(weight: "bold", size: 8.5pt, fill: navy)[2. Refinement for Stage 4 Final Report (Grow): ]
+  #text(size: 8.4pt, style: "italic", fill: slate)[
+    One methodological question, limitation, or chart revision to address before final submission is...
+  ]
+  #writing-lines(2)
+
+  #v(8pt)
+
+  #text(weight: "bold", size: 8.5pt, fill: navy)[3. Question for Q&A (Ask): ]
+  #text(size: 8.4pt, style: "italic", fill: slate)[
+    One concrete question I want to ask about their dataset, analysis, or interpretation is...
+  ]
+  #writing-lines(2)
+]
+
+#v(6pt)
+
+// ---------------------------------------------------------------------------
+// FOOTER
+// ---------------------------------------------------------------------------
+#grid(
+  columns: (1fr, auto),
+  align: (left, right),
+  [#text(size: 7.5pt, fill: muted)[
+    *Logistics:* Turn in before the next presenter starts (counts toward Stage 3.5 feedback credit).
+  ]],
+  [#text(size: 7.5pt, fill: muted)[
+    Feedback is shared anonymously with presenters.
+  ]],
+)
+```

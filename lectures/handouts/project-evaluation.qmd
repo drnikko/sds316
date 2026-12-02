@@ -1,0 +1,268 @@
+---
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.5in
+      y: 0.42in
+    fontsize: 9.5pt
+---
+
+```{=typst}
+#set text(size: 9.1pt, fill: rgb("#1e293b"))
+#set par(leading: 0.5em, justify: false)
+
+// High-contrast, grayscale-safe palette
+#let navy = rgb("#0f172a")
+#let slate = rgb("#334155")
+#let muted = rgb("#64748b")
+#let border = rgb("#cbd5e1")
+#let tint = rgb("#f8fafc")
+#let accent-bg = rgb("#f1f5f9")
+
+// Vector checkbox (avoids missing-glyph issues across system fonts)
+#let chk = box(
+  width: 8.5pt,
+  height: 8.5pt,
+  stroke: 0.85pt + slate,
+  radius: 1pt,
+  baseline: 1.5pt,
+)
+
+// Ruled handwriting lines for Part 2
+#let writing-lines(count) = {
+  for i in range(count) {
+    v(14.5pt)
+    line(length: 100%, stroke: 0.55pt + rgb("#94a3b8"))
+  }
+}
+
+// Rubric cell with aligned checkbox and compact behavioral cue
+#let rubric-cell(desc) = {
+  grid(
+    columns: (12pt, 1fr),
+    column-gutter: 4pt,
+    align: (left + top, left + top),
+    [#v(1pt)#chk],
+    [
+      #set par(leading: 0.43em)
+      #text(size: 8.0pt)[#desc]
+    ],
+  )
+}
+
+// ---------------------------------------------------------------------------
+// HEADER BANNER
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: navy,
+  inset: (x: 10pt, y: 6.5pt),
+  radius: 3pt,
+)[
+  #grid(
+    columns: (1fr, auto),
+    align: (left + horizon, right + horizon),
+    [
+      #text(fill: white, weight: "bold", size: 11.2pt)[
+        SDS 316 — PEER CODE & PROJECT REVIEW
+      ]
+    ],
+    [
+      #text(fill: rgb("#cbd5e1"), size: 8.1pt, weight: "medium")[
+        Stage 4 Pre-Submission Review
+      ]
+    ],
+  )
+]
+
+#v(5pt)
+
+// ---------------------------------------------------------------------------
+// METADATA FIELDS
+// ---------------------------------------------------------------------------
+#table(
+  columns: (1.35fr, 1.1fr),
+  stroke: 0.6pt + border,
+  inset: (x: 7pt, y: 5pt),
+  fill: tint,
+  [
+    #text(size: 7.4pt, weight: "bold", fill: muted)[AUTHOR NAME:]
+    #v(5.5pt)
+  ],
+  [
+    #text(size: 7.4pt, weight: "bold", fill: muted)[PROJECT FOLDER]
+    #v(5.5pt)
+  ],
+  [
+    #text(size: 7.4pt, weight: "bold", fill: muted)[PROJECT TITLE:]
+    #v(5.5pt)
+  ],
+  [
+    #text(size: 7.4pt, weight: "bold", fill: muted)[YOUR NAME:]
+    #v(5.5pt)
+  ],
+)
+
+#v(7pt)
+
+// ---------------------------------------------------------------------------
+// PART 1: RENDERED PROJECT & REPO DIAGNOSTIC
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: accent-bg,
+  stroke: (left: 3pt + navy),
+  inset: (x: 8pt, y: 4pt),
+)[
+  #text(weight: "bold", size: 9.0pt, fill: navy)[
+    PART 1: PROJECT & CODE PRESENTATION CHECK
+  ]
+  #h(6pt)
+  #text(size: 8.0pt, fill: slate)[
+    (Inspect both the rendered webpage and the underlying `.qmd` / repo files.)
+  ]
+]
+
+#v(4pt)
+
+#table(
+  columns: (1.08fr, 1.34fr, 1.34fr, 1.34fr, 0.36fr),
+  stroke: 0.6pt + border,
+  inset: (x: 5.5pt, y: 5pt),
+  align: (left + top, left + top, left + top, left + top, center + horizon),
+  fill: (x, y) => {
+    if y == 0 { slate }
+    else if calc.odd(y) { white }
+    else { tint }
+  },
+  // Header Row
+  [#text(fill: white, weight: "bold", size: 8.1pt)[Dimension]],
+  [#text(fill: white, weight: "bold", size: 8.1pt)[Emerging]],
+  [#text(fill: white, weight: "bold", size: 8.1pt)[Competent]],
+  [#text(fill: white, weight: "bold", size: 8.1pt)[Exemplary]],
+  [#text(fill: white, weight: "bold", size: 8.1pt)[N/A]],
+
+  // Row 1
+  [
+    #text(weight: "bold", size: 8.3pt, fill: navy)[1. Site & Repo Tidiness]\
+    #text(size: 7.2pt, fill: muted)[YAML, slugs, links & output hygiene]
+  ],
+  [#rubric-cell[Template leftovers, broken links, or raw warnings shown.]],
+  [#rubric-cell[Page builds cleanly; minor tag, slug, or clutter issues.]],
+  [#rubric-cell[Clean slug/YAML, zero placeholders, all of the output seems intentional.]],
+  [#chk],
+
+  // Row 2
+  [
+    #text(weight: "bold", size: 8.3pt, fill: navy)[2. Structure & Headings]\
+    #text(size: 7.2pt, fill: muted)[Hierarchy, flow & scannability]
+  ],
+  [#rubric-cell[Wall of text/code or generic "Stage 2 / Q1" headers.]],
+  [#rubric-cell[Logical sections; some headings feel mechanical.]],
+  [#rubric-cell[Story-driven headings guide reader from question to takeaway.]],
+  [#chk],
+
+  // Row 3
+  [
+    #text(weight: "bold", size: 8.3pt, fill: navy)[3. Writing & Synthesis]\
+    #text(size: 7.2pt, fill: muted)[Clarity, context & interpretation]
+  ],
+  [#rubric-cell[Includes graphics/diagrams without explaining what they show.]],
+  [#rubric-cell[Clear prose; occasional jargon or weak interpretation.]],
+  [#rubric-cell[Very clear writing connects data, citations, and limitations.]],
+  [#chk],
+
+  // Row 4
+  [
+    #text(weight: "bold", size: 8.3pt, fill: navy)[4. Charts & Visuals]\
+    #text(size: 7.2pt, fill: muted)[Titles, encodings & readability]
+  ],
+  [#rubric-cell[Raw variable names, missing units, or clipped labels.]],
+  [#rubric-cell[Readable plots; titles or legends need sharpening.]],
+  [#rubric-cell[Self-explanatory titles, clear scales, clear visual story.]],
+  [#chk],
+
+  // Row 5
+  [
+    #text(weight: "bold", size: 8.3pt, fill: navy)[5. Code Readability]\
+    #text(size: 7.2pt, fill: muted)[Organization, naming & comments]
+  ],
+  [#rubric-cell[Monolithic chunks, cryptic names, or useless code.]],
+  [#rubric-cell[Followable code; sparse comments on key transforms.]],
+  [#rubric-cell[Someone without experience could understand mostly what this code does because of it's structure & clear comments]],
+  [#chk],
+)
+
+#v(7pt)
+
+// ---------------------------------------------------------------------------
+// PART 2: CONSTRUCTIVE REVIEW NOTES (PR-STYLE FEEDBACK)
+// ---------------------------------------------------------------------------
+#block(
+  width: 100%,
+  fill: accent-bg,
+  stroke: (left: 3pt + navy),
+  inset: (x: 8pt, y: 4pt),
+)[
+  #text(weight: "bold", size: 9.0pt, fill: navy)[
+    PART 2: CONSTRUCTIVE REVIEW NOTES
+  ]
+  #h(6pt)
+  #text(size: 8.0pt, fill: slate)[
+    (Write like a helpful teammate reviewing a Pull Request before merge.)
+  ]
+]
+
+#v(3.5pt)
+
+// Micro-training bar for constructive feedback
+#block(
+  width: 100%,
+  fill: tint,
+  stroke: 0.6pt + border,
+  inset: (x: 8pt, y: 4pt),
+  radius: 2pt,
+)[
+  #text(size: 7.8pt, weight: "bold", fill: navy)[Review Formula: ]
+  #text(size: 7.8pt, fill: slate)[
+    *1. Pinpoint location* (section heading, chart title, or `.qmd` chunk) #h(3pt)+#h(3pt)
+    *2. Name reader impact* (what confused or helped you) #h(3pt)+#h(3pt)
+    *3. Suggest a concrete fix.*
+  ]
+]
+
+#v(4.5pt)
+
+#block(
+  width: 100%,
+  stroke: 0.6pt + border,
+  inset: (x: 8pt, y: 6pt),
+  radius: 2pt,
+)[
+  #text(weight: "bold", size: 8.4pt, fill: navy)[1. What's Great: ]
+  #text(size: 8.2pt, style: "italic", fill: slate)[
+    Name one _specific_ chart, section, or explanation that is especially effective and explain why:
+  ]
+  #writing-lines(2)
+
+  #v(6.5pt)
+
+  #text(weight: "bold", size: 8.4pt, fill: navy)[2. What needs work / is unclear: ]
+  #text(size: 8.2pt, style: "italic", fill: slate)[
+    Identify one section where a clearer heading, transition, or interpretation would strengthen the narrative:
+  ]
+  #writing-lines(2)
+
+  #v(6.5pt)
+
+  #text(weight: "bold", size: 8.4pt, fill: navy)[3. Charts/cleanup: ]
+  #text(size: 8.2pt, style: "italic", fill: slate)[
+    Name one specific graphic fix (title, labels, clutter) OR site cleanup item (YAML, leftover template text, warnings):
+  ]
+  #writing-lines(2)
+]
+
+#v(5pt)
+
+```
