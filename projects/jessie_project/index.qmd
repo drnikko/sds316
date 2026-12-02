@@ -10,9 +10,12 @@ bibliography: bibliography.bib
 ---
 
 ## Introduction
+
+There is research disproving our common myths about prisons, like the myth that prisons are built in rural, white areas. Research shows that overall not a lot of prisons were in rural areas Not a lot were built during the prison boom either. They did find, however, that prison towns are likely to receive more prisons, and if a town had similar demographics to a prison town–—that is, more black and brown people [@eason2010mapping]. There is also literature that examines prison distribution in California and has a section on the Prison Industrial Complex(PDI) that discusses why prisons were built [@davis2011prisons]. Let's examine how the prison data and the Florida demographics match up to their findings.
+
+
 My project is focusing on the location of prisons and the demographics of the areas around them. I have several hypotheses, which have guided my research. Perhaps prisons are built to exploit Black and Brown people and their labor—racism is the underlying cause of a lot of issues in the U.S. I am also interested to see if prisons are clustered together, or if they are spread apart in rural areas. Then, I wish to compare the locations of prisons to the demographics of the counties they are located in. 
 
-There is research disproving our common myths about prisons, like the myth that prisons are built in rural, white areas. Research shows that overall not a lot of prisons were in rural areas Not a lot were built during the prison boom either. They did find, however, that prison towns are likey to recieve more prisons, and if a town had similar demographics to a prison town–—that is, more black and brown people [@eason2010mapping]. There is also literature theat examines prison distrubtion in California and has a section on the Prison Industrial Complex(PDI) that discusses why prisons were built [@davis2011prisons]. Let's examine how the prison data and the Florida demographics match up to their findings.
 
 ::: callout-important
 ## There seems to be a slight correlation between poc-heavy counties and prison locations in Florida.
@@ -37,14 +40,15 @@ Dataset 1, `allprisons`, did not need any cleaning or wrangling.
 
 Dataset 2 and 3, the demographic data, did need to be cleaned. I transposed the data so that the race/ethnicities were the variables and that the cities/counties was its own column, not indexes. Once I decided to focus on counties, I made a separate column for the percent of POC in a county. 
 
-I also made a dataframe of fips codes for the florida counties, and filtered `allprisons` for just florida ones, then created a dataframe with all the needed prison name, longitute, and latitude neatly together.
+I also made a dataframe of fips codes for the florida counties, and filtered `allprisons` for just florida ones, then created a dataframe with all the needed prison name, longitude, and latitude neatly together.
 
 
 ### Exploratory Data Analysis
 
-Here is an exploration of prison location statistics.
+My initial exploration was focused on prison location statistics and the demographics of Florida.
 
 #### Total Prisons
+The first thing I wanted to know was in which states prisons are located.
 
 ```{python}
 #| echo: false
@@ -80,9 +84,18 @@ plt.show()
 
 ```
 
+We can see that Texas has the most prisons, which is not entirely unexpected due to its history and to its size/population. Here are the specific numbers of the top ten states:
+
+```{python}
+#| echo: false
+#| tbl-cap: "Table showing the top ten states with the most prisons"
+from itables import show
+show(common_states)
+```
+
 #### Public VS Private
 
-It should be noted that Federal Prisons are 88% of this dataset.
+Since the data set is split into federal and not, let's check what the distribution is of federal vs not federal between states.
 
 ```{python}
 #| echo: false
@@ -120,12 +133,35 @@ plt.xlabel("State")
 
 plt.tight_layout()
 plt.show()
-# change y axis to be same
 ```
 
-Since Florida has the most Public Prisons, we will examine it in closer detail.
+
+It should be noted that Federal Prisons are 88% of this dataset.
+
+The exact numeric counts for Public Prisons are as follows:
+```{python}
+#| echo: false
+#| tbl-cap: "Table showing the top ten states with the most public prisons"
+
+show(public_common)
+```
+
+The exact numeric counts of Private Prisons are as follows:
+```{python}
+#| echo: false
+#| tbl-cap: "Table showing the top ten states with the most private prisons"
+
+show(private_common)
+```
+
+It is pretty surprising to me that Florida has the most public prisons despite Texas having the most overall. This is what led me to choose Florida as a focal point for this project.
+
 
 #### County Mapping
+
+I hoped to examine whether or not Florida's nonwhite demographics match with its prison locations. To do that, I first needed to visualize the demographics
+
+Because of the magnitude of Florida's county demographics, I thought that a choropleth map would be best suited to comparing and contrasting non-white population density in each county, where the darker colors have more nonwhite people.
 
 ```{python}
 #| echo: false
@@ -173,7 +209,7 @@ with urlopen('https://raw.githubusercontent.com/plotly/datasets/master/geojson-c
 
 url2 = "https://raw.githubusercontent.com/plotly/datasets/master/fips-unemp-16.csv"
 df_fips = pd.read_csv(url2, dtype={"fips": str})
-fips = df_fips["fips"].iloc[322:389]
+fips = df_fips["fips"].iloc[320:387]
 fips = fips.reset_index(drop = True)
 
 pp = df["per_poc"]
@@ -203,12 +239,12 @@ df_prison["rev_lon"] = df_prison["rev_lon"].str.replace("(", "")
 df_prison["rev_lat"] = df_prison["rev_lat"].str.replace(")", "")
 
 
-lon1 = df_prison["rev_lon"].iloc[:12]
+lon1 = df_prison["rev_lon"].iloc[:12] #slicing parts of the columns
 lon2= df_prison["longitude"].iloc[12:]
 lat1 = df_prison["rev_lat"].iloc[:12]
 lat2= df_prison["latitude"].iloc[12:]
 
-name = pd.concat([name1, name2], ignore_index=True)
+name = pd.concat([name1, name2], ignore_index=True) #combine
 long = pd.concat([lon1, lon2], ignore_index=True)
 lat = pd.concat([lat1, lat2], ignore_index=True)
 
@@ -224,9 +260,9 @@ df_location = pd.DataFrame(df_location)
 
 #changing coordinates
 #FCI Marianna
-long = df_location["latitude"].iloc[0]
-lat = df_location["longitute"].iloc[0]
-df_location.at[0, "longitute"] = long
+long = df_location["latitude"].iloc[0] # recording actual longitude
+lat = df_location["longitute"].iloc[0] # recording actual latitude
+df_location.at[0, "longitute"] = long # reassignment
 df_location.at[0, "latitude"] = lat
 
 
@@ -304,6 +340,7 @@ df_location.at[11, "latitude"] = lat
 
 ```{python}
 #| echo: false
+#| label: ppoc
 #| fig-cap: "Percent of POC in Florida Counties"
 
 # Reading geometry
@@ -330,29 +367,12 @@ fig.show()
 ```
 
 
-Population Density may be a factor as well. Let's examine it.
-
-```{python}
-#| echo: false
-#| fig-cap: "Population Density in Florida Counties"
-
-fig2 = px.choropleth(df_new, geojson=florida, hover_data=['Name'],locations='fips', color='Total Population',
-                    featureidkey="properties.GEOID",
-                    color_continuous_scale="Plasma_r",
-                    range_color=(7900, 2700000),
-                    labels={"Name": "County Name", 'Total Population':'Population'}
-                    )
-fig2.update_geos(fitbounds="locations",visible=False)
-fig2.update_layout(margin={"r":0,"t":0,"l":0,"b":0})
-
-fig2.show()
-
-```
-
+Next, I wanted to visualize the locations of Florida prisons and their spread.
 
 Here is the mapping of Florida Prisons.
 ```{python}
 #| echo: false
+#| label: prisons
 #| fig-cap: "Locations of Florida Prisons"
 
 # plot location
@@ -372,20 +392,44 @@ fig3.show()
 
 ```
 
+Looking at the map, I saw that there are places where prisons are clumped together closely and I wondered if total population was a contributing factor, so I made a choropleth map for total population density. Here, the darker colors also symbolize a higher density.
+
+```{python}
+#| echo: false
+#| label: tp
+#| fig-cap: "Population Density in Florida Counties"
+
+fig2 = px.choropleth(df_new, geojson=florida, hover_data=['Name'],locations='fips', color='Total Population',
+                    featureidkey="properties.GEOID",
+                    color_continuous_scale="Plasma_r",
+                    range_color=(7900, 2700000),
+                    labels={"Name": "County Name", 'Total Population':'Population'}
+                    )
+fig2.update_geos(fitbounds="locations",visible=False)
+fig2.update_layout(margin={"r":0,"t":0,"l":0,"b":0})
+
+fig2.show()
+
+```
+
+
 ::: {.callout-note appearance="simple"}
 
 ## Note
 
-These graphs were made with `plotly.express`. 
+These graphs were made with `plotly.express`. The county labels are a little off.
 
 :::
 
+
+Glancing quickly between @tp and @prisons, there doesn't seem to a strong correlation between total population and the spread of prisons. However, when we take a quick glance at @ppoc and @prisons, there seems to be a possibility of a pattern. I want to take a better look at these relationships, so I will plot them in a way where I can directly compare them.
 
 
 ## The Results
 
 ```{python}
 #| echo: false
+#| label: prison-ppoc
 #| fig-cap: "Locations of Florida Prisons compared to Percentage Nonwhite"
 florida = florida.sort_values("NAMELSAD")
 
@@ -397,7 +441,11 @@ df_county = {
 }
 df_county = pd.DataFrame(df_county)
 gdf_county = gpd.GeoDataFrame(df_county)
-gdf_county1 = gdf_county.plot(column = "Percentage of POC", legend=True, cmap="viridis_r", legend_kwds={"label": "Percentage Nonwhite"})
+gdf_county1 = gdf_county.plot(
+    column = "Percentage of POC", 
+    legend=True, 
+    cmap="viridis_r", 
+    legend_kwds={"label": "Percentage Nonwhite"})
 gdf_county1.set_axis_off()
 
 from shapely import Point
@@ -408,11 +456,13 @@ gdf_location = gpd.GeoDataFrame(df_location)
 fig4 = gdf_location.plot(ax = gdf_county1, color='red', vmin = 26, vmax =90)
 
 # WRONG COLORS DANGER DANGER ASK
+
 ```
 
 
 ```{python}
 # | echo: false
+# | label: prison-pop
 # | fig-cap: "Locations of Florida Prisons compared to Population Density"
 
 gdf_county2 = gdf_county.plot(column = "Total Population", legend=True, cmap="plasma_r", legend_kwds={"label": "Population Density"})
@@ -432,19 +482,17 @@ These plots were made with `geopandas`. The colors of the graphs are slightly of
 
 :::
 
+These plots offer us a way to directly compare prison locations and population (total or otherwise). When we examine @prison-ppoc, we can see that there are no major clumps of prisons except for one at Bradford County. And while this map is slightly off in terms of coloration from the interactive maps (due to an error in `geopandas`), but we can see that the prisons generally follow the counties that have a greater percentage of nonwhite people. There is also a noticeable trend of people of color in counties near the Gulf of Mexico (when examining @ppoc) and the prison locations follow that trend, though to a lesser degree. The total population density of each county does not seem to align with the pattern of prison placement, so we can disregard this as a factor.
 
-The choro graph is how much of each county is nonwhite, according to the 2020 census. The lighter color is a higher density of nonwhite people. Hovering over the county gives you its fips, its name, and the percentage of nonwhite people. Most counties are above 50% nonwhite, with now obvious trends towards one side of the state. 
-
-This second graph the map of the locations of all the prisons in Florida. There seems to be a slight trend of prisons being built in counties with a higher amount of people of color.
-
+It is worth noting that Hispanic people are not counted in nonwhite, since this data comes from the census and they are not listed as a race. If they were, the choropleth map may look very different.
 
 
 ## How to understand these results
 
-There seems to be a slight trend following the population of nonwhite people. However, there isn't a strong enough correlation us to determine race as direct factor in prison locations from this vizualization alone, but it matches with prior research, like Eason's work. 
+As discussed above, there seems to be a correlation between the population of nonwhite people and prison location. However, we cannot determine race as direct factor in prison locations from this visualization alone, but it matches with prior research, like Eason's work (-@eason2010mapping). 
 
 As we can infer from these maps, it is also true that people of color in rural towns also disproportionately incarcerated. Despite the population being low in some counties, they still have a couple prisons. When we compare to the amount of nonwhite people in the county, the prisons start making sense.
 
-It all goes back to the passing of the Thriteenth, Fourteenth, and Fifteenth Amendments. That dreaded clause that excluded slavery "except as a punishment for crime" in the Thirteenth Amendment, coupled with the full citizenship under the law and the right to vote from the Fourteenth and Fifteenth Amendments—— these caused conservative legislators to turn to imprisonment to prevent disruption to white supremacist political regimes, and to keep black people in servitude.
+It all goes back to the passing of the Thirteenth, Fourteenth, and Fifteenth Amendments. That dreaded clause that excluded slavery "except as a punishment for crime" in the Thirteenth Amendment, coupled with the full citizenship under the law and the right to vote from the Fourteenth and Fifteenth Amendments—— these caused conservative legislators to turn to imprisonment to prevent disruption to white supremacist political regimes, and to keep black people in servitude.
 
-During reconstruction, both liberal and conservative apporaches to policing ended up upholding of white supremacy and the continuing to exploit the lower classes. The Republican Govenor, Claude Kirk, launched a "war on crime." A community control called the "White Hats," made up of young black volunteers was created as a response to an insurrection caused by police violence, and was canceled after three of the young officers were arrested. These are just two examples, but there are many more that made the expansion of incarceration possible in florida[@rettig2017cool]. We can see the effects of this prison expansion in this project.
+During reconstruction, both liberal and conservative approaches to policing ended up upholding of white supremacy and the continuing to exploit the lower classes. The Republican Governor, Claude Kirk, launched a "war on crime." A community control called the "White Hats," made up of young black volunteers was created as a response to an insurrection caused by police violence, and was canceled after three of the young officers were arrested. These are just two examples, but there are many more that made the expansion of incarceration possible in Florida[@rettig2017cool]. We can see the effects of this prison expansion in this project.
