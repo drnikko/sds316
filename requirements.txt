@@ -133,3 +133,5 @@ websocket-client==1.9.2
 widgetsnbextension==4.0.16
 wrapt==2.6.0.dev1
 zipp==4.1.1
+statsmodels==0.15.0   # added by Positron
+geodatasets==2026.11.0  # added by Positron
