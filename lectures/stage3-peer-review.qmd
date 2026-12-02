@@ -1,0 +1,69 @@
+---
+title: "Stage 3 Peer Review"
+subtitle: "Title slide text under big title"
+description: "Template for lab/tech days" # appears in the lecture notes round up
+author: "Nikko Stevens"
+topics:
+- "topic 1"
+- "topic 2"
+categories: ["lab", "template"]
+format:
+  revealjs:
+    theme: [dracula, lab.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+    highlight-style: dracula  # Matches syntax highlighting to the slide theme
+    code-line-numbers: true   # Adds line numbers to code blocks
+    code-copy: true           # Adds a 1-click "Copy" button for students
+    code-overflow: wrap       # Prevents long code lines from clipping off-screen
+    preview-links: auto       # OPENS LINKS IN AN IN-SLIDE POPUP OVERLAY!
+    scrollable: true          # Allows vertical scrolling if code output is tall
+
+---
+
+## Today's Plan
+-  [presentation feedback worksheet](handouts/presentation-feedback.qmd) preview
+- final oral exam questions
+-  review peer review 
+-  stage 3 peer review 
+
+## Final oral exam questions
+The questions will be a mix chosen from _sample_ questions like:
+
+1. Name the 3 most difficult technical aspects of your project, and the specific steps you used to fix one of them
+2. Explain a new coding technique you learned doing this project
+3. Describe how you would have structured your project differently (technically or re: research question or data)
+4. What is the biggest methodological limitation of your project? How would you fix it?
+5. Diagram the git branching workflow
+6. What do github's automated tests do?
+7. Identify three reasons you would or would not want surveillance cameras in your community? Support w/ evidence from the reading.
+
+## Peer Review (review)
+
+1. No empty praise -- compliment specific choices, passages, visuals, etc. 
+2. Read as an outsider -- if you're confused, someone else will be too. Take a note!
+3. No empty critique -- be specific about what you want to be different
+4. Critique is a form of care and respect -- your peers cannot improve weaknesses they don't know about
+
+
+## Review
+We can do as many rounds (_R_) as we have students (_S_) as long as
+_S > 2R + 1_
+
+Reviewer pairs are offset +1,+2,+3,+4 etc. cyclically.
+
+Timing: 15-17 minutes per review w/ ~10 min to review & debrief at end
+
+
+## Receiving Peer Review (review)
+
+1. Look for repetition -- if more than one person had a suggestion or compliment, take it seriously!
+
+2. Ask follow-up questions -- if feedback was unclear, it's always a good idea to make sure you understand it.
+
+3. Resist defensiveness -- you are not your work, and all work is improvable.
+
+4. Triage -- you don't have to make every suggestion.  Consider each for your project. 
+
+
