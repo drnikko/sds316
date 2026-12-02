@@ -1,0 +1,83 @@
+---
+title: "Model Context Protocol (MCP)"
+subtitle: "Tech Presentation"
+description: "An Introduction to MCP" # appears in the lecture notes round up
+author: "Tanisha Chetty"
+topics:
+- "MCP"
+categories: ["lab"]
+format:
+  revealjs:
+    theme: [dracula, lab.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+    highlight-style: dracula  # Matches syntax highlighting to the slide theme
+    code-line-numbers: true   # Adds line numbers to code blocks
+    code-copy: true           # Adds a 1-click "Copy" button for students
+    code-overflow: wrap       # Prevents long code lines from clipping off-screen
+    preview-links: auto       # OPENS LINKS IN AN IN-SLIDE POPUP OVERLAY!
+    scrollable: true          # Allows vertical scrolling if code output is tall
+
+---
+
+## Today's Plan
+
+-   Learn about MCP
+
+-   Presentations
+
+## What is Model Context Protocol (MCP)
+An open-source standard for connecting AI applications to external systems. Introduced by Anthropic in 2024 (quite recent!). 
+
+## More Deets!
+What does that mean?
+
+It means that LLMs and AI applications (Claude, ChatGPT, VS Code) can connect to data sources (local files, databases), tools (search engines, calculators) and workflows (specialized prompts)
+
+
+“USB-C for AI”--- standardized way to connect things
+
+
+## An Example. Imagine...
+
+...you have an AI agent in your clinic. It would connect to databases, access apps, and trigger workflows. Good?
+![Model trying to connect to external tools](images/MCP1.png)
+
+## Well…
+
+- When you ask for a patient’s latest lab results, the agent often fails to coherently retrieve and synthesize information from multiple sources.
+
+- The agent may respond using only the information visible at a single step. Critical context can be lost because there's no consistent protocol governing how information flows between memory, tools, and reasoning steps.
+
+- The agent may make decisions based on incomplete context, lose track of prior steps, or offer kind of inaccurate recommendations not based in patient-specific data.
+
+## Now Imagine. Scaling Up?
+![Multiple models trying to connect to external tools](images/MCP2.png)
+
+
+
+## Big Picture. What Problems Does MCP fix?
+
+- Fragmented Integration: every tool, database, or API needed custom code, making it a hastle to swap something out
+- Isolation: AI models couldn't fetch live data, so answers quickly became outdated or incomplete
+- Security and Permissions: Every integration risked overexposing data
+- Vendor Lock-In: Each AI provider had its own function-calling or plugin standard; switching meant rewriting everything.
+
+
+## MCP Components
+
+- Host: user-facing AI application that end-users interact with directly. Hosts initiate connections to MCP servers and orchestrate overall flow between user requests, LLM processing and external tools
+- Client: component within the host application that manages communication with a specific MCP server. The intermediary between the host and the server
+- Server: an external program or service that provides access to tools, resources, prompts. Servers expose their capabilities in a standardized format that Clients can discover and use
+
+## Ultimately...
+![MCP at work](images/MCP3.png)
+
+
+## Sources
+
+- https://huggingface.co/learn/mcp-course/en/unit1/introduction
+- https://www.educative.io/courses/model-context-protocol/what-is-mcp
+- https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro
+
