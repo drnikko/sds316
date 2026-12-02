@@ -3,7 +3,7 @@ title: "Flock Camera Usage for ICE Detainment"
 author: 
   - "Leah Levensailor"
 date: 2026-09-14
-description: "Semester Project"
+description: "An investigation of Flock camera distribution in relation to each state's immigrant population."
 categories: [Investigation, Supervision, Government Involvement ]  
 image: "images/flock_stock.png"  
 bibliography: bibliography.bib
@@ -12,15 +12,17 @@ echo: false
 
 ## Introduction
 
-This project explores the use of Flock cameras in Immigration and Customs Enforcement (ICE) detainment in California, in addition to the relationship between states immigration population and density of Flock cameras. I am hypothesizing that there is a significant relationship between Flock cameras and state's immigrant share of its population. Flock cameras are are an AI powered national surveillance system. In the last two years, Flock cameras have sprung up all over the country. My research focuses on how the Flock system has been abused to find and detain people ICE suspects to be illegal immigrants. Reports of increased ICE detainment at The Home Depot and Lowe's in Southern California lead my research. Rep. Judy Chu and other California representatives wrote a letter to Home Depot and Lowe's asking for data and clarification on why there has been an influx of ICE activity at their locations. This came up after a man died from being hit by a car while running from ICE agents at a Home Depot @chu2026. Lowe's and Home Depot are the two top private businesses with Flock cameras on their property. Flock is being criticized for their involvement in ICE detainment, while they are publicly stating there is no relationship with ICE. 
+This project explores the use of Flock cameras in Immigration and Customs Enforcement (ICE) detainment in California, in addition to the relationship between states immigration population and density of Flock cameras. My interest in investigating Flock stems from two Flock cameras being installed next to the coffee shop I work at back home. The coffee shop just so happens to share a parking lot with Lowe's. There is a Flock camera installed at both entrances of the plaza, collecting data on every person that enters and leaves the parking lot. The only other Flock cameras in the entire city are located at the Home Depot parking lot on the other side of town. The connections between Home Depot and Lowe's and immigrants trying to find work led me to believe this was not a coincidence. 
+
+I am hypothesizing that there is a significant relationship between Flock cameras and state's immigrant share of its population. Flock cameras are are an AI powered national surveillance system. In the last two years, Flock cameras have sprung up all over the country. My research focuses on how the Flock system has been abused to find and detain people ICE suspects to be illegal immigrants. Reports of increased ICE detainment at The Home Depot and Lowe's in Southern California lead my research. Rep. Judy Chu and other California representatives wrote a letter to Home Depot and Lowe's asking for data and clarification on why there has been an influx of ICE activity at their locations. This came up after a man died from being hit by a car while running from ICE agents at a Home Depot [@chu2026]. Lowe's and Home Depot are the two top private businesses with Flock cameras on their property. Flock is being criticized for their involvement in ICE detainment, while they are publicly stating there is no relationship with ICE. 
 
 
 ## About the Data
 
-For this project, I had to use multiple different sources of data to analyze the connections. @finding-flock2026 provided three datasets, the amount of Flock cameras per state, private companies with contracts with Flock, and the amount of Flock cameras per city in the United States. These datasets are updated every six hours on their website but I have the most up to date version from November 2026. @openstreetmap2024 provided the geocodes for all of the reported Flock cameras in California as of November 2026. All of these datasets rely on the public to report the location of cameras. Two datasets show the immigration distribution, @migration-policy-institute provides the total immigrant share of the population per state from the years 1990, 2000, 2010, 2019, and 2024. However for this project I have only focused on the 2024 share. @nih2026 provided the share of immigrant population for all of the counties in California specifically. 
+For this project, I had to use multiple different sources of data to analyze the connections. [@finding-flock2026] provided three datasets, the amount of Flock cameras per state, private companies with contracts with Flock, and the amount of Flock cameras per city in the United States. These datasets are updated every six hours on their website but I have the most up to date version from November 2026. [@openstreetmap2024] provided the geocodes for all of the reported Flock cameras in California as of November 2026. All of these datasets rely on the public to report the location of cameras. Two datasets show the immigration distribution, [@migration-policy-institute] provides the total immigrant share of the population per state from the years 1990, 2000, 2010, 2019, and 2024. However for this project I have only focused on the 2024 share. [@nih2026] provided the share of immigrant population for all of the counties in California specifically. 
 
 
-## The Process
+## Investigation
 
 
 
@@ -32,6 +34,7 @@ import pandas as pd
 from pyprojroot import here 
 import matplotlib.pyplot as plt
 import seaborn as s
+import plotly.express as px
 
 # Loading all of the datasets I will need 
 file_path_state = here("projects/leah/_data/flockperstate.csv")
@@ -88,7 +91,7 @@ An analysis of where Flock cameras can be found showed they are located mostly i
 # bar chart of top states 
 # sort the states in to descending order based on the flock camera number  
 sorted_states = per_state_df.sort_values(by=["Flock Cameras"], ascending=False)
-print(sorted_states.head(5))
+
 state_bar = s.barplot(data = sorted_states.head(5), x = "State", y = "Flock Cameras")
 state_bar.set_title("States With Highest Number of Flock Cameras Installed")
 ```
@@ -223,6 +226,70 @@ flock_map
 
 ```
 
+```{python}
+
+# joining spacial data 
+county_with_flock = gpd.sjoin(
+  flock_map_data,
+  merged_map_data[["CDTFA_COUN", "Percent", "geometry"]],
+  how="left",
+  predicate="within"
+)
+#geometry column not working so I made new lat and lon
+county_with_flock = county_with_flock.to_crs(epsg=4326)
+county_with_flock["lat"] = county_with_flock.geometry.y
+county_with_flock["lon"] = county_with_flock.geometry.x
+
+```
+```{python}
+# Map from Hayden's Project 
+county_map=county_map.to_crs(epsg=4326)
+
+county_geo = json.loads(county_map.to_json())
+
+fig = px.scatter_map(
+    county_with_flock,
+    lat = "lat",
+    lon = "lon",
+    color = "Percent",
+    hover_name = "CDTFA_COUN",
+    hover_data = {
+        "CDTFA_COUN": ":.1f",
+        "Percent": ":.1f"},
+    color_continuous_scale = "Plasma",
+    center={"lat": 36.7783, "lon": -119.4179},
+    zoom = 4,
+    map_style = "carto-positron",
+    opacity = 0.85,
+    title = "Flock Camera Locations in California")
+
+
+# Additional style changes for hover data, legend, and title
+fig.update_traces(
+    marker = dict(size = 5),
+    hovertemplate = (
+        "<b>%{hovertext}</b><br>"
+        "Percent of Immigrants within County: %{marker.color:.1f}%<br>"))
+
+fig.update_layout(
+    title = dict(
+        text = "<b>Flock Camera Locations in California</b>"),
+    coloraxis_colorbar = dict(
+        title = dict(text = "<b>Percent of Immigrants(%)<b>"),
+        ticksuffix = "%"),
+    map_layers= [
+      {
+        "source": county_geo,
+        "type" : "line",
+        "color" : "black",
+        "line" : {"width": 1},
+        "below" : "traces"
+      }
+    ]
+         
+        )
+fig.show()
+```
 
 ### Map Analysis 
 
@@ -249,8 +316,8 @@ print(results.summary())
 
 As shown above, the P-value is less than 0.000. With an alpha value of 0.05, I have now shown that the P-value is less than our alpha of 0.05 meaning that there is a statistically significant relationship between the number of Flock cameras in a state and that states immigration population share. My hypothesis is correct, with the maps and statistical model both showing there is a relationship. 
 
-## How to understand these results
+## Broader Connections
 
-Understanding there is a relationship is the first step in stopping this type of surveillance. This project shows that Flock cameras are being used for political agendas, at this moment its immigration but what is to stop the next administration from targeting something else. This project is not the first to look into these cases. Legislation in California is asking for answers on why people are being targeted at certain stores and why ICE seems to have a hand in Flock camera placement. ICE has recently started "Operation Safe California" which is a 45 day raid to try and detain as many people as possible @cair_2026. 
+Understanding there is a relationship is the first step in stopping this type of surveillance. This project shows that Flock cameras are being used for political agendas, at this moment its immigration but what is to stop the next administration from targeting something else. This project is not the first to look into these cases. Legislation in California is asking for answers on why people are being targeted at certain stores and why ICE seems to have a hand in Flock camera placement. ICE has recently started "Operation Safe California" which is a 45 day raid to try and detain as many people as possible [@cair_2026]. 
 
-Flock has made statements about ICE saying there is no direct access for ICE agents, however they cannot stop a person with access from letting ICE conduct searches @ipvideomarket_2026. They are playing the card of since they do not directly put the information into ICE's hands it is not their fault. The CEO of the company going as far as to say they "can't make it their problem as a company" @ipvideomarket_2026. The truth is Flock benefits from ICE using their system, as we can tell there is an incredibly high amount of cameras being placed in locations immigrants are prone to be. For Flock, this means more cameras being installed, more people using the system, more money in Flock's pockets. California is just one example of the people in charge using whatever means necessary to get what they want. We do not know what the next agenda will be, this type of surveillance has to be put in check before it gets worse. 
+Flock has made statements about ICE saying there is no direct access for ICE agents, however they cannot stop a person with access from letting ICE conduct searches [@ipvideomarket_2026]. They are playing the card of since they do not directly put the information into ICE's hands it is not their fault. The CEO of the company going as far as to say they "can't make it their problem as a company" [@ipvideomarket_2026]. The truth is Flock benefits from ICE using their system, as we can tell there is an incredibly high amount of cameras being placed in locations immigrants are prone to be. For Flock, this means more cameras being installed, more people using the system, more money in Flock's pockets. California is just one example of the people in charge using whatever means necessary to get what they want. We do not know what the next agenda will be, this type of surveillance has to be put in check before it gets worse. 
