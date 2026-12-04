@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 from pyprojroot import here
 import plotly.express as px
 import numpy as np
+import statsmodels.api as sm
 
 cms_race = pd.read_csv(here("projects/hayden_project/datasets_files/cms_race.csv"))
 
@@ -186,8 +187,7 @@ fig = px.scatter_map(
     color = "pct_black",
     hover_name = "name",
     hover_data = {
-        "pct_black": ":.1f",
-        "pct_hispanic": ":.1f"},
+        "pct_black": ":.1f"},
     color_continuous_scale = "Viridis",
     range_color = [0, 100],
     center = {"lat": 35.26, "lon": -80.84},
@@ -309,7 +309,19 @@ ax.grid(alpha = 0.2)
 plt.show()
 ```
 
-To tie these ideas more closely to the criminal legal system, we can look at preliminary findings of how suspension rates are tied to interactions with law enforcement. The figure above helps in defining this relationship as it illustrates a moderately positive correlation between STS rates and law-enforcement referral rates across CMS schools. To help quantify this relationship I ran a Spearman correlation test and found a correlation coefficient of 0.65, confirming this moderately positive relationship. 
+```{python}
+# | output: false
+
+x = referral_data["log_sts"]
+y = referral_data["log_referrals"]
+
+model = sm.OLS(y,x)
+
+results = model.fit()
+print(results.summary())
+```
+
+To tie these ideas more closely to the criminal legal system, we can look at preliminary findings of how suspension rates are tied to interactions with law enforcement. The figure above helps in defining this relationship as it illustrates a moderately positive correlation between STS rates and law-enforcement referral rates across CMS schools. To help quantify this relationship I ran a linear regression using log-transformed rates, which identified a statistically significant positive association with a coefficient of 0.358 and p-value of 0.000.
 
 It is important to note that these disparities should not be understood as a reflection of the students themselves, but rather as patterns that are shaped by the institutional environments in which students are educated. While this analysis didn't touch on this idea directly, differences exist surrounding the resources, funding, and opportunities that different schools have access to. These discrepancies contribute to unequal educational experiences, which the map above showed, is likely to impact certain subgroups of students more than others. Given the neoliberal time period in which we live in, looking at these results through an institutional lens is crucial as it shifts the focus away from the individual and onto the systems and environments in which students are placed. 
 
