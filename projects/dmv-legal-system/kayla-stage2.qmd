@@ -8,7 +8,7 @@ import pandas as pd
 from pyprojroot import here 
 
 #loading the data sets
-file_path = here("projects/kaylas-deliverable2/_data/populations_states.csv")
+file_path = here("projects/dmv-legal-system/_data/populations_states.csv")
 incarerated_pop = pd.read_csv(file_path)
 
 # what do the first 10 rows look like?

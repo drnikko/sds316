@@ -60,7 +60,7 @@ For the first iteration of the federal sentencing analysis, I used the U.S. Sent
 DMV_filter = ["District of Columbia", "Maryland", "Virginia"]
 
 incarcerated_pop = pd.read_csv(
-    here("projects/kaylas-deliverable3/_data/populations_states.csv")
+    here("projects/dmv-legal-system/_data/populations_states.csv")
 )
 
 incarcerated_pop["date"] = pd.to_datetime(incarcerated_pop["date"])
@@ -93,7 +93,7 @@ incar_annual = (
 ``` {python}
 #| include: false
 census_data = pd.read_csv(
-    here("projects/kaylas-deliverable3/_data/nhgis0001_ts_nominal_state.csv"))
+    here("projects/dmv-legal-system/_data/nhgis0001_ts_nominal_state.csv"))
 
 census_data_dmv = census_data[census_data["STATE"].isin(DMV_filter)].copy()
 
@@ -192,7 +192,7 @@ Because D.C., Maryland, and Virginia don't have the same racial population makeu
 
 
 dc_arrests = pd.read_csv(
-    here("projects/kaylas-deliverable3/_data/dc_arrests_top20.csv")
+    here("projects/dmv-legal-system/_data/dc_arrests_top20.csv")
 )
 
 race_category_proportion = pd.crosstab(

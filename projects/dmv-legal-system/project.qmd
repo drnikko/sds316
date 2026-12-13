@@ -1,0 +1,13 @@
+---
+title: "Project Components"
+author: "Kayla Tillmon"
+---
+
+Navigation for *The Black Experience: Disparities in the Legal Systems within the DMV*.
+
+- [Final research report and references](index.qmd)
+- [Abstract](abstract.qmd)
+- [Research plan](research-plan.qmd)
+- [Stage 2 exploratory data analysis](kayla-stage2.qmd)
+- [Stage 2 writing and reflection](stage2-writing.qmd)
+- [Stage 3 working analysis](kayla-stage3.qmd)
