@@ -1,0 +1,84 @@
+---
+title: "Technology and the Expansion of Surveillance"
+subtitle: "Predict and Surveil"
+description: "Discussion of Predict and Surveil" # appears in the lecture notes round up
+author: "Kayla Tillmon"
+topics:
+- "Surveillance"
+- "Policing"
+- "Artificial Intelligence"
+categories: ["seminar"]
+format:
+  revealjs:
+    theme: [serif, seminar.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+---
+
+## Today's Agenda
+
+- Last day of class!
+- Think  about all the ways Kayla has made you laugh this semester
+- Stage 4 due TOMORROW
+
+
+<!--https://quarto.org/docs/presentations/revealjs/ -->
+
+
+<!-- Discussion Leader: Add your slides here -->
+
+<!-- Don't forget to PREVIEW the slide show in positron to make sure your changes look how you want them to! -->
+
+## Articles
+  News item:
+  [Inside ICE's Plan to Monitor 'All Social Media Activities'](https://www.csmonitor.com/USA/Justice/2026/1201/ice-social-media-monitoring-immigration) — The Christian Science Monitor
+
+Inside journalism:
+  - [ICE Is Using Palantir's AI Tools to Sort Through Tips](https://www.wired.com/story/ice-is-using-palantirs-ai-tools-to-sort-through-tips/) — WIRED
+
+## Relevance
+In the Brayne book, she discusses the use of Palantir within the LAPD and how the use of big data has changed policing. We're now seeing the same company work with ICE, but with the added component of generative AI. I wanted to look at how some of the things Brayne discussed in 2021 have continued to develop as the technology itself has developed.
+
+## Article Summaries
+
+### News Item: Inside ICE's Plan to Monitor 'All Social Media Activities'
+
+- An investigation conducted alongside UC Berkeley's Investigation Lab found government documents outlinig ICE's plans to monitor publicly available social media activity across platforms such as Instagram, Reddit, and Facebook. 
+
+- This expansion of suverillance was authorized through a Privacy Impact Assessment with the justification of protecting ICE agents, officials, and facilities. 
+
+- Individuals whose information is collected are not directly notified that they are being surveilied. 
+
+- The article discusses the experience of a content creator who says ICE agents approached her with a written warning over an Instagram post criticizing an ICE agent.
+
+### Inside Journalism: WIRED
+- A DHS document revealed that ICE has been using Palantair's generative AI technology to process tips submitted by the public since May 2025.
+
+- The technology translates, categorizes, and summarizes submissions to reduce investigators' workload and identify urgent cases more quickly.
+
+- Internal Slack messages obtained by WIRED revealed that some employees questioned/disagreed with Palantir's involvement with ICE and wanted more transparency about it.
+
+- Palantir has worked with ICE since 2011 and has defended the partnership, arguing that its technology allows ICE to make more "informed and precise decisions."
+
+## Main Points/Connection to the Reading
+
+- Brayne discusses the shift from query-based to alert-based surveillance. We're seeing a similar shift in ICE's plans to monitor social media activity rather than only collecting information related to an existing investigation.
+
+- Brayne also discusses how the threshold to be included in law enforcement databases has become lower. Looking at the ICE surveilance article, people dont need to have had any prior involvement with the immigration system to become subjected to ICE surveillance. 
+
+- With the displacement of discretion, Brayne argues that technology moves discretion to earlier and less visible parts of the policing process. With Palantir's AI interpreting and summarizing tips, decisions about what information is important are being made before an investigator even reviews that information. 
+
+## Questions?
+- As law enforcement gains access to more information about individuals, are we also expanding our understanding of who is considered a potential criminal or threat?
+
+- When we think about the prison industrial complex, we often discuss how private companies benefit from incarceration. How does the involvement of companies like Palantir in surveillance and immigration fit into that conversation? Do these companies also have an incentive to expand the reach of these systems?
+
+
+
+
+<!-- Discussion Leader: End your slides -->
+
+
+
+
