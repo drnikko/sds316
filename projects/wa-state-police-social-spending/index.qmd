@@ -2,184 +2,382 @@
 title: "Law Enforcement Spending, Social Spending, and Crime in Washington State Counties"
 author: 
   - "Julia Laney"
-date: 2026-09-30
+date: 2026-12-15
 categories: [Police spending, Social spending, Crime reduction, Municipal budget, Washington state, Government involvement]  
-image: "wa-flag.webp"  
+image: "images/two-flags.jpg"  
 bibliography: bibliography.bib
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
-
-## Introduction
-
-This project explores the relationship between police spending, social spending, and crime in Washington state counties. Police spending and the allocation of funds between police and social services is a widely discussed topic. Some studies assert that increased police spending fails to reduce crime and that increased social spending is a better tool for long-term crime reduction. The effectiveness of funding largely comes down to how it is allocated.
-
-A multiple regression analyzing the relationship between police spending and crime and social spending and crime found that neither was statistically significant, with the two spending variables explaining only 11.2% of the variation in violent crime rate changes among the counties included in the regression. Interestingly, changes in law enforcement and social spending were largely uncorrelated with one another, which suggests that growth in one category does not necessarily accompany growth in the other. Despite their similarly weak associations with crime, social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%. These findings highlight the difficulty in establishing a relationship between spending and crime. 
-
-
-::: callout-important
-There is a weak and statistically insignificant relationship between police spending, social spending, and crime. Social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%.
-:::
-
-## About the Data
-
-The data spans 2020-2025. Crime data was sourced from the Washington Association of Sheriffs & Police Chiefs' Criminal Justice Information Support Department. There are 234 observations across all 6 years. The law enforcement and social service spending data was sourced from the State Auditor's Office's Finacial Intelligence Tool (FIT). In the law enforcement spending dataset, law enforcement activities include police operations, traffic policing, administration, crime prevention, training, facilities, and property and evidence room. In the social spending dataset, social services include homeless services, mental health services, public safety services, chemical dependency services, welfare, child services, aging and disability services, veterans services, developmental disability services, and domestic violence services.
-
-## The Process
-
-### Data Cleaning & Preprocessing
-
-Crime and spending data were joined together into a single dataframe for analysis. Spending data had to be cleaned so that dollar amounts were treated as integers/floats and could be used for calculations. There were some observations in the spending data that were listed as "No filing" or "Pending revision" as of November 23, 2026. In the 2024 data for both law enforcement and social services spending, there was one county that was pending revision. In the 2021 data, there was one county pending revision. In the 2025 data, there was one county pending revision and three counties with no filing. I handled this by assigning these observations as NaN. This ensured that these counties could be included in the dataset, but that missing values would not impede the analysis or calculation work. Calculations were added to the dataframe to assist with analysis, and include per capita spending calculations for each county and crime rate.
-
-### Exploratory Data Analysis
-
-Early exploratory data analysis focused on the year 2025. I wanted to answer: 1. On average, how much did counties spend on police and social services?, and 2. What, if any, relationship exists between either type of spending and crime?
-
-I found that in 2025, Washington counties spent an average of $24,960,060 on law enforcement and $65,967,350 on social services. This challenged my initial assumption that police spending would be higher.
-
-From here, I made a scatterplot that plotted law enforcement spending per capita against the violent crime rate.
 
 ```{python}
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import statsmodels.formula.api as smf
 from pyprojroot import here
+from IPython.display import display
 
-file_2025 = here("projects/wa-state-police-social-spending/_data/change_20_25_final.csv")
-cd_2025 = pd.read_csv(file_2025)
-
-plot4 = cd_2025[["Law Enforcement Spending Per Capita", "Violent Offenses Per 100k (crime rate)"]].dropna()
-
-x = plot4["Law Enforcement Spending Per Capita"]
-y = plot4["Violent Offenses Per 100k (crime rate)"]
-
-plt.scatter(x, y)
-
-#line of best fit
-m, b = np.polyfit(x, y, 1)
-plt.plot(x, m*x + b)
-
-plt.xlabel("Law Enforcement Spending Per Capita")
-plt.ylabel("Violent Offenses per 100,000 People")
-plt.title("Law Enforcement Spending and Violent Crime Rate by Washington State County (2025)")
-plt.show()
+data_dir = here("projects/wa-state-police-social-spending/_data")
+county_data = pd.read_csv(data_dir / "county_data_final.csv")
 ```
 
-I found that there is a positive relationship between law enforcement spending per capita and violent crime rates, which challenged my assumption that greater spending would be associated with lower violent crime. However, there is an extreme outlier in the upper right corner of the plot, which appears to be influencing the relationship. Throughout the analysis, counties with small populations were highly influential over analyses of this type.
+## Introduction
+
+Public spending and the allocation of funds within police departments and across social services is a widely discussed topic. Both law enforcement spending and social services spending have been proposed as crime reduction strategies, though their direct links to crime can be weak. Some scholars argue that social services that address issues like homelessness, mental health, and addiction are more effective at reducing crime than policing in the long-run [@beck2025]. However, other studies have found that increasing police funding in specific departments or units is an effective tool in curbing violent crime [@schwartz2025]. This project explores whether changes in law enforcement and social services spending per capita are associated with changes in violent and other crime rates across Washington State counties between 2020 and 2025.
+
+Regression models analyzing the relationship between changes in public spending and changes in crime rates produced different results depending on the type of crime examined. Neither law enforcement nor social services spending was significantly associated with changes in violent crime rates. However, changes in law enforcement spending were positively associated with changes in other crime rates, a relationship that was statistically significant at the 5% level. Changes in law enforcement and social services spending were largely uncorrelated with one another. Further, social services spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging approximately 49% growth compared to 33%. These findings highlight the complexity of the relationship between public spending and crime and the importance of distinguishing between different types of offenses when analyzing this relationship. 
+
+::: callout-important
+Changes in aggregate law enforcement and social services spending explain little of the total variation in county-level crime rate changes. However, the relationship between law enforcement spending and crime differs across offense types. Social services spending per capita grew faster than law enforcement spending per capita between 2020 and 2025.
+:::
+
+## About the Data
+
+The data spans 2020-2025. Crime data was sourced from the Washington Association of Sheriffs & Police Chiefs' Criminal Justice Information Support Department. There are 234 county-year observations across  6 years. Due to missing spending data for some counties, the regression analysis comparing changes between 2020 and 2025 includes 35 counties. The law enforcement and social service spending data was sourced from the State Auditor's Office's Financial Intelligence Tool (FIT). This data measures county government expenditures. In the law enforcement spending dataset, law enforcement activities include police operations, traffic policing, administration, crime prevention, training, facilities, and property and evidence room. In the social spending dataset, social services include homeless services, mental health services, public safety services, chemical dependency services, welfare, child services, aging and disability services, veterans services, developmental disability services, and domestic violence services. Population data was sourced from Washington's Office of Financial Management. 
 
 ```{python}
-plot5 = cd_2025[["Social Spending Per Capita", "Violent Offenses Per 100k (crime rate)"]].dropna()
-
-x = plot5["Social Spending Per Capita"]
-y = plot5["Violent Offenses Per 100k (crime rate)"]
-
-plt.scatter(x, y)
-
-#line of best fit
-m, b = np.polyfit(x, y, 1)
-plt.plot(x, m*x + b)
-
-plt.xlabel("Social Spending Per Capita")
-plt.ylabel("Violent Offenses per 100,000 People")
-plt.title("Social Spending and Violent Crime Rate by Washington State County (2025)")
-plt.show()
+#info about the data
+print("Observations:", len(county_data))
+print("Counties:", county_data["County"].nunique())
+print("Years:", county_data["Year"].nunique())
 ```
 
-This plot shows a slightly negative relationship between social spending per capita and violent crime rates, meaning higher social spending per capita is associated with a lower violent crime rate. Once again, the smallest counties are major outliers.
+## The Process
+
+### Data Cleaning & Preprocessing
+
+The spending, crime, and population datasets were gathered separately and cleaned before they were combined. County names were standardized across datasets, spending values were converted to numeric values, and spending and population data were reshaped. Crime data was aggregated by county, year, and offense category. The datasets were merged to create a single dataset containing spending, population, and crime information for each county and year.
+
+While working with the crime data, reported offenses were classified into two categories: violent offenses and other offenses. Violent offenses include murder and non-negligent manslaughter, rape, robbery, and aggravated assault. This definition of violent offenses follows the FBI's Uniform Crime Reporting definition. All remaining offenses were classified as other offenses. This distinction allows for an examination of whether public spending has different associations with different types of crime.
+
+Further, the regression models look at changes in spending and crime rates over the period 2020-2025. For each county, changes in law enforcement spending per capita, social spending per capita, and violent and other crime rates were calculated by subtracting the 2020 values from the corresponding 2025 values. These represent absolute changes rather than percentage changes, with positive values indicating an increase and negative values indicating a decrease over the five-year period. In addition to absolute changes in spending per capita, percentage changes were calculated by dividing the difference between 2025 and 2020 spending per capita by the 2020 value and multiplying by 100. This allows for comparisons of spending growth across counties with different initial levels of spending. Finally, crime rates for violent and other offenses were calculated by dividing the number of reported crimes by the total population and multiplying by 100,000, giving a rate per 100,000 residents.
+
+```{python}
+#select 2020 and 2025
+change_20_25 = county_data[
+    county_data["Year"].isin([2020, 2025])].copy()
+
+#reshape data
+change_20_25 = change_20_25.pivot(
+    index="County",
+    columns="Year",
+    values=[
+        "Law Enforcement Spending Per Capita",
+        "Social Spending Per Capita",
+        "Violent Offenses Per 100k (crime rate)",
+        "Other Offenses Per 100k (crime rate)"])
+
+#simplify column names
+change_20_25.columns = [
+    f"{variable} {year}"
+    for variable, year in change_20_25.columns]
+
+#absolute change in law enforcement spending
+change_20_25["Law Enforcement Spending Change"] = (
+    change_20_25["Law Enforcement Spending Per Capita 2025"] -
+    change_20_25["Law Enforcement Spending Per Capita 2020"])
+
+#absolute change in social spending
+change_20_25["Social Spending Change"] = (
+    change_20_25["Social Spending Per Capita 2025"] -
+    change_20_25["Social Spending Per Capita 2020"])
+
+#absolute change in violent crime rate
+change_20_25["Violent Crime Rate Change"] = (
+    change_20_25["Violent Offenses Per 100k (crime rate) 2025"] -
+    change_20_25["Violent Offenses Per 100k (crime rate) 2020"])
+
+#absolute change in other crime rate
+change_20_25["Other Crime Rate Change"] = (
+    change_20_25["Other Offenses Per 100k (crime rate) 2025"] -
+    change_20_25["Other Offenses Per 100k (crime rate) 2020"])
+
+# percentage growth in police spending
+change_20_25["Police Growth (%)"] = (
+    change_20_25["Law Enforcement Spending Change"] /
+    change_20_25["Law Enforcement Spending Per Capita 2020"]) * 100
+
+# percentage growth in social spending
+change_20_25["Social Growth (%)"] = (
+    change_20_25["Social Spending Change"] /
+    change_20_25["Social Spending Per Capita 2020"]) * 100
+
+change_20_25 = change_20_25.reset_index()
+```
+
+
+### Exploratory Data Analysis
+
+While performing exploratory data analysis, I looked at changes in total spending over the period 2020-2025. This analysis used only counties that had data available in both years. I found that law enforcement spending increased by approximately 32.44% and social services spending increased by approximately 47.84% over the period. These are nominal growth rates. After adjusting for inflation using the Consumer Price Index from the Bureau of Labor Statistics, these rates are approximately 6.47% and 18.85% for law enforcement and social services respectively [@bls2026]. Both spending categories experienced growth, though social services spending grew faster than law enforcement spending.
+
+```{python}
+#calculating spending growth using only counties that have data available in both 2020 & 2025
+spending_cols = [
+    "Law Enforcement Spending",
+    "Social Spending"]
+
+complete_spending = county_data[
+    county_data["Year"].isin([2020, 2025])
+].dropna(subset=spending_cols)
+
+#identify counties with data for both years
+complete_counties = (
+    complete_spending.groupby("County")["Year"].nunique())
+
+complete_counties = complete_counties[
+    complete_counties == 2].index
+
+#keep only those counties
+complete_spending = complete_spending[
+    complete_spending["County"].isin(complete_counties)]
+
+#calculate totals
+annual_spending = complete_spending.groupby("Year")[
+    spending_cols].sum()
+
+#calculate percentage change
+total_growth = (
+    (annual_spending.loc[2025] -
+     annual_spending.loc[2020]) /
+    annual_spending.loc[2020]) * 100
+```
+
+```{python}
+#annual average CPI from bureau of labor statistics
+#as of December 15 2026
+cpi_2020 = 258.811
+cpi_2025 = 321.943
+
+#convert 2025 spending to 2020 dollars
+real_spending_2025 = (
+    annual_spending.loc[2025] * (cpi_2020 / cpi_2025))
+
+#calculate inflation-adjusted spending growth
+real_growth = (
+    (real_spending_2025 - annual_spending.loc[2020]) /
+    annual_spending.loc[2020]) * 100
+
+#compare nominal and real growth
+growth_summary = pd.DataFrame({
+    "Nominal Growth (%)": total_growth,
+    "Real Growth (%)": real_growth})
+
+growth_summary.round(2)
+```
 
 ## The Results
 
-### Result 1: There is a weak and statistically insignificant relationship between police spending, social spending, and crime.
-
-The two graphs below show changes in each of spending plotted against violent crime between the years 2020 and 2025.
+### Result 1: The relationship between public spending and crime differs across crime types.
 
 ```{python}
-file_change_1 = here("projects/wa-state-police-social-spending/_data/change_20_25_final.csv")
-df1 = pd.read_csv(file_change_1)
+#create all four plots
+comparisons = [
+    ("Law Enforcement Spending Change", "Violent Crime Rate Change"),
+    ("Social Spending Change", "Violent Crime Rate Change"),
+    ("Law Enforcement Spending Change", "Other Crime Rate Change"),
+    ("Social Spending Change", "Other Crime Rate Change")]
 
-file_county_1 = here("projects/wa-state-police-social-spending/_data/county_data_final.csv")
-df2 = pd.read_csv(file_county_1)
+#dictionary so i can call each plot 
+plots = {}
 
-#remove the NaNs
-plot_1 = df1[
-    ["Law Enforcement Spending Change", "Violent Crime Rate Change"]].dropna()
+#create 4 plots
+for i, (spending, crime) in enumerate(comparisons):
 
-x = plot_1["Law Enforcement Spending Change"]
-y = plot_1["Violent Crime Rate Change"]
+    plot_data = change_20_25[[spending, crime]].dropna()
 
-plt.scatter(x, y)
+    x = plot_data[spending]
+    y = plot_data[crime]
 
-m, b = np.polyfit(x, y, 1)
-plt.plot(x, m*x + b, color="red")
+    fig = plt.figure(figsize=(7, 5))
+    plt.scatter(x, y)
 
-plt.axhline(0, color="gray", linestyle="--")
-plt.axvline(0, color="gray", linestyle="--")
+    m, b = np.polyfit(x, y, 1)
+    plt.plot(x, m*x + b, color="red")
 
-plt.xlabel("Change in Law Enforcement Spending Per Capita ($)")
-plt.ylabel("Change in Violent Offenses per 100,000")
-plt.title("Changes in Police Spending and Violent Crime (2020–2025)")
-plt.show()
+    plt.axhline(0, color="gray", linestyle="--")
+    plt.axvline(0, color="gray", linestyle="--")
+
+    plt.xlabel(spending + " Per Capita ($)")
+    plt.ylabel(crime + " (Per 100,000)")
+    plt.title(f"{spending} vs. {crime}")
+    plt.close()
+
+    plots[i] = fig
+    plt.close(fig)
 ```
 
 ```{python}
-file4 = here("projects/wa-state-police-social-spending/_data/change_20_25_final.csv")
-change_20_25_final = pd.read_csv(file4)
-#remove the NaNs
-plot_2 = change_20_25_final[
-    ["Social Spending Change", "Violent Crime Rate Change"]].dropna()
+for spending, crime in comparisons:
+    correlation = change_20_25[spending].corr(
+        change_20_25[crime])
 
-x = plot_2["Social Spending Change"]
-y = plot_2["Violent Crime Rate Change"]
-
-plt.scatter(x, y)
-
-m, b = np.polyfit(x, y, 1)
-plt.plot(x, m*x + b, color="red")
-
-plt.axhline(0, color="gray", linestyle="--")
-plt.axvline(0, color="gray", linestyle="--")
-
-plt.xlabel("Change in Social Spending Per Capita ($)")
-plt.ylabel("Change in Violent Offenses per 100,000")
-plt.title("Changes in Social Spending and Violent Crime (2020–2025)")
-plt.show()
+    print(f"{spending} vs. {crime}: {correlation:.3f}")
 ```
 
-Both law enforcement spending and social spending have a similar pattern. Between 2020 and 2025, changes in law enforcement spending and social service spending per capita were weakly negatively correlated with changes in violent crime rates. The correlation coefficient is -0.248 for law enforcement spending and -0.220 for social spending. The correlation results suggest that counties that experience larger increases in either spending category tend to experience smaller increases in violent crime. Importantly, neither relationship is very strong and the correlations alone cannot establish that increased spending of either kind led to reductions in crime.
-
-### Result 2: The two types of spending are unrelated.
 
 ```{python}
-change_20_25_final["Law Enforcement Spending Change"].corr(
-    change_20_25_final["Social Spending Change"])
+display(plots[0])
+display(plots[1])
 ```
 
-The correlation coefficient between the change in law enforcement spending and the change in social spending doesn't support the hypothesis that counties that increase law enforcement spending are also increasing social spending. Changes in both spending categories seem to be unrelated. This is important because it explains that counties are not necessarily just increasing public spending overall (if this were the case you could expect correlation here), but certain differing factors are likely driving spending in each category. My data does not explain what these factors are, or what motivates changes in either type of spending.
+The two graphs below show changes in each type of spending plotted against changes in violent crime between the years 2020 and 2025.
 
-### Result 3: Social spending grew more over the period 2020-2025 than police spending
+Both law enforcement spending and social services spending show similar relationships with violent crime. Between 2020 and 2025, changes in law enforcement spending and social services spending per capita were weakly negatively correlated with changes in violent crime rates. The correlation coefficient was −0.248 for law enforcement spending and −0.220 for social services spending. These results suggest that counties experiencing larger increases in either type of spending tended to experience smaller increases or larger decreases in violent crime rates. However, neither relationship is very strong, and these correlations alone cannot establish that increased spending led to reductions in violent crime.
 
-```{python, #| echo: false}
-filezz = here("projects/wa-state-police-social-spending/_data/spending_change.csv")
-spending_change = pd.read_csv(filezz)
+```{python}
+display(plots[2])
+display(plots[3])
+```
+
+The relationship between spending and other offenses differs from the relationship shown for violent offenses. Changes in law enforcement spending per capita were positively correlated with changes in other crime rates, with a correlation coefficient of 0.361. In contrast, changes in social services spending per capita were weakly negatively correlated with changes in other crime rates, with a correlation coefficient of −0.201. This suggests that the relationship between social services spending and crime is relatively consistent across both crime categories, while the relationship between law enforcement spending and crime differs depending on the type of offense examined.
+
+```{python}
+#law enforcement spending and violent crime
+model_le_violent = smf.ols(
+    'Q("Violent Crime Rate Change") ~ Q("Law Enforcement Spending Change")',
+    data=change_20_25).fit()
+
+#social spending and violent crime
+model_social_violent = smf.ols(
+    'Q("Violent Crime Rate Change") ~ Q("Social Spending Change")',
+    data=change_20_25).fit()
+
+#law enforcement spending and other crime
+model_le_other = smf.ols(
+    'Q("Other Crime Rate Change") ~ Q("Law Enforcement Spending Change")',
+    data=change_20_25).fit()
+
+#social spending and other crime
+model_social_other = smf.ols(
+    'Q("Other Crime Rate Change") ~ Q("Social Spending Change")',
+    data=change_20_25).fit()
+```
+
+```{python}
+models = {
+    "Law Enforcement vs. Violent Crime": model_le_violent,
+    "Social Spending vs. Violent Crime": model_social_violent,
+    "Law Enforcement vs. Other Crime": model_le_other,
+    "Social Spending vs. Other Crime": model_social_other}
+
+#display summary of regression results
+regression_results = pd.DataFrame([
+    {
+        "Model": name,
+        "Coefficient": model.params.iloc[1],
+        "P-value": model.pvalues.iloc[1],
+        "R-squared": model.rsquared,
+        "Observations": int(model.nobs)
+    }
+    for name, model in models.items()])
+
+regression_results.round(3)
+```
+
+I constructed four simple linear regression models to test the statistical significance of the relationships observed in the scatterplots. Of the four models, only the relationship between law enforcement spending and other crime rates was statistically significant at the 5% level (p=0.033). The estimated coefficient suggests that a $1 greater increase in law enforcement spending per capita was associated with an increase of approximately 6.9 other offenses per 100,000 residents in the change in the crime rate. Importantly, this model only explains about 13% of the total variation in changes in other crime rates.
+
+Neither spending category was significantly associated with changes in violent crime rates, and social services spending was not significantly associated with changes in other crime rates. The R^2^ values are low across all of the models, which suggests that changes in spending alone have limited explanatory power for changes in crime rates.
+
+### Result 2: Controlling for changes in the other spending category produces similar results.
+
+```{python}
+#constructing the multiple regression models
+#both spending categories and violent crime
+model_both_violent = smf.ols(
+    'Q("Violent Crime Rate Change") ~ Q("Law Enforcement Spending Change") + Q("Social Spending Change")',
+    data=change_20_25).fit()
+
+#both spending categories and other crime
+model_both_other = smf.ols(
+    'Q("Other Crime Rate Change") ~ Q("Law Enforcement Spending Change") + Q("Social Spending Change")',
+    data=change_20_25).fit()
+```
+
+```{python}
+#display results from the multiple regression models
+multiple_regression_results = pd.DataFrame({
+    "Outcome": [
+        "Violent Crime",
+        "Violent Crime",
+        "Other Crime",
+        "Other Crime"],
+    "Spending Category": [
+        "Law Enforcement",
+        "Social Services",
+        "Law Enforcement",
+        "Social Services"],
+    "Coefficient": [
+        model_both_violent.params.iloc[1],
+        model_both_violent.params.iloc[2],
+        model_both_other.params.iloc[1],
+        model_both_other.params.iloc[2]],
+    "P-value": [
+        model_both_violent.pvalues.iloc[1],
+        model_both_violent.pvalues.iloc[2],
+        model_both_other.pvalues.iloc[1],
+        model_both_other.pvalues.iloc[2]]})
+
+multiple_regression_results.round(3)
+```
+
+Two multiple linear regression models were constructed to examine the relationship between each type of spending and crime while controlling for changes in the other spending category. The results were consistent with the simple linear regression models. Neither spending variable was significantly associated with changes in violent crime rates, and the two variables together explained only 11.2% of the variation in violent crime rate changes.
+
+In the model examining other offenses, law enforcement spending remained positively associated with changes in crime rates and statistically significant at the 5% level (p=0.034), even after controlling for changes in social services spending. Social services spending remained statistically insignificant. Together, the two spending variables explained 16.8% of the variation in changes in other crime rates. However, the overall model narrowly failed to have statistical significance at the 5% level (p=0.053).
+
+### Result 3: Changes in law enforcement and social services spending are largely uncorrelated.
+
+The correlation coefficient between changes in law enforcement spending per capita and changes in social services spending per capita is −0.021, indicating virtually no linear relationship between the two variables. Counties that experienced larger increases in law enforcement spending did not necessarily experience larger increases in social services spending. Similarly, the results provide little evidence of a trade-off between the two spending categories. The lack of correlation also helps explain why the coefficients in the multiple regression models are so similar to those in the simple linear regression models.
+
+```{python}
+#finding correlation coefficient
+spending_corr = change_20_25[
+    "Law Enforcement Spending Change"
+].corr(change_20_25["Social Spending Change"])
+
+print(f"Correlation coefficient: {spending_corr:.3f}")
+```
+
+### Result 4: Social services spending per capita grew faster than law enforcement spending per capita.
+
+```{python}
 #visualization of spending growth
-x = spending_change["Police Growth (%)"]
-y = spending_change["Social Growth (%)"]
+x = change_20_25["Police Growth (%)"]
+y = change_20_25["Social Growth (%)"]
 
 plt.scatter(x, y)
 
 plt.axline((0, 0), slope=1, color="red", linestyle="--")
 
-plt.xlabel("Police Spending Growth (%)")
-plt.ylabel("Social Spending Growth (%)")
-plt.title("3. Police vs. Social Spending Growth (2020–2025)")
+plt.xlabel("Law Enforcement Spending Growth (%)")
+plt.ylabel("Social Services Spending Growth (%)")
+plt.title("Law Enforcement vs. Social Services Spending Growth (2020–2025)")
 
 plt.show()
 ```
 
-*Note:* Importantly, spending has not yet been adjusted for inflation. This is a key next step that will bring the project towards its final version, and strengthen my analysis.
+```{python}
+change_20_25[
+    ["Police Growth (%)", "Social Growth (%)"]
+].agg(["mean", "median"]).round(2)
+```
 
-## How to understand these results
+Social services spending per capita grew faster than law enforcement spending per capita between 2020 and 2025. Across counties with data available for both years, law enforcement spending per capita increased by an average of 33.34%, while social services spending per capita increased by an average of 48.98%. This pattern was also observed when examining median spending growth, with law enforcement spending increasing by 31.58% and social services spending increasing by 42.51%. These are nominal growth rates that summarize county-level percentage changes in per capita spending. Because the pattern remains the same across both measures, it suggests that the difference in spending growth is not driven solely by extreme observations.
 
-My findings, above all, show difficulty in establishing a causal relationship between police and/or social spending and crime.
+The red dashed line in the scatterplot represents equal percentage growth in both spending categories. Counties above the line experienced greater percentage growth in social services spending, while counties below the line experienced greater percentage growth in law enforcement spending.
 
-Other studies have also struggled to show that one type of spending can actually meaningfully reduce crime. Amid calls to defund the police in the wake of the murder of George Floyd in 2020, some argued that defunding would spike crime. Interestingly, [@bump2020]'s review of spending on state and local police over the past 60 years showed no correlation nationally between spending and crime rates. Crime rates have steadily dropped over the last 60 years as spending has increased, and yet there is no correlation between the two.
+## Understanding the Results: Conclusion, Limitations, and Room for Further Research
 
-Some literature asserts that increased funding is only as good as its allocation. This means that where funds are deployed and how they are used matters a lot more than sheer amount. [@schwartz2025] found that there was a statistically significant relationship between the funding received by a specific unit of police and violent crime rates. As this unit's funding increased, violent crime rates decreased. This study supports the idea that allocation is the key to using spending as a crime reduction tool. Budgets are limited and it's essential to concentrate funds where they are most effective. My work treats "law enforcement spending" as a whole. A possible expansion of this project may break this category down into more specific channels to see if this impacts my findings.
+My findings, above all, demonstrate the difficulty of establishing a relationship between public spending and crime. While increases in social services spending per capita were negatively associated with changes in both violent and other crime rates, neither relationship was statistically significant. Law enforcement spending exhibited different relationships across the two crime categories, suggesting that the relationship between police spending and crime may depend on the type of offense examined. The relatively low explanatory power of the regression models suggests that aggregate spending measures alone are not enough to explain much of the variation in crime rate changes across Washington counties.
+
+Other research has similarly struggled to establish a clear relationship between aggregate public spending and crime rates. Amid calls to defund the police in the wake of the murder of George Floyd in 2020, some argued that defunding would spike crime. Interestingly, a 2020 study of spending on state and local police over the past 60 years showed no correlation nationally between spending and crime rates [@bump2020]. Crime rates have decreased overall over the last 60 years as spending has increased, and yet there is no correlation between the two. This makes sense in the broader context of crime research. Crime is influenced by a variety of socioeconomic factors. Public spending may work to address these factors, but it is challenging to directly link crime to spending. 
+
+Some literature asserts that increased funding is only as good as the efficacy of its allocation. This means that where funds are deployed and how they are used matters a lot more than sheer amount. One study found that there was a statistically significant relationship between the funding received by a specific unit of police and violent crime rates [@schwartz2025]. As this unit's funding increased, violent crime rates decreased. This study supports the idea that the allocation of funds, rather than simply the total amount spent, may be important in determining the effectiveness of law enforcement spending as a crime reduction strategy. Budgets are limited and it's essential to concentrate funds where they are most effective. My work treats law enforcement spending as a whole. A possible expansion of this project would disaggregate both law enforcement and social services expenditures into more specific spending categories to determine whether doing so improves our ability to explain variation in crime rates.
+
+Further, the positive association between law enforcement spending and other crime rates that was shown in Result 1 and Result 2 does not necessarily suggest that increased law enforcement spending causes crime to increase. A possible explanation for this observation is reverse causality. Counties experiencing increases in crime may respond by increasing their law enforcement spending [@padrick2021]. Another possible explanation is how crime is measured. Increased law enforcement funding may expand police departments' capacity to investigate and record offenses, potentially increasing the number of reported offenses without a corresponding increase in actual criminal activity. This highlights a limitation of crime data itself: the data capture only offenses reported to or recorded by law enforcement, rather than all criminal activity.
+
+A further limitation of this analysis is the substantial variation in population across Washington counties. In counties with small populations, small changes in the number of reported offenses can produce large changes in crime rates. Further, counties must maintain certain basic law enforcement and social services regardless of population size (these are fixed costs), which may contribute to higher per capita expenditures in smaller counties. As a result, smaller counties may have disproportionate influence over the results of the regression models.
+
+A final consideration is that this project rests on the underlying assumption that crime reduction is an indicator of successful public spending. However, reductions in crime do not necessarily improve social welfare as a whole. A 2021 study found that policing strategies that reduce crime may also impose social costs, and these costs are disproportionately borne by Black and Hispanic communities [@owens2021]. Evaluating the effectiveness of public spending therefore requires consideration not only of its relationship with crime rates, but also of its broader social consequences and how its costs and benefits are distributed across communities.

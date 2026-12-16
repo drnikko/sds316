@@ -4,7 +4,7 @@ author:
   - "Julia Laney"
 date: 2026-09-30
 categories: [Police spending, Social spending, Crime reduction, Municipal budget, Washington state, Government involvement] 
-image: "wa-flag.webp"  
+image: "two-flags.jpg"  
 bibliography: bibliography.bib
 ---
 
@@ -14,6 +14,7 @@ This project explores the breakdown of police spending and social spending in ea
 
 ### Components
 
+- [Home](index.qmd)
 - [Research Plan](research-plan.qmd) 
 - [Exploratory Data Analysis](stage2.qmd)
 - [Initial draft writing & reflection](stage2-writing.qmd)

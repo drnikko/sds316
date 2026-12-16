@@ -276,9 +276,6 @@ county_data.to_csv(
 
 ```
 
-## How have law enforcement spending, social spending, and crime changed over time?
-
-
 ## Do counties that increase police spending experience changes in violent crime?
 
 ```{python}
@@ -343,7 +340,7 @@ change_20_25["Law Enforcement Spending Change"].corr(
     change_20_25["Violent Crime Rate Change"])
 ```
 
-Counties ounties with larger increases in law enforcement spending per capita tended to experience smaller increases, or larger decreases, in violent crime rates between 2020 and 2025.
+Counties with larger increases in law enforcement spending per capita tended to experience smaller increases, or larger decreases, in violent crime rates between 2020 and 2025.
 
 
 ### Which counties influence Plot 1 the most?
@@ -412,7 +409,7 @@ The coefficient doesn't support the hypothesis that counties that increase law e
 #print(model.summary())
 ```
 
-The multiple linear regression model found negative coefficients for both spending categories. The estimated coefficient for law enforcement spending was −0.347 (p=0.139), and the coefficient for social spending was −0.256 (p=0.185). Neither relationship was statistically significant at the 5% level. The model can explain approximately 11.2% of the variation in violent crime rate changes across the 35 counties included in the analysis (4 counties were excluded due to missing values). These results don't provide sufficient evidence to establish statistically significant relationships betwee the variables.
+The multiple linear regression model found negative coefficients for both spending categories. The estimated coefficient for law enforcement spending was −0.347 (p=0.139), and the coefficient for social spending was −0.256 (p=0.185). Neither relationship was statistically significant at the 5% level. The model can explain approximately 11.2% of the variation in violent crime rate changes across the 35 counties included in the analysis (4 counties were excluded due to missing values). These results don't provide sufficient evidence to establish statistically significant relationships between the variables.
 
 ## Are police spending and social spending increased proportionately?
 
