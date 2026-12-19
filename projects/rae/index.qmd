@@ -13,9 +13,9 @@ bibliography: bibliography.bib
 
 Prison gerrymandering is the phenomenon of counting incarcerated individuals at the address of their carceral facility for the purpose of redistricting. The practice reflects the U.S. Census, whose "usual residence rule" stipulates that individuals be counted at “the place where they live and sleep most of the time” on Census Day. However, though counting incarcerated people at their carceral addresses is consistent with U.S. Census Bureau policy, this practice has a wide range of knock-on effects. For example, a counterfactual analysis by Remster et. al. revealed that prison gerrymandering inflates the influence of voters in the predominantly white counties where carceral facilities are located, while simultaneously deflating the voting power of those in the predominantly Black neighborhoods from which, by virtue of the racialized nature of American mass incarceration, incarcerated individuals tend to be drawn[@remster2018shifting]. Further, since these majority white counties are typically suburban and rural, whereas the predominantly Black neighborhoods are often urban, Remster et. al. argue that prison gerrymandering also displaces voting power from urban areas out to suburban and rural ones[@remster2018shifting]. The electoral effects of this shift remain an open question. In a study of New York State after its prohibition on prison gerrymandering, Williamson and King estimate that the state's ban did have electoral consequences, to the benefit of state Democrats.[@williamson2022redistricting] However, in their ensemble analysis on New York State maps before and after its prison gerrymandering ban, White et. al. assert that the legislation had very little impact on the possible electoral results.[@white2024prison]
 
-This project investigates a very similar question, asking: Would a statewide prison gerrymandering ban have a measurable impact on the number of minority black state house districts in Texas? This shift from a focus on partisan outcomes to racial ones is motivated by a few considerations: first, the availability of the counterfactual data on which the analysis is based, which includes adjusted demographic totals by Census block, but no information on adjusted electoral results. Second, this analysis is also motivated by outside research conducted by the author on detecting minority vote dilution during redistricting.
+This project investigates a very similar question, asking: Would a statewide prison gerrymandering ban have a measurable impact on the number of minority black state house districts in Texas? This shift from a focus on partisan outcomes to racial ones is motivated by a few considerations: first, the availability of the counterfactual data on which the analysis is based, which includes reallocated demographic totals by Census block, but no information on post-reallocation electoral results. Second, this analysis is also motivated by outside research conducted by the author on detecting minority vote dilution during redistricting.
 
-Similar to Williamson and King, this project takes a counterfactual approach; using Remster et. al.'s adjusted Census block level population counts, which correctly reassign prisoners to their home counties, an ensemble method is used to determine the range of possible TX electoral maps under the original and counterfactual demographic conditions[@williamson2022redistricting][@kramer2026dataset]. For each possible map, the number of majority Black, majority Latino, and majority-person-of-color (POC) districts are counted, providing a plausible distribution of the number of Black and Latino districts per plan under both the original and counterfactual conditions.
+Similar to Williamson and King, this project takes a counterfactual approach; using Remster et. al.'s reallocated Census block level population counts, which correctly reassign prisoners to their home counties, an ensemble method is used to determine the range of possible TX electoral maps under the original and counterfactual demographic conditions[@williamson2022redistricting][@kramer2026dataset]. For each possible map, the number of majority Black, majority Latino, and majority-person-of-color (POC) districts are counted, providing a plausible distribution of the number of Black and Latino districts per plan under both the original and counterfactual conditions.
 
 ::: callout-Results
 Initial results reveal that the distribution of minority-majority districts per plan is either not affected or is negatively affected by reallocation of incarcerated individuals . However, further investigation is necessary to verify this claim.
@@ -23,7 +23,9 @@ Initial results reveal that the distribution of minority-majority districts per 
 
 ## About the Data
 
-This dataset contains 2020 Census demographic data at the Census block level for Texas. Each row represents a single Census block, and the dataset holds original and adjusted demographic information for all 668,757 blocks in the state. The demographics that the dataset tracks are the original and adjusted total population of a block and the total Black, White, Latino, and "other" populations, where all four categories follow the U.S. Census definitions.
+This dataset contains 2020 Census demographic data at the Census block level for Texas. Each row represents a single Census block, and the dataset holds original and reallocated demographic information for all 668,757 blocks in the state. The demographics that the dataset tracks are the original and reallocated total population of a block and the total Black, White, Latino, and "other" populations, where all four categories follow the U.S. Census definitions.
+
+Note that across this report the words "original" and "unadjusted" are used interchangably to refer to the unmodified version of the data that the U.S. Census releases. "Adjusted" and "reallocated" indicate the data that @remster2018shifting modified.
 
 ## The Process
 
@@ -37,173 +39,244 @@ To perform EDA, counterfactual data at the state house district level was merged
 
 MCMC analysis was performed at the Census block level. Counterfactual data was merged with TX Census block geometry by 15-digit GEOID[@tlc2020blocks]. No data was lost as a result of the merge.
 
-Further, in an effort to speed up running the chain, an attempt was made to aggregate Census blocks at the Census tract level, which would result in a 10-fold reduction in the number of geographic regions on which the ReCom sampling method would run. However, this methodology was revealed to have severe limitations when comparing the original and adjusted population data.
+Further, in an effort to speed up running the chain, an attempt was made to aggregate Census blocks at the Census tract level, which would result in a 10-fold reduction in the number of geographic regions on which the ReCom sampling method would run. However, this methodology was revealed to have severe limitations since Census tracts do not align with the existing TX State House map.
 
 The final analysis was done at the Census block level.
 
 ### Exploratory Data Analysis
 
-#### Which districts change drastically after adjustment?
-
-Most of the districts that are too big after reallocation are near/encompassing cities, while the ones that shrink are in rural regions. This makes sense given Remster et. al.'s conclusions. One district that seems to defy this pattern is one the top right of the state; it is too large after redistricting, but does not contain a major Texas city.
+#### Which districts change in size most drastically after population reallocation?
 
 ```{python}
-#| echo: false
+#| echo: False
 import pandas as pd
 import numpy as np
-import geopandas as gpd
 import matplotlib.pyplot as plt
-import shapely
+import geoplot as gplt
+import geopandas as gpd
+import osmnx as ox
+import geoplot.crs as gcrs
+from great_tables import GT
+import matplotlib.patches as patches
+```
 
-from gerrychain import  (
-    GeographicPartition,
-    Partition,
-    Graph,
-    MarkovChain,
-    updaters,
-    constraints,
-    accept,
-    Election,
+```{python}
+#| echo: False
+#importing datad
+district_shape = gpd.read_file('data/TX-2022-State-House-district-shapes-no-landmarks.geojson')
+df_dist = pd.read_excel('data/Texas_district_reallocation_results.xlsx')
+
+#merging the reallocated data with the district shapes 
+df_dist_wshape = df_dist.merge(district_shape, how = 'left', left_on= 'district_h', right_on= 'id') 
+gdf = gpd.GeoDataFrame(df_dist_wshape)
+
+#creation of gcrs was done with Gemini
+tx_3081 = gcrs.LambertConformal(
+    central_longitude=-100.0,
+    central_latitude=31.1666666666667,
+    standard_parallels=(27.4166666666667, 34.9166666666667),
+    false_easting=1000000,
+    false_northing=1000000,
 )
-from gerrychain.proposals import ReCom
-from gerrychain.constraints import contiguous
-from gerrychain.examples import gerrymandria
-from functools import partial
-import pandas
-from gerrychain.accept import always_accept
-from gerrychain.constraints import single_flip_contiguous
-from gerrychain.proposals import propose_random_flip
-from gerrychain.constraints import contiguous
 
-import tqdm
+#grabbing the geocoded locations of the five largest TX cities for plotting
+Dallas_long_lat = ox.geocoder.geocode('Dallas, TX')
+Houston_long_lat = ox.geocoder.geocode('Houston, TX')
+El_Paso_long_lat = ox.geocoder.geocode('El Paso, TX')
+Austin_long_lat = ox.geocoder.geocode('Austin, TX')
+San_Antonio_long_lat = ox.geocoder.geocode('San Antonio, TX')
+
+#creating a data frame of these cities
+cities_df = pd.DataFrame(data = {'City': ['Dallas', 'Austin', "San Antonio", 'El Paso', 'Houston'], 'lat':[Dallas_long_lat[0], Austin_long_lat[0], San_Antonio_long_lat[0], El_Paso_long_lat[0], Houston_long_lat[0]], 'lon':[Dallas_long_lat[1], Austin_long_lat[1], San_Antonio_long_lat[1], El_Paso_long_lat[1], Houston_long_lat[1]]})
+cities_df = gpd.GeoDataFrame(cities_df, geometry=gpd.points_from_xy(cities_df['lon'], cities_df['lat'],))
+cities_df = cities_df.set_crs('EPSG:4326')
+cities_df = cities_df.to_crs('EPSG:3081')
 ```
 
 ```{python}
-#| echo: false
-
-# load in block level data
-df = pd.read_excel('data/Texas_district_reallocation_results.xlsx')
-
-# importing the 2022 HD shapes (this should be pre- recent mid-decade redistricting)
-dist_shape = gpd.read_file('data/TX-2022-State-House-district-shapes-no-landmarks.geojson')
-
-# switching the coordinate system for plotting
-dist_shape = dist_shape.to_crs('EPSG:3081')
+#| echo: False
+#data wrangling to plot the change in the POC population
+gdf['changepoc']=gdf['changepop']-gdf['changew']
+gdf['poc']=gdf['total']-gdf['white']
+gdf['adjpoc']=gdf['adjtotal']-gdf['adjwhite']
 ```
 
 ```{python}
-#| echo: false
-df_geom = pd.merge(
-    dist_shape[['id', 'geometry']],
-    df,
-    how='left',
-    left_on='id',
-    right_on='district_h'
-).drop(['id'], axis=1, errors='ignore')
+#| echo: False
+#| fig-cap: "Side-by-side maps of TX State House districts scaled by their unadjusted (left) and reallocated populations (right)"
+#plotting districts scaled by unadjusted population
+fig, axes = plt.subplots(1, 2, subplot_kw={'projection':tx_3081})
 
-df_geom['size'] = np.where(df_geom['toobig'] == 1.0, 'big',
-np.where(df_geom['toosmall'] == 1.0, 'small', 'neither'))
-```
+#attempted to add circles around the relevant districts but unable to do that
 
-```{python}
-#| echo: false
-color_map = {'neither': 'lightgrey', 'big': 'red', 'small': 'orange'}
-color = df_geom['size'].map(color_map)
-df_geom.plot(color = color)
-```
+# circle = patches.Circle(
+#     xy=(-95.8,31.8),
+#     radius=2,
+#     edgecolor='blue',
+#     fill = False,
+#     # alpha=0.3,
+#     transform = tx_3081_c,
+#     zorder=3
+# )
+# axes[0].add_patch(circle)
 
-#### Racial demographics of the regions most impacted
+cities_df.plot(ax = axes[0], markersize=8, color = 'pink', zorder = 2)
 
-#### Black population
+gplt.cartogram(gdf[:150], projection=tx_3081,
+   scale='total', color = '#104535', ax = axes[0], alpha = 0.5, zorder = 1)
+axes[0].set_title('Unadjusted population')
 
-Districts that lose individuals seem to lose more Black individuals than districts that gain individuals tend to gain.
+cities_df.plot(ax = axes[1], markersize=8, color = 'pink', zorder = 2)
+# prisons_df.plot(ax = axes[0,0], markersize=8, color = 'r', zorder = 3)
 
-```{python}
-# | echo: False
-rel_districts = list(df_geom[df_geom['size'] != 'neither']['district_h'])
-
-```
-
-```{python}
-#| echo: false
-fig, ax = plt.subplots()
-
-# df_geom['pct_black'] = df_geom['black'] / df_geom['total']
-
-df_geom.plot(ax = ax, color = 'lightgrey')
-
-df_select = df_geom[df_geom['district_h'].isin(rel_districts)]
-
-df_select.plot(ax = ax, column = 'changeb', legend = True)
-
-plt.title('Change in Black population in districts that change signicantly after adjustment')
-
-df_geom[df_geom['toosmall'] == 1.0].plot(ax = ax, column = 'size', alpha = 0.5, hatch = '||', hatchcolor = 'white')
-
-plt.show()
+gplt.cartogram(gdf[:150], projection=tx_3081,
+   scale='adjtotal', color = '#104535', ax = axes[1], alpha = 0.5, zorder = 1)
+axes[1].set_title('Reallocated Population')
+plt.tight_layout()
 
 ```
 
-#### Latino population
+After reallocation, multiple districts shrink, with two extreme examples occuring in East TX, north of Houston. This suggests that these two districts may contain large prisons.
 
-Districts that lose individuals seem to lose more Latino individuals than districts that gain individuals tend to gain. However, the increases in Latino individuals in gain districts appears to be greater than their increases in Black individuals.
+#### What if we only look at the change in POC population?
 
 ```{python}
-#| echo: false
-fig, ax = plt.subplots()
+#| echo: False
+#| fig-cap-location: bottom
+#| fig-cap: "Side-by-side maps of TX State House districts scaled by their unadjusted (left) and reallocated non-white populations (right)"
 
-df_geom['pct_latino'] = df_geom['latino'] / df_geom['total']
+#plotting districts scaled by unadjusted POC population
 
-df_geom.plot(ax = ax, color = 'lightgrey')
+#plotting districts scaled by unadjusted population
+fig, axes = plt.subplots(1, 2, subplot_kw={'projection':tx_3081})
 
-df_select = df_geom[df_geom['district_h'].isin(rel_districts)]
+cities_df.plot(ax = axes[0], markersize=8, color = 'pink', zorder = 2)
 
-df_select.plot(ax = ax, column = 'changel', legend = True)
+gplt.cartogram(gdf[:150], projection=tx_3081,
+   scale='poc', color = '#104535', ax = axes[0], alpha = 0.5, zorder = 1)
+axes[0].set_title('Unadjusted POC population')
 
-plt.title('Change in Latino population in districts that change signicantly after adjustment')
+cities_df.plot(ax = axes[1], markersize=8, color = 'pink', zorder = 2)
+# prisons_df.plot(ax = axes[0,0], markersize=8, color = 'r', zorder = 3)
 
-df_geom[df_geom['toosmall'] == 1.0].plot(ax = ax, column = 'size', alpha = 0.5, hatch = '||', hatchcolor = 'white')
-
-plt.show()
+gplt.cartogram(gdf[:150], projection=tx_3081,
+   scale='adjpoc', color = '#104535', ax = axes[1], alpha = 0.5, zorder = 1)
+axes[1].set_title('Reallocated POC population')
+plt.tight_layout()
 ```
 
-#### Non-white population
+It's hard to tell if anything changes!
 
-Loss districts can lose up to over 8,000 POC individuals, while gain districts only gain a fraction of that value at most.
+##### Lets try and make this a little clearer
 
 ```{python}
-#| echo: false
-fig, ax = plt.subplots()
-
-# df_geom['pct_n_white'] = (df_geom['latino'] + df_geom['black'] + df_geom['other']) / df_geom['total']
-
-df_geom['change_n_white'] = (df_geom['changel'] + df_geom['changeb'] + df_geom['changeo']) 
-# / df_geom['total']
-
-df_geom.plot(ax = ax, color = 'lightgrey')
-
-df_select = df_geom[df_geom['district_h'].isin(rel_districts)]
-
-df_select.plot(ax = ax, column = 'change_n_white', legend = True)
-
-df_geom[df_geom['toosmall'] == 1.0].plot(ax = ax, column = 'size', alpha = 0.5, hatch = '||', hatchcolor = 'white')
-
-plt.title('Change in non-white population in districts that change signicantly after adjustment')
-
+#| echo: False
+#| fig-cap-location: bottom
+#| fig-cap: "TX State House districts shaded by the change in their non-white popluations after reallocation"
+fig, ax = plt.subplots(subplot_kw={'projection':tx_3081})
+gplt.choropleth(gdf[:150], projection=tx_3081, hue='changepoc', cmap = 'BrBG', legend = True, ax = ax, zorder = 1)
+cities_df.plot(ax = ax, markersize=8, color = 'pink', zorder = 2)
+# prisons_df.plot(ax = ax, markersize=8, color = 'r', zorder = 3)
+plt.title('TX districts shaded by change in POC population')
 plt.show()
 ```
 
-Because gain districts receive far fewer Black/Latino/POC individuals than loss districts lose, its unclear whether the number of majority-minority districts is likely to shift between the original and adjusted sample maps.
+Those same two extreme cases in East TX also see the largest decrease in specifically POC individuals after reacllocation. This suggests that the prisons in these two districts may contain large absolute POC populations.
+
+#### Do the districts with the largest decreases in POC after reallocation contain prisons?
+
+```{python}
+#| echo: False
+#grabbing the location of the largest prisons in TX for plotting 
+coff = ox.geocoder.geocode('Tennessee Colony, TX 75884')
+estelle = ox.geocoder.geocode('Huntsville, TX 77320')
+
+#creating a geodataframe of these locations
+prisons_df = pd.DataFrame(data = {'Facility': ['Coffield', 'Estelle'], 'lat': [coff[0], estelle[0]], 'lon': [coff[1], estelle[1]]})
+prisons_df = gpd.GeoDataFrame(prisons_df, geometry=gpd.points_from_xy(prisons_df['lon'], prisons_df['lat'],))
+prisons_df = prisons_df.set_crs('EPSG:4326')
+prisons_df = prisons_df.to_crs('EPSG:3081')
+```
+
+```{python}
+#| echo: False
+#| fig-cap: "TX State House districts shaded by the change in their non-white popluations after reallocation with two state prisons, H. H. Coffield and W. J. Estelle, locations overlaid"
+
+fig, ax = plt.subplots(subplot_kw={'projection':tx_3081})
+gplt.choropleth(gdf[:150], projection=tx_3081, hue='changepoc', cmap = 'BrBG', legend = True, ax = ax, zorder = 1)
+cities_df.plot(ax = ax, markersize=8, color = 'pink', zorder = 2)
+prisons_df.plot(ax = ax, markersize=8, color = 'r', zorder = 3)
+plt.title('TX districts shaded by change in POC population')
+plt.show()
+```
+
+The red dots show the two of the largest state prisons in TX, the H. H. Coffield Unit in Tenessee Colony, TX and The W. J. Estelle Unit in Hunstville, TX. They're clearly contained within the boundaries of the extreme districts in East TX, confirming the hypothesis that the districts with the largest prisons see extreme change in their POC population after reallocation.
+
+#### Does reallocation change the number of minority-majority districts in the current map?
+
+However, knowing that prison-containing districts lose up to 10,000 POC individuals after reallocation gives us no information about the electoral consequences of this population redistribution. Let's examine the number of majority-minority districts that this current map contains before and after population reallocation.
+
+```{python}
+#| echo: False
+#data wrangling 
+df_dist_wshape = df_dist_wshape.iloc[:150]
+
+df_dist_wshape['maj_min'] = np.where(1-(df_dist_wshape['white']/ df_dist_wshape['total'])>.5, 1, 0)
+
+# df_dist_wshape['maj_min'].sum()
+
+df_dist_wshape['maj_min_adj'] = np.where(1-(df_dist_wshape['adjwhite']/ df_dist_wshape['adjtotal'])>.5, 1, 0)
+# df_dist_wshape['maj_min_adj'].sum()
+
+df_dist_wshape['black_maj'] = np.where(df_dist_wshape['black']/ df_dist_wshape['total']>.5, 1, 0)
+# df_dist_wshape['black_maj'].sum()
+
+df_dist_wshape['black_maj_adj'] = np.where(df_dist_wshape['adjblack']/ df_dist_wshape['adjtotal']>.5, 1, 0)
+# df_dist_wshape['black_maj'].sum()
+
+df_dist_wshape['hispanic_maj'] = np.where(df_dist_wshape['latino']/ df_dist_wshape['total']>.5, 1, 0)
+# df_dist_wshape['hispanic_maj'].sum()
+
+df_dist_wshape['latino_maj_adj'] = np.where(df_dist_wshape['adjlatino']/ df_dist_wshape['adjtotal']>.5, 1, 0)
+# df_dist_wshape['latino_maj_adj'].sum()
+```
+
+```{python}
+#| echo: False
+#creating data frame for great table formatting
+list_ = ['Black', 'Latino', 'POC']
+original = [df_dist_wshape['black_maj'].sum(), df_dist_wshape['hispanic_maj'].sum(), df_dist_wshape['maj_min'].sum()]
+adjusted = [df_dist_wshape['black_maj_adj'].sum(), df_dist_wshape['latino_maj_adj'].sum(), df_dist_wshape['maj_min_adj'].sum()]
+table_df = pd.DataFrame(data = {'Demographic': list_, 'Actual':original, 'Reallocated':adjusted})
+```
+
+```{python}
+#| echo: False
+#| tbl-cap: "Table of the number of Black-, Latino-, and non-white-majority TX State House districts for the unadjusted and reallocated population data"
+
+#creating great table
+table = (
+    GT(table_df)
+    .tab_header(
+        title="Majority-Minority District Count",
+    )
+)
+
+table
+# GT.save(table, 'GT.png')
+```
+
+It appears that there is no change in the number of Black-, Latino-, and minority-majority districts in the current TX State House map across the two population datasets. So, going forward, I hypothesize that reallocation will have no effect on distribution of Black-, Latino-, and minority-majority district counts for **all possible** TX State House maps.
 
 ## The Results
 
 ```{python}
-#| echo: false
+#| echo: False
 # graph = Graph.from_json('adj_graph_block_cnty.json')
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # # from sqlalchemy import alias
 # from gerrychain.updaters import Tally, cut_edges
 
@@ -254,7 +327,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 #finding the initial partition (starting map)
 #this runs an error -- can't find balanced partition
 #could use existing map? 
@@ -272,20 +345,20 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # Partition(graph, assignment = node_assignments, updaters = my_updaters)
 # tx_chain_og.initial_partition = partition_og
 # tx_chain_adj.initial_partition = partition_adj
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # tx_chain_og.add_updaters(my_updaters_og)
 # tx_chain_adj.add_updaters(my_updaters_adj)
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # ideal_population_og = sum(tx_chain_og.initial_partition["population"].values()) / len(
 #     tx_chain_og.initial_partition
 # )
@@ -296,7 +369,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # tx_chain_og.proposal_fn = ReCom.district_pairs_mst(
 #     pop_col="total",
 #     pop_target=ideal_population_og,
@@ -318,7 +391,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # # replacing NaN boundary perim values with 0 instead for graph saving purposes
 # for node_i in range(len(adjusted_blk)):
 #     # partition_adj.graph.node_data(node_i)["boundary_perim"] = 0.0
@@ -326,7 +399,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # from binary_ensemble import BendlEncoder
 
 # encoder_og = BendlEncoder("saved-run-with-adj_og.bendl", overwrite=True)
@@ -339,7 +412,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # encoder_adj = BendlEncoder("saved-run_adj.bendl", overwrite=True)
 
 # stored_graph_adj = encoder_adj.add_graph(tx_chain_adj.initial_partition.graph.to_networkx_graph(), sort=None)
@@ -350,7 +423,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # Initialize lists for original chain
 # total =  []
 # black = []
@@ -400,7 +473,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # data_og_black.to_csv('data_og_black.csv')
 # data_og_hispanic.to_csv('data_og_hispanic.csv')
 # data_og_white.to_csv('data_og_white.csv')
@@ -410,12 +483,12 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # block_geoms = adjusted_blk[['blockid', 'geometry']]
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # #this code was created with the help of Gemini
 # def plot_fast_district_outlines(this_assignment, output_path=None):
 #     # Instant lookup of district IDs aligned with gdf_aligned rows
@@ -443,7 +516,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # total =  []
 # black = []
 # white = []
@@ -491,13 +564,13 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # for i, this_assignment in enumerate(assignment_list_og):
 #     plot_fast_district_outlines(this_assignment, f"Map_{i*1000}_adj.png")
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 #load in data from the simulation (so we don't have to rerun the simulation everytime)
 # data_adj_pct_black = pd.read_csv('projects/rae/results/adjusted/dataframes/data_adj_pct_black.csv')
 # data_og_pct_black = pd.read_csv('projects/rae/results/original/dataframes/data_og_pct_black.csv')
@@ -508,7 +581,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # #|echo: False
 # fig, ax = plt.subplots()
 # maj_black_adj= []
@@ -535,7 +608,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#|echo: False
+#| echo: False
 # fig, ax = plt.subplots()
 # maj_latino_adj= []
 # for i in range(20000):
@@ -559,7 +632,7 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 ```
 
 ```{python}
-#| echo: false
+#| echo: False
 # fig, ax = plt.subplots()
 # maj_POC_adj= []
 # for i in range(20000):
@@ -586,27 +659,27 @@ Because gain districts receive far fewer Black/Latino/POC individuals than loss 
 
 ::: {layout: \[47, -6, 47\], \[47, -6, 47\]}
 
-![Adjusted Map (Step 0)](results/adjusted/map_images/Map_0_adj.png){width="450"}
+![Map created with reallocated data (Step 0)](results/adjusted/map_images/Map_0_adj.png){width="450"}
 
-![Adjusted Map (Step 4,000)](results/adjusted/map_images/Map_4000_adj.png){width="450"}
+![Map created with reallocated data (Step 4,000)](results/adjusted/map_images/Map_4000_adj.png){width="450"}
 
-![Adjusted Map (Step 8,000)](results/adjusted/map_images/Map_8000_adj.png){width="450"}
+![Map created with reallocated data (Step 8,000)](results/adjusted/map_images/Map_8000_adj.png){width="450"}
 
-![Adjusted Map (Step 12,000)](results/adjusted/map_images/Map_12000_adj.png){width="450"}
+![Map created with reallocated data (Step 12,000)](results/adjusted/map_images/Map_12000_adj.png){width="450"}
 
 A sample of plausible 2020 TX state house district maps. :::
 
 #### Distribution of several different features of simulated maps
 
-We see that the distribution of the total Black-majority districts in a plan does not differ visually between the samples created via the adjusted and non-adjusted data.
+We see that the distribution of the total Black-majority districts in a plan does not differ visually between the samples created via the reallocated and unadjusted data.
 
 ![](results/Black-maj_distribution.png)
 
-Likewise, the distribution of the total Latino-majority districts in a plan for the non-adjusted sample is shifted rightward from that of its adjusted counterpart. That is, it appears that the plans created with the non-adjusted population data produce greater numbers of majority Latino districts, more often.
+Likewise, the distribution of the total Latino-majority districts in a plan for the unadjusted sample is shifted rightward from that of its reallocated counterpart. That is, it appears that the plans created with the unadjusted population data produce greater numbers of majority Latino districts, more often.
 
 ![](results/Latino-maj_distribution.png)
 
-A similar pattern repeats for the distribution of POC-majority districts. The sampled plans created using the adjusted population data seem to allocate fewer majority POC districts than the sampled plans created using the non-adjusted data.
+A similar pattern repeats for the distribution of POC-majority districts. The sampled plans created using the reallocated population data seem to allocate fewer majority POC districts than the sampled plans created using the unadjusted data.
 
 ![](results/POC-maj_distribution.png)
 

@@ -12,8 +12,7 @@ bibliography: bibliography.bib
 
 This project explores the relationship between police spending, social spending, and crime in Washington state counties. Police spending and the allocation of funds between police and social services is a widely discussed topic. Some studies assert that increased police spending fails to reduce crime and that increased social spending is a better tool for long-term crime reduction. The effectiveness of funding largely comes down to how it is allocated.
 
-A multiple regression analyzing the relationship between police spending and crime and social spending and crime found that neither was statistically significant, with the two spending variables explaining only 11.2% of the variation in violent crime rate changes among the counties included in the regression. Interestingly, changes in law enforcement and social spending were largely uncorrelated with one another, which suggests that growth in one category does not necessarily accompany growth in the other. Despite their similarly weak associations with crime, social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%. These findings highlight the difficulty in establishing a relationship between spending and crime. 
-
+A multiple regression analyzing the relationship between police spending and crime and social spending and crime found that neither was statistically significant, with the two spending variables explaining only 11.2% of the variation in violent crime rate changes among the counties included in the regression. Interestingly, changes in law enforcement and social spending were largely uncorrelated with one another, which suggests that growth in one category does not necessarily accompany growth in the other. Despite their similarly weak associations with crime, social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%. These findings highlight the difficulty in establishing a relationship between spending and crime.
 
 ::: callout-important
 There is a weak and statistically insignificant relationship between police spending, social spending, and crime. Social spending per capita grew faster than law enforcement spending per capita between 2020 and 2025, averaging about 49% growth compared to 33%.
@@ -33,7 +32,7 @@ Crime and spending data were joined together into a single dataframe for analysi
 
 Early exploratory data analysis focused on the year 2025. I wanted to answer: 1. On average, how much did counties spend on police and social services?, and 2. What, if any, relationship exists between either type of spending and crime?
 
-I found that in 2025, Washington counties spent an average of $24,960,060 on law enforcement and $65,967,350 on social services. This challenged my initial assumption that police spending would be higher.
+I found that in 2025, Washington counties spent an average of \$24,960,060 on law enforcement and \$65,967,350 on social services. This challenged my initial assumption that police spending would be higher.
 
 From here, I made a scatterplot that plotted law enforcement spending per capita against the violent crime rate.
 
@@ -156,7 +155,8 @@ The correlation coefficient between the change in law enforcement spending and t
 
 ### Result 3: Social spending grew more over the period 2020-2025 than police spending
 
-```{python, #| echo: false}
+```{python}
+#| echo: false
 filezz = here("projects/wa-state-police-social-spending/_data/spending_change.csv")
 spending_change = pd.read_csv(filezz)
 #visualization of spending growth
