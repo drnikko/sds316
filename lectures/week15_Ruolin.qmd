@@ -1,0 +1,96 @@
+---
+title: "Forced to Work, Punished with Isolation"
+subtitle: "Labor in Prision and it's Relation with Solitary Confinement"
+description: "Discussion of how solitary confinement is used to compel prison labor" # appears in the lecture notes round up
+author: "Ruolin Kang"
+topics:
+- "Prison labor"
+- "Solitary confinement"
+- "Involuntary servitude"
+categories: ["seminar"]
+format:
+  revealjs:
+    theme: [serif, seminar.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+---
+
+## Today's Agenda
+
+-  Get a glimpse at how solitary confinement and prison labor are connected
+-  Last class of the semester!
+-  Ready for Break?
+
+
+<!--https://quarto.org/docs/presentations/revealjs/ -->
+
+# Discussion
+
+<!-- Discussion Leader: Add your slides here -->
+
+<!-- Don't forget to PREVIEW the slide show in positron to make sure your changes look how you want them to! -->
+
+## Articles
+
+News item:
+
+- [Judge Orders Colorado to Stop Throwing Prisoners in Solitary for Refusing to Work](https://boltsmag.org/colorado-ruling-forced-prison-labor/) — Bolts (March 2026)
+
+Inside journalism:
+
+- [If I Ask For A Raise, I Fear Retaliation From the Prison System](https://prisonjournalismproject.org/2025/04/08/why-its-hard-to-get-raises-in-prison/) — Kimberly C., Prison Journalism Project
+
+Main Reading:
+
+- [Compelling Labor and Chilling Dissent: Creative Resistance to Coercive Uses of Solitary Confinement in Prisons and Immigration Detention Centers](https://journals.law.harvard.edu/blackletter/wp-content/uploads/sites/92/2020/07/HBK107_crop.pdf) — Savannah Kumar, Harvard Journal on Racial & Ethnic Justice (2020)
+
+## Relevance
+Usually we thought about solitary confinement and prison labor as two sepaeate issues. These pieces show that they are, in a way, connected. In many prision, refusing to work can land one in solitary. The 13th Amendment still allows involuntray servitude "as a punisment for crime," and solotary is one of the tools that makes this "voluntary" work mandatory.
+
+## News Item: Colorado Ruling
+- Even after Colorado voters banned involuntary servitude with no exceptions in 2018 (Amendment A), prisons kept using solitary-type isolation to punish people who refused to work.
+
+- The scale was large: the DOC admitted to more than 10,000 "failure to work" incidents and over 1,000 disciplinary hearings in four years. The judge also found the DOC never reviewed its policies after Amendment A passed.
+
+- The state argued the labor was voluntary. In February 2026, a Denver judge disagreed: threatening isolation to get people to work is coercion and counts as involuntary servitude.
+
+- The court ordered the DOC to stop using segregation (isolation for more than 22 hours a day) and "double charging" to punish work refusal, but left the work requirement and lighter punishments in place.
+
+## Inside Journalism: Kimberly C.
+
+- Kimberly runs a prison canteen serving 730 women at Homestead Correctional Institution in Florida, sometimes working up to 70 hours a week.
+
+- She earns $50 a month (about 20 cents an hour), which is a lot by Florida standards, where most prison jobs pay nothing at all.
+
+- A new state rule now allows canteen managers to earn up to $75 a month, so she asked for the $25 raise she is eligible for. Her formal requests have gone unanswered, and she is afraid to push harder because people who file grievances can be transferred.
+
+- Most of the other women at her prison work for free. If they refuse, they can be sent to solitary or lose good-time credit.
+
+## Reading: Main Points
+
+- Kumar argues that solitary confinement and forced labor reinforce each other, rooted in a history of racial capitalism: slavery, convict leasing, and chain gangs.
+
+- **Solitary compels labor:** pay is extremely low (state prison jobs average about $0.80–$3.45 a day; ICE's "Voluntary Work Program" pays about $1 a day), and refusing work can mean possible isolation. During COVID-19, New York prisoners made hand sanitizer for as little as $0.26/hour.
+
+- **Solitary suppresses protest:** organizers of the 2018 national prison strike were transferred or placed in solitary, and an ICE detainee in Georgia was put in solitary after saying "no work tomorrow."
+
+## More Main Points
+
+- **Forced labor builds solitary:** Federal Prison Industries (UNICOR) sells "segregation beds" and furniture for solitary cells, so incarcerated workers build the cells used to punish them.
+
+- **Racial disparities:** Black people are overrepresented in solitary across the jurisdictions with available data.
+
+- **Limits of the law:** The Prison Litigation Reform Act makes lawsuits harder, and the Fair Labor Standards Act (minimum wage) does not cover incarcerated workers. Kumar points to art and advocacy as other ways to expose these practices.
+
+
+## Questions?
+- Kimberly takes pride in her job even though she earns about 20 cents an hour. Can prison work be meaningful and exploitative at the same time? What would "good" work in prison look like?
+
+- Many of us benefit from prison labor without knowing it, through the food we eat, wildfires fought by incarcerated firefighters, or furniture in public buildings. Does knowing this change how we feel about these conditions?
+
+
+
+<!-- Discussion Leader: End your slides -->
+
+

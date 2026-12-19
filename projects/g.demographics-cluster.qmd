@@ -1,10 +1,18 @@
 
-Demographics Cluster (Ruolin, Reagan, Tanisha)
+title: "Demographics Cluster"
+Group Members: 
+  - "Catherine Xu"
+  - "Reagan Gonzales"
+  - "Ruolin Kang"
+  - "Tanisha Chetty"
+date: 2026-09-30
 
-Ruolin’s research project is about whether the incarceration of non-citizens in the United States changed during the past 20 years (2000-2026), and how it may differ by immigration status (e.g., undocumented migrants, legal permanent residents, and asylum seekers) . She wants to specifically look into whether the onset of Covid-19 Pandemic in 2020 would be another external factor that creates a more statistically significant difference.
+Catherine’s research project is about whether the role of racial bias in police action for domestic violence incidents. This project aims to determine the extent to which race factors into the rate of domestic violence incidents and crimes reported in NYC in conjunction with population data to see whether or not suspects or victims of a certain race and sex is disproportionate to the overall population of that demographic in each borough of the city. 
+
+Ruolin's research project examines who is held in U.S. immigration detention, focusing on the criminal conviction status of people in ICE detention during fiscal year 2025. Using ICE's own published detention statistics, she will compare how many detainees have records of criminal convictions, how many only pending charges, and how many have no criminal record at all. She also looks at how serious the offenses of detainees with criminal records are, using ICE's threat level classifications, and at how the detained population grew over FY2025 and which groups have a larger increase. Her project asks whether the people who are actually detained match the "most dangerous" population that detention policy is said to target.
 
 Reagan's research project examines how the criminal justice system decides when a young person is treated as a child or an adult, and what that decision looks like from the inside. She will combine national and state data to examine disparities by demographic factors such as race, gender, and age. She also hopes to interview someone who was charged as an adult before turning 18, to explore how young people charged as adults come to see themselves and the world around them.
 
-Tanisha’s research project is about change in the incarcerated population of Texas between 2000 and 2026. They also hope to answer questions about if the rate of incarceration has changed and whether the crimes people are being charged with have changed. Additionally, this research project hopes to explore any demographic changes that have occurred within the incarcerated population of Texas. 
+Tanisha’s research project is about demographic differences in Texas prisons. This project hopes to answer demographic questions about drug offenses, along with the racial makeup of Texas prisons as a whole. Additionally, this research project hopes to explore if there are any significant impacts of policy on the racial makeup of Texas prisons, specifically regarding drug-related offenses.
 
-Within the research cluster of demographics, we might rely on a few common datasets, such as census data. Although our research projects vary pretty widely in scope, we might share more expansive datasets and pull different information based on the specifics of our projects. Reagan might pull information subsetted by age, Tanisha might subset information based on Texas prisons, or Ruolin might subset incarceration figures by immigration statutes cross temporally. We might also use similar techniques to analyze our data and collaborate more generally through sharing our personal knowledge about effective ways to analyze data.
+Within the research cluster of demographics, we might rely on a few common datasets, such as census data. Although our research projects vary pretty widely in scope, we might share more expansive datasets and pull different information based on the specifics of our projects. Reagan might pull information subsetted by age, Tanisha might subset information based on Texas prisons, or Ruolin might subset ICE detention figures by criminal conviction status. We might also use similar techniques to analyze our data and collaborate more generally through sharing our personal knowledge about effective ways to analyze data.
