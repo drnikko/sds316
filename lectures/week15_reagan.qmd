@@ -1,0 +1,68 @@
+---
+title: "How Mass Incarceration Affects Families"
+subtitle: "Discussion of the effects of parental incarceration on families"
+description: "Discussion of the effects of parental incarceration on families" # appears in the lecture notes round up
+author: "Reagan Gonzales"
+topics:
+ - "Parental incarceration"
+ - "Family separation"
+ - "Children of incarcerated parents"
+ - "Intergenerational effects of incarceration"
+categories: ["seminar"]
+format:
+  revealjs:
+    theme: [serif, seminar.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+---
+
+## Today's Agenda
+
+- An article I'd have liked to discuss in class
+- Last day of class hey
+
+## Inside Journalism
+
+[I grew up visiting my mom in prison. Here’s what schools should know about students like me.](https://www.chalkbeat.org/2024/11/11/students-incarcerated-parents-need-school-support-unlocked-project/)
+
+- Written by Anna Tovchigrechko, who experienced having an incarcerated mother
+- Mainly discusses the challenges children of incarcerated parents face, particularly in school
+
+## News Article
+[For families separated by prison, a day of games, hugs and ‘a little bit of normalcy’](https://www.northcarolinahealthnews.org/2026/08/13/parental-incarceration-prison-parent-day/)
+
+- Reports on a Parent Day event in a North Carolina prison that allows incarcerated parents to spend time with their children
+- Discusses the harmful impacts of parental incarceration on children's emotional well-being and family relationships
+
+## Article by Prison Policy Initiative
+
+Both sides of the bars: How mass incarceration punishes families
+
+- Approximately 47% of people in state prisons are parents of minor children
+- Children of incarcerated parents can experience developmental, cognitive, and health related challenges
+- Incarceration disrupts children's living arrangements and family structures
+- Children may experience stigma and isolation because of their parent's incarceration
+
+## More Main Points
+Intergenerational Consequences of Incarceration
+
+- Incarceration can reinforce existing cycles of poverty and disadvantage
+
+Gender and Parental Incarceration
+
+- Women in state prisons are more likely than men to have minor children (58% compared with 46%)
+- Incarcerated mothers are more likely to have lived with their children before incarceration
+- Mothers are more likely to have been the primary parent in single parent households
+
+## Cont.
+Maintaining Family Connections
+
+- Prison visitation restrictions, distance, and phone costs make maintaining relationships difficult
+- Parent-child visitation programs can strengthen family relationships
+- Family support can help with rehabilitation and successful reentry
+
+## Questions
+- Should schools have a responsibility to identify and support children with incarcerated parents? How could they provide support without making students feel singled out or uncomfortable?
+- In the NC Health News article, regular prison visits are contrasted with Parent Day, which allows parents and children to interact more naturally. Should prisons prioritize maintaining family relationships as part of rehabilitation? Why or why not?
+- If children experience many of the consequences of incarceration despite having committed no crime themselves, should the impact on families be considered when making sentencing and incarceration decisions?
