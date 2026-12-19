@@ -329,7 +329,7 @@ div.csl-indent {
 <section id="number-of-facilities" class="level3">
 <h3 class="anchored" data-anchor-id="number-of-facilities">Number of Facilities</h3>
 <p><em>I wanted to see how many facilities the dataset spanned, just to get more context about how the data was structured</em>.</p>
-<div id="5b8f6c44" class="cell" data-execution_count="2">
+<div id="cafd0eaf" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>facility_groups <span class="op">=</span> april26.groupby(<span class="st">'Current Facility'</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facility_groups.ngroups)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facility_groups.size())</span>
@@ -371,7 +371,7 @@ Length: 107, dtype: int64</code></pre>
 <section id="race" class="level3">
 <h3 class="anchored" data-anchor-id="race">Race</h3>
 <p>In the data’s codebook, the races had been abbreviated: W for white, B for Black, A for Asian, H for Hispanic, I for Indian, O for Other, U for Unidentified. This displays the racial breakdown within the incarcerated population.</p>
-<div id="48535634" class="cell" data-execution_count="3">
+<div id="a137e4c6" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#grouping by race and seeing how big the categories are</span></span>
@@ -394,7 +394,7 @@ Length: 107, dtype: int64</code></pre>
 <section id="drug-convictions" class="level3">
 <h3 class="anchored" data-anchor-id="drug-convictions">Drug Convictions</h3>
 <p><em>looking for sub(substances), drug(drug), cs(controlled substances), cocaine, meth, heroin, and marijuana</em>.</p>
-<div id="47ae6ce9" class="cell" data-execution_count="4">
+<div id="abc607e4" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>total_rows <span class="op">=</span> <span class="bu">len</span>(april26)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>drug_df <span class="op">=</span> april26[april26[<span class="st">'TDCJ Offense'</span>].<span class="bu">str</span>.contains(<span class="st">'sub|drug|cs|c/s|cocaine|meth|heroin|marijuana|MARIHUANA'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)]</span>
@@ -413,7 +413,7 @@ Length: 107, dtype: int64</code></pre>
 <section id="result-1-racial-breakdown-as-compared-to-the-texas-population" class="level2">
 <h2 class="anchored" data-anchor-id="result-1-racial-breakdown-as-compared-to-the-texas-population">Result 1: Racial Breakdown as Compared to the Texas Population</h2>
 <p><em>counts, percentages, bar chart comparison, and z-score test</em>.</p>
-<div id="5f65dd81" class="cell" data-execution_count="5">
+<div id="979f9b75" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>count_white <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>count_black <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>count_asian <span class="op">=</span> <span class="bu">len</span>(april26[april26[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'A'</span>])</span>
@@ -431,7 +431,7 @@ Length: 107, dtype: int64</code></pre>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>hisp_breakdown <span class="op">=</span> count_hisp <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>native_breakdown <span class="op">=</span> count_native <span class="op">/</span> total_rows <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="c9a9fd7a" class="cell" data-execution_count="6">
+<div id="7e79dc83" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>Percentage of white people:  32.96756529064869
 Percentage of Black people:  32.48385285032294
@@ -446,7 +446,7 @@ Percentage of Native people:  0.04703734905925302</code></pre>
 <p>Percentage of Asian people: 6.7%</p>
 <p>Percentage of Hispanic people: 40.9%</p>
 <p>Percentage of Native people: 1.9%</p>
-<div id="6410874e" class="cell" data-execution_count="7">
+<div id="3014c368" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -456,7 +456,7 @@ Percentage of Native people:  0.04703734905925302</code></pre>
 </div>
 </div>
 <p><em>Next is a statistical test to more closely examine the significance of the proportion of Black incarcerated individuals</em>.</p>
-<div id="07107fbb" class="cell" data-execution_count="8">
+<div id="8773355c" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.proportion <span class="im">import</span> proportions_ztest</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -479,7 +479,7 @@ P-value: 0.0013</code></pre>
 <section id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population" class="level2">
 <h2 class="anchored" data-anchor-id="result-2-racial-breakdown-of-drug-related-charges-as-compared-to-the-rest-of-the-incarcerated-population">Result 2: Racial Breakdown of Drug-Related Charges as Compared to the Rest of the Incarcerated Population</h2>
 <p><em>counts, percentages, and bar chart comparison</em>.</p>
-<div id="d1783d63" class="cell" data-execution_count="9">
+<div id="18b0e85a" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#racial breakdown of drug conviction subset</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>count_white2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'W'</span>]) </span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>count_black2 <span class="op">=</span> <span class="bu">len</span>(drug_df[drug_df[<span class="st">'Race'</span>] <span class="op">==</span> <span class="st">'B'</span>])</span>
@@ -495,7 +495,7 @@ P-value: 0.0013</code></pre>
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>native_breakdown2 <span class="op">=</span> count_native2 <span class="op">/</span> <span class="bu">len</span>(drug_df) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>#Within the subset of individuals with drug-related charges:</p>
-<div id="97fcbdb8" class="cell" data-execution_count="10">
+<div id="d3b2a140" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>Percentage of white people:  42.97089771542326
 Percentage of Black people:  25.4763484690492
@@ -504,7 +504,7 @@ Percentage of Hispanic people:  31.135652668499386
 Percentage of Native people:  0.04265807185515215</code></pre>
 </div>
 </div>
-<div id="111d3832" class="cell" data-execution_count="11">
+<div id="598af9a7" class="cell" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -513,7 +513,7 @@ Percentage of Native people:  0.04265807185515215</code></pre>
 </div>
 </div>
 </div>
-<div id="2e4560c0" class="cell" data-execution_count="12">
+<div id="1ac30144" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>nondrug_df <span class="op">=</span> april26[<span class="op">-</span>april26[<span class="st">'TDCJ Offense'</span>].<span class="bu">str</span>.contains(<span class="st">'sub|drug|cs|c/s|cocaine|meth|heroin|marijuana|MARIHUANA'</span>, case<span class="op">=</span><span class="va">False</span>, na<span class="op">=</span><span class="va">False</span>)]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(nondrug_df)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -530,7 +530,7 @@ Percentage of Native people:  0.04265807185515215</code></pre>
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>hisp_breakdown_nondrug <span class="op">=</span> count_hisp_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span>
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>native_breakdown_nondrug <span class="op">=</span> count_native_nondrug <span class="op">/</span> <span class="bu">len</span>(nondrug_df) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="1bacbeb1" class="cell" data-execution_count="13">
+<div id="61aa553d" class="cell" data-execution_count="13">
 <div class="cell-output cell-output-stdout">
 <pre><code>Percentage of white people:  31.22826391521485
 Percentage of Black people:  33.702263025168534
