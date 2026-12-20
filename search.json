@@ -305,7 +305,7 @@
     "href": "projects/catherine project revamp/stage2-copy.html",
     "title": "Initial Questions",
     "section": "",
-    "text": "Note\n\n\n\n\n\n\n\n\n\n\nThe dataset I am using is The Intersection of Domestic Violence, Race, Ethnicity, and Sex from NYC Open Data. It is stored in my dataset folder. Its associated data dictionary that provides a brief overview of the dataset and how the data are collected is also stored in my dataset folder.\n\n\n\nBased on the information provided in this dataset, what role, if any, does both the race and the sex of the suspect and the victim play in the occurrence of domestic violence incident reports in New York City?\n\n\n\n\nI am particularly curious about the race of the victim in these domestic violence reports. I wonder if there is any correlation between the race of the victim and how often/if police file an incident reports.\n\nimport pandas as pd\nfrom pyprojroot import here\n\n\nfile_path = here(\"projects/catherine project revamp//dataset/GBVdata.csv\")\ndf = pd.read_csv(file_path)\n\n\n# breakdown of victim race\ncount_vr = df[\"Victim Race\"].value_counts()\n\n\nprint(count_vr)\n\nVictim Race\nBLACK                             195836\nWHITE                             121104\nOTHER                              41757\nASIAN / PACIFIC ISLANDER           20730\nWHITE HISPANIC                      5313\nAMERICAN INDIAN/ALASKAN NATIVE      1709\nBLACK HISPANIC                      1284\nName: count, dtype: int64\n\n\n/tmp/ipykernel_3640/3806392317.py:6: DtypeWarning: Columns (10: Suspect Reported Age) have mixed types. Specify dtype option on import or set low_memory=False.\n  df = pd.read_csv(file_path)\n\n\nFrom the value counts of each unique observation/racial group in this dataset, most of the victims in domestic violence incident reports were Black, with white victims following somewhat closely behind. There is quite a jump between victims identifying as white and victims identifying as ‘other’ (might need to check for documentation on what ‘other’ entails or if it just means the victim declined to report their race). Whether or not these counts are proportional to the total population of Black people and white people across all boroughs of NYC, given that this dataset was last updated in 2024, is something I will be looking into as I don’t live there and don’t have concrete data on the racial demographics of the city (this could also vary widely by borough).\n\n\n\n\n# breakdown of suspect race\ncount_sr = df[\"Suspect Race\"].value_counts()\n\n\nprint(count_sr)\n\nSuspect Race\nBLACK                             190848\nWHITE                             104458\nOTHER                              45283\nASIAN / PACIFIC ISLANDER           19130\nWHITE HISPANIC                      4385\nAMERICAN INDIAN/ALASKAN NATIVE      1661\nBLACK HISPANIC                      1395\nName: count, dtype: int64\n\n\nMost of the suspects in NYC domestic violence incident reports were also Black and white, but there seems to be a slightly wider gap between the number of Black suspects and white suspects (195.8K - 121.1K for Black and white victims, respectively versus 190.8K - 104.4K for Black and white suspects, respectively). I don’t think this is a huge gap/disparity, but there do seem to be more Black suspects and victims that get reported to the NYPD in general.\n\n\n\nI want to see if there is any correlation between the race of both suspect and victim in concert with each other. Is it possible that, in cases where the victim is white and/or the suspect is Black, the incident is more likely to be reported? Based purely off my intuition of the role racial bias may play in police reports.\n\nvsr_counts = (\ndf.groupby([\"Victim Race\", \"Suspect Race\"]).size().sort_values(ascending=False)\n)\n\n\nprint(vsr_counts)\n\nVictim Race                     Suspect Race                  \nBLACK                           BLACK                             164636\nWHITE                           WHITE                              90456\nOTHER                           OTHER                              30158\nWHITE                           BLACK                              17239\nASIAN / PACIFIC ISLANDER        ASIAN / PACIFIC ISLANDER           16298\nBLACK                           WHITE                               9327\n                                OTHER                               8108\nWHITE                           OTHER                               5607\nOTHER                           BLACK                               4971\nWHITE HISPANIC                  WHITE HISPANIC                      3379\nOTHER                           WHITE                               2111\nASIAN / PACIFIC ISLANDER        WHITE                               1607\nWHITE                           ASIAN / PACIFIC ISLANDER            1481\nASIAN / PACIFIC ISLANDER        BLACK                               1094\nAMERICAN INDIAN/ALASKAN NATIVE  AMERICAN INDIAN/ALASKAN NATIVE       948\nBLACK                           ASIAN / PACIFIC ISLANDER             765\nASIAN / PACIFIC ISLANDER        OTHER                                714\nWHITE HISPANIC                  BLACK                                623\nBLACK HISPANIC                  BLACK HISPANIC                       564\nWHITE HISPANIC                  BLACK HISPANIC                       506\nOTHER                           ASIAN / PACIFIC ISLANDER             364\nBLACK                           WHITE HISPANIC                       311\nWHITE                           AMERICAN INDIAN/ALASKAN NATIVE       296\nAMERICAN INDIAN/ALASKAN NATIVE  BLACK                                293\nBLACK                           AMERICAN INDIAN/ALASKAN NATIVE       268\nBLACK HISPANIC                  WHITE HISPANIC                       268\nWHITE                           WHITE HISPANIC                       260\nBLACK HISPANIC                  BLACK                                255\nAMERICAN INDIAN/ALASKAN NATIVE  WHITE                                224\nBLACK                           BLACK HISPANIC                       219\nWHITE HISPANIC                  WHITE                                142\nAMERICAN INDIAN/ALASKAN NATIVE  OTHER                                107\nASIAN / PACIFIC ISLANDER        AMERICAN INDIAN/ALASKAN NATIVE        80\n                                WHITE HISPANIC                        49\nWHITE                           BLACK HISPANIC                        49\nAMERICAN INDIAN/ALASKAN NATIVE  ASIAN / PACIFIC ISLANDER              41\nOTHER                           AMERICAN INDIAN/ALASKAN NATIVE        40\nWHITE HISPANIC                  ASIAN / PACIFIC ISLANDER              36\nBLACK HISPANIC                  WHITE                                 21\nASIAN / PACIFIC ISLANDER        BLACK HISPANIC                        12\nBLACK HISPANIC                  ASIAN / PACIFIC ISLANDER              10\nWHITE HISPANIC                  AMERICAN INDIAN/ALASKAN NATIVE         3\nAMERICAN INDIAN/ALASKAN NATIVE  BLACK HISPANIC                         1\n                                WHITE HISPANIC                         1\nBLACK HISPANIC                  AMERICAN INDIAN/ALASKAN NATIVE         1\ndtype: int64\n\n\nFrom the counts of victim-suspect race pairings, the most commonly reported seem to be victims and suspects of the same race, or where both victim and suspect are ‘other’ (again, I have to look into what this means, ie racial group not included in other observations or lack of identification?). The next most common occurrence seems to be a white victim and Black suspect, but this is much less common than incidents where victim and suspect are both the same race.\n\n\n\nI want to see what the breakdown of the number of incidents are per borough, which will lead into my next question about the proportion of suspects of a given race per borough.\n\n# number of incidents per borough?\ncount_borough = df[\"Borough Name\"].value_counts()\n\n\nprint(count_borough)\n\nBorough Name\nBRONX            144222\nBROOKLYN         141199\nQUEENS           102030\nMANHATTAN         72104\nSTATEN ISLAND     24235\nName: count, dtype: int64\n\n\nMost of the incident reports seem to have occurred in the Bronx, with Brooklyn following very closely. There was a bit of a gap between Brooklyn, Queens, and Manhattan in that order, and then Staten Island is last by quite a large margin. I will find NYC’s 2020 census data before the next stage to see how these numbers map onto racial demographics, given that most victims and suspects in this dataset were Black.\n\n\n\nI thought it might be a good idea to see how many of these incidents occurred within an established intimate/domestic relationship. I’m not sure yet how I want to relate this to race, but it is an interesting variable and I’m curious as to why they included it/what their definition of domestic violence is? Is the definition in this dataset extended to be between family members (ie. parent-child) too?\n\n# intimate relationship\ncount_ir = df[\"Intimate Relationship Flag\"].value_counts()\n\n\nprint(count_ir)\n\nIntimate Relationship Flag\nYES        218892\nNO         151574\nMISSING     94440\nYes         12151\nNo           6733\nName: count, dtype: int64\n\n\nI’m not entirely sure why some observations were inputted as ‘YES’ and some were entered as ‘Yes’, and same for ‘NO’/‘No’. I might do some work with the data to combine these. Most of the incidents that were reported were within the bounds of an intimate relationship, but it is about proportional with the number of incidents that weren’t. I want to look more thoroughly into the definitions they are using for these domestic violence crimes, because i’m assuming they are extending these crimes to include (reported) abuse that happens between parents and children/other blood-related or live-in family members.\n\n\n\nTo clarify my previous question, I obtained the counts of each specific type of domestic violence offense/crime.\n\n# offense type\ncount_ot = df[\"Offense Type\"].value_counts()\n\n\nprint(count_ot)\n\nOffense Type\nDIR               464906\nFELONY ASSAULT     17639\nRAPE                1245\nName: count, dtype: int64\n\n\nThe vast majority of the offenses were ‘DIRs’, which means general domestic incident reports. Only a few were specifically labeled felony assault or rape, which doesn’t really elucidate anything for my research question but does highlight how often something is reported as rape or sexual assault. Most of these were general domestic reports, but this is very vague and could imply a lot of different types of abuse (very few seem to have been labeled a felony assault, which I interpret to be strictly physical in nature).\n\n\n\nI need literature on the correlation between poverty, race, and the frequency of domestic violence. I have an intuitive belief (from lived experience and observation) that poverty has a lot to do with how often domestic violence occurs, and based on historical discrimination and structural violence that persists to this day it is inextricably tied up with race as well.\n\n# poverty counts\ncount_poverty = df[\"Poverty\"].value_counts()\n\n\nprint(count_poverty)\n\n\n# count total rows\ntotal_rows = len(df)\n\n\n# poverty proportion\npov_proportion = count_poverty / total_rows * 100\nprint(pov_proportion)\n\nPoverty\n1.0    202325\nName: count, dtype: int64\nPoverty\n1.0    41.820831\nName: count, dtype: float64\n\n\n202,325 of the reports in this dataset, which constitutes about 42% of all reports in this dataset, had a categorical indicator of ‘1’ == Yes for a high poverty rate. I am not sure if the rows lacking a ‘1’ imply the report occurred an area with a low poverty rate or if there was simply not enough information, but a significant proportion of these incidents tended to be in areas with high poverty rates.\n\n\n\n\nvictim_proportions = (pd.crosstab(df[\"Victim Race\"], df[\"Victim Sex\"], normalize=\"all\") * 100)\n\n\nsuspect_proportions = (pd.crosstab(df[\"Suspect Race\"], df[\"Suspect Sex\"], normalize=\"all\") * 100)\n\n\nprint(victim_proportions, suspect_proportions)\n\nVictim Sex                         FEMALE       MALE\nVictim Race                                         \nAMERICAN INDIAN/ALASKAN NATIVE   0.292926   0.149972\nASIAN / PACIFIC ISLANDER         3.660404   1.713369\nBLACK                           36.413777  14.331794\nBLACK HISPANIC                   0.228207   0.105526\nOTHER                            7.433871   2.873896\nWHITE                           22.686549   8.729294\nWHITE HISPANIC                   1.034727   0.345689 Suspect Sex                        FEMALE       MALE    UNKNWN\nSuspect Race                                                  \nAMERICAN INDIAN/ALASKAN NATIVE   0.130791   0.323942  0.000276\nASIAN / PACIFIC ISLANDER         1.557904   3.691951  0.000276\nBLACK                           16.187467  36.131177  0.009106\nBLACK HISPANIC                   0.096576   0.285036  0.001656\nOTHER                            3.845093   7.829530  0.000000\nWHITE                            9.226291  19.477112  0.000552\nWHITE HISPANIC                   0.308766   0.893739  0.002759\n\n\nI will write more about these variables later but wanted to see the relationship between victim sex and race alongside suspect sex and race."
+    "text": "Note\n\n\n\n\n\n\n\n\n\n\nThe dataset I am using is The Intersection of Domestic Violence, Race, Ethnicity, and Sex from NYC Open Data. It is stored in my dataset folder. Its associated data dictionary that provides a brief overview of the dataset and how the data are collected is also stored in my dataset folder.\n\n\n\nBased on the information provided in this dataset, what role, if any, does both the race and the sex of the suspect and the victim play in the occurrence of domestic violence incident reports in New York City?\n\n\n\n\nI am particularly curious about the race of the victim in these domestic violence reports. I wonder if there is any correlation between the race of the victim and how often/if police file an incident reports.\n\nimport pandas as pd\nfrom pyprojroot import here\n\n\nfile_path = here(\"projects/catherine project revamp//dataset/GBVdata.csv\")\ndf = pd.read_csv(file_path)\n\n\n# breakdown of victim race\ncount_vr = df[\"Victim Race\"].value_counts()\n\n\nprint(count_vr)\n\nVictim Race\nBLACK                             195836\nWHITE                             121104\nOTHER                              41757\nASIAN / PACIFIC ISLANDER           20730\nWHITE HISPANIC                      5313\nAMERICAN INDIAN/ALASKAN NATIVE      1709\nBLACK HISPANIC                      1284\nName: count, dtype: int64\n\n\n/tmp/ipykernel_4339/3806392317.py:6: DtypeWarning: Columns (10: Suspect Reported Age) have mixed types. Specify dtype option on import or set low_memory=False.\n  df = pd.read_csv(file_path)\n\n\nFrom the value counts of each unique observation/racial group in this dataset, most of the victims in domestic violence incident reports were Black, with white victims following somewhat closely behind. There is quite a jump between victims identifying as white and victims identifying as ‘other’ (might need to check for documentation on what ‘other’ entails or if it just means the victim declined to report their race). Whether or not these counts are proportional to the total population of Black people and white people across all boroughs of NYC, given that this dataset was last updated in 2024, is something I will be looking into as I don’t live there and don’t have concrete data on the racial demographics of the city (this could also vary widely by borough).\n\n\n\n\n# breakdown of suspect race\ncount_sr = df[\"Suspect Race\"].value_counts()\n\n\nprint(count_sr)\n\nSuspect Race\nBLACK                             190848\nWHITE                             104458\nOTHER                              45283\nASIAN / PACIFIC ISLANDER           19130\nWHITE HISPANIC                      4385\nAMERICAN INDIAN/ALASKAN NATIVE      1661\nBLACK HISPANIC                      1395\nName: count, dtype: int64\n\n\nMost of the suspects in NYC domestic violence incident reports were also Black and white, but there seems to be a slightly wider gap between the number of Black suspects and white suspects (195.8K - 121.1K for Black and white victims, respectively versus 190.8K - 104.4K for Black and white suspects, respectively). I don’t think this is a huge gap/disparity, but there do seem to be more Black suspects and victims that get reported to the NYPD in general.\n\n\n\nI want to see if there is any correlation between the race of both suspect and victim in concert with each other. Is it possible that, in cases where the victim is white and/or the suspect is Black, the incident is more likely to be reported? Based purely off my intuition of the role racial bias may play in police reports.\n\nvsr_counts = (\ndf.groupby([\"Victim Race\", \"Suspect Race\"]).size().sort_values(ascending=False)\n)\n\n\nprint(vsr_counts)\n\nVictim Race                     Suspect Race                  \nBLACK                           BLACK                             164636\nWHITE                           WHITE                              90456\nOTHER                           OTHER                              30158\nWHITE                           BLACK                              17239\nASIAN / PACIFIC ISLANDER        ASIAN / PACIFIC ISLANDER           16298\nBLACK                           WHITE                               9327\n                                OTHER                               8108\nWHITE                           OTHER                               5607\nOTHER                           BLACK                               4971\nWHITE HISPANIC                  WHITE HISPANIC                      3379\nOTHER                           WHITE                               2111\nASIAN / PACIFIC ISLANDER        WHITE                               1607\nWHITE                           ASIAN / PACIFIC ISLANDER            1481\nASIAN / PACIFIC ISLANDER        BLACK                               1094\nAMERICAN INDIAN/ALASKAN NATIVE  AMERICAN INDIAN/ALASKAN NATIVE       948\nBLACK                           ASIAN / PACIFIC ISLANDER             765\nASIAN / PACIFIC ISLANDER        OTHER                                714\nWHITE HISPANIC                  BLACK                                623\nBLACK HISPANIC                  BLACK HISPANIC                       564\nWHITE HISPANIC                  BLACK HISPANIC                       506\nOTHER                           ASIAN / PACIFIC ISLANDER             364\nBLACK                           WHITE HISPANIC                       311\nWHITE                           AMERICAN INDIAN/ALASKAN NATIVE       296\nAMERICAN INDIAN/ALASKAN NATIVE  BLACK                                293\nBLACK                           AMERICAN INDIAN/ALASKAN NATIVE       268\nBLACK HISPANIC                  WHITE HISPANIC                       268\nWHITE                           WHITE HISPANIC                       260\nBLACK HISPANIC                  BLACK                                255\nAMERICAN INDIAN/ALASKAN NATIVE  WHITE                                224\nBLACK                           BLACK HISPANIC                       219\nWHITE HISPANIC                  WHITE                                142\nAMERICAN INDIAN/ALASKAN NATIVE  OTHER                                107\nASIAN / PACIFIC ISLANDER        AMERICAN INDIAN/ALASKAN NATIVE        80\n                                WHITE HISPANIC                        49\nWHITE                           BLACK HISPANIC                        49\nAMERICAN INDIAN/ALASKAN NATIVE  ASIAN / PACIFIC ISLANDER              41\nOTHER                           AMERICAN INDIAN/ALASKAN NATIVE        40\nWHITE HISPANIC                  ASIAN / PACIFIC ISLANDER              36\nBLACK HISPANIC                  WHITE                                 21\nASIAN / PACIFIC ISLANDER        BLACK HISPANIC                        12\nBLACK HISPANIC                  ASIAN / PACIFIC ISLANDER              10\nWHITE HISPANIC                  AMERICAN INDIAN/ALASKAN NATIVE         3\nAMERICAN INDIAN/ALASKAN NATIVE  BLACK HISPANIC                         1\n                                WHITE HISPANIC                         1\nBLACK HISPANIC                  AMERICAN INDIAN/ALASKAN NATIVE         1\ndtype: int64\n\n\nFrom the counts of victim-suspect race pairings, the most commonly reported seem to be victims and suspects of the same race, or where both victim and suspect are ‘other’ (again, I have to look into what this means, ie racial group not included in other observations or lack of identification?). The next most common occurrence seems to be a white victim and Black suspect, but this is much less common than incidents where victim and suspect are both the same race.\n\n\n\nI want to see what the breakdown of the number of incidents are per borough, which will lead into my next question about the proportion of suspects of a given race per borough.\n\n# number of incidents per borough?\ncount_borough = df[\"Borough Name\"].value_counts()\n\n\nprint(count_borough)\n\nBorough Name\nBRONX            144222\nBROOKLYN         141199\nQUEENS           102030\nMANHATTAN         72104\nSTATEN ISLAND     24235\nName: count, dtype: int64\n\n\nMost of the incident reports seem to have occurred in the Bronx, with Brooklyn following very closely. There was a bit of a gap between Brooklyn, Queens, and Manhattan in that order, and then Staten Island is last by quite a large margin. I will find NYC’s 2020 census data before the next stage to see how these numbers map onto racial demographics, given that most victims and suspects in this dataset were Black.\n\n\n\nI thought it might be a good idea to see how many of these incidents occurred within an established intimate/domestic relationship. I’m not sure yet how I want to relate this to race, but it is an interesting variable and I’m curious as to why they included it/what their definition of domestic violence is? Is the definition in this dataset extended to be between family members (ie. parent-child) too?\n\n# intimate relationship\ncount_ir = df[\"Intimate Relationship Flag\"].value_counts()\n\n\nprint(count_ir)\n\nIntimate Relationship Flag\nYES        218892\nNO         151574\nMISSING     94440\nYes         12151\nNo           6733\nName: count, dtype: int64\n\n\nI’m not entirely sure why some observations were inputted as ‘YES’ and some were entered as ‘Yes’, and same for ‘NO’/‘No’. I might do some work with the data to combine these. Most of the incidents that were reported were within the bounds of an intimate relationship, but it is about proportional with the number of incidents that weren’t. I want to look more thoroughly into the definitions they are using for these domestic violence crimes, because i’m assuming they are extending these crimes to include (reported) abuse that happens between parents and children/other blood-related or live-in family members.\n\n\n\nTo clarify my previous question, I obtained the counts of each specific type of domestic violence offense/crime.\n\n# offense type\ncount_ot = df[\"Offense Type\"].value_counts()\n\n\nprint(count_ot)\n\nOffense Type\nDIR               464906\nFELONY ASSAULT     17639\nRAPE                1245\nName: count, dtype: int64\n\n\nThe vast majority of the offenses were ‘DIRs’, which means general domestic incident reports. Only a few were specifically labeled felony assault or rape, which doesn’t really elucidate anything for my research question but does highlight how often something is reported as rape or sexual assault. Most of these were general domestic reports, but this is very vague and could imply a lot of different types of abuse (very few seem to have been labeled a felony assault, which I interpret to be strictly physical in nature).\n\n\n\nI need literature on the correlation between poverty, race, and the frequency of domestic violence. I have an intuitive belief (from lived experience and observation) that poverty has a lot to do with how often domestic violence occurs, and based on historical discrimination and structural violence that persists to this day it is inextricably tied up with race as well.\n\n# poverty counts\ncount_poverty = df[\"Poverty\"].value_counts()\n\n\nprint(count_poverty)\n\n\n# count total rows\ntotal_rows = len(df)\n\n\n# poverty proportion\npov_proportion = count_poverty / total_rows * 100\nprint(pov_proportion)\n\nPoverty\n1.0    202325\nName: count, dtype: int64\nPoverty\n1.0    41.820831\nName: count, dtype: float64\n\n\n202,325 of the reports in this dataset, which constitutes about 42% of all reports in this dataset, had a categorical indicator of ‘1’ == Yes for a high poverty rate. I am not sure if the rows lacking a ‘1’ imply the report occurred an area with a low poverty rate or if there was simply not enough information, but a significant proportion of these incidents tended to be in areas with high poverty rates.\n\n\n\n\nvictim_proportions = (pd.crosstab(df[\"Victim Race\"], df[\"Victim Sex\"], normalize=\"all\") * 100)\n\n\nsuspect_proportions = (pd.crosstab(df[\"Suspect Race\"], df[\"Suspect Sex\"], normalize=\"all\") * 100)\n\n\nprint(victim_proportions, suspect_proportions)\n\nVictim Sex                         FEMALE       MALE\nVictim Race                                         \nAMERICAN INDIAN/ALASKAN NATIVE   0.292926   0.149972\nASIAN / PACIFIC ISLANDER         3.660404   1.713369\nBLACK                           36.413777  14.331794\nBLACK HISPANIC                   0.228207   0.105526\nOTHER                            7.433871   2.873896\nWHITE                           22.686549   8.729294\nWHITE HISPANIC                   1.034727   0.345689 Suspect Sex                        FEMALE       MALE    UNKNWN\nSuspect Race                                                  \nAMERICAN INDIAN/ALASKAN NATIVE   0.130791   0.323942  0.000276\nASIAN / PACIFIC ISLANDER         1.557904   3.691951  0.000276\nBLACK                           16.187467  36.131177  0.009106\nBLACK HISPANIC                   0.096576   0.285036  0.001656\nOTHER                            3.845093   7.829530  0.000000\nWHITE                            9.226291  19.477112  0.000552\nWHITE HISPANIC                   0.308766   0.893739  0.002759\n\n\nI will write more about these variables later but wanted to see the relationship between victim sex and race alongside suspect sex and race."
   },
   {
     "objectID": "projects/catherine project revamp/stage2-copy.html#about",
@@ -319,7 +319,7 @@
     "href": "projects/catherine project revamp/stage2-copy.html#q1-race-of-victim",
     "title": "Initial Questions",
     "section": "",
-    "text": "I am particularly curious about the race of the victim in these domestic violence reports. I wonder if there is any correlation between the race of the victim and how often/if police file an incident reports.\n\nimport pandas as pd\nfrom pyprojroot import here\n\n\nfile_path = here(\"projects/catherine project revamp//dataset/GBVdata.csv\")\ndf = pd.read_csv(file_path)\n\n\n# breakdown of victim race\ncount_vr = df[\"Victim Race\"].value_counts()\n\n\nprint(count_vr)\n\nVictim Race\nBLACK                             195836\nWHITE                             121104\nOTHER                              41757\nASIAN / PACIFIC ISLANDER           20730\nWHITE HISPANIC                      5313\nAMERICAN INDIAN/ALASKAN NATIVE      1709\nBLACK HISPANIC                      1284\nName: count, dtype: int64\n\n\n/tmp/ipykernel_3640/3806392317.py:6: DtypeWarning: Columns (10: Suspect Reported Age) have mixed types. Specify dtype option on import or set low_memory=False.\n  df = pd.read_csv(file_path)\n\n\nFrom the value counts of each unique observation/racial group in this dataset, most of the victims in domestic violence incident reports were Black, with white victims following somewhat closely behind. There is quite a jump between victims identifying as white and victims identifying as ‘other’ (might need to check for documentation on what ‘other’ entails or if it just means the victim declined to report their race). Whether or not these counts are proportional to the total population of Black people and white people across all boroughs of NYC, given that this dataset was last updated in 2024, is something I will be looking into as I don’t live there and don’t have concrete data on the racial demographics of the city (this could also vary widely by borough)."
+    "text": "I am particularly curious about the race of the victim in these domestic violence reports. I wonder if there is any correlation between the race of the victim and how often/if police file an incident reports.\n\nimport pandas as pd\nfrom pyprojroot import here\n\n\nfile_path = here(\"projects/catherine project revamp//dataset/GBVdata.csv\")\ndf = pd.read_csv(file_path)\n\n\n# breakdown of victim race\ncount_vr = df[\"Victim Race\"].value_counts()\n\n\nprint(count_vr)\n\nVictim Race\nBLACK                             195836\nWHITE                             121104\nOTHER                              41757\nASIAN / PACIFIC ISLANDER           20730\nWHITE HISPANIC                      5313\nAMERICAN INDIAN/ALASKAN NATIVE      1709\nBLACK HISPANIC                      1284\nName: count, dtype: int64\n\n\n/tmp/ipykernel_4339/3806392317.py:6: DtypeWarning: Columns (10: Suspect Reported Age) have mixed types. Specify dtype option on import or set low_memory=False.\n  df = pd.read_csv(file_path)\n\n\nFrom the value counts of each unique observation/racial group in this dataset, most of the victims in domestic violence incident reports were Black, with white victims following somewhat closely behind. There is quite a jump between victims identifying as white and victims identifying as ‘other’ (might need to check for documentation on what ‘other’ entails or if it just means the victim declined to report their race). Whether or not these counts are proportional to the total population of Black people and white people across all boroughs of NYC, given that this dataset was last updated in 2024, is something I will be looking into as I don’t live there and don’t have concrete data on the racial demographics of the city (this could also vary widely by borough)."
   },
   {
     "objectID": "projects/catherine project revamp/stage2-copy.html#q2-race-of-suspect",
@@ -893,7 +893,7 @@
     "href": "projects/leah/index.html#the-results",
     "title": "Flock Camera Usage for ICE Detainment",
     "section": "The Results",
-    "text": "The Results\n\nCalifornia\nThis map shows the share of immigrants per county in California.\n\n\n\n\n\n\n\n\n\nWhile this map shows the locations of all of the reported Flock Cameras in California as of November 2026.\n\n\n\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\n\n\nMap Analysis\nBoth of the maps have a high concentration around the same places, the central western portion called the Bay Area, and the south western part where Los Angeles is located. It is important to note that these two areas are the hot spots on both of the maps, showing that in places were immigrants hold a higher percentage of the population, we can also find there is larger amounts of Flock Cameras. In the northern most part of the state there is a very small percentage of immigrants, and virtually no cameras in comparison to the southern parts. Looking at counties that has the darkest shade of purple in the south eastern boarder, this in Inyo County. At the time of collection, there was one reported camera in the entire county. This rains true for most of the other counties that show a small percentage of immigrants. Los Angeles and Orange Counties in the south west coast have a higher share of immigrants than the counties around them, keeping with the trend they hold the majority of the Flock cameras in the south.\n\n\nStatistical Model\nFollowing the map analysis of California, I wanted to see if this pattern stayed throughout the entire country. The scatterplot above showed the positive semi-linear relationship between the amount of Flock cameras a state has and what percentage of the states population are immigrants. I had to transform the y axis to the log scale in order to clean the graph so when making the linear regression model I also took the log scale of the y axis. This way the model represents the graph instead of the raw data.\n\n\n                                 OLS Regression Results                                \n=======================================================================================\nDep. Variable:          Flock Cameras   R-squared (uncentered):                   0.766\nModel:                            OLS   Adj. R-squared (uncentered):              0.762\nMethod:                 Least Squares   F-statistic:                              163.9\nDate:                Sun, 20 Dec 2026   Prob (F-statistic):                    2.11e-17\nTime:                        15:09:05   Log-Likelihood:                         -133.00\nNo. Observations:                  51   AIC:                                      268.0\nDf Residuals:                      50   BIC:                                      269.9\nDf Model:                           1                                                  \nCovariance Type:            nonrobust                                                  \n===============================================================================================================\n                                                  coef    std err          t      P&gt;|t|      [0.025      0.975]\n---------------------------------------------------------------------------------------------------------------\nImmigrant Share of Total State Population24     0.4878      0.038     12.802      0.000       0.411       0.564\n==============================================================================\nOmnibus:                        4.707   Durbin-Watson:                   1.480\nProb(Omnibus):                  0.095   Jarque-Bera (JB):                4.343\nSkew:                          -0.646   Prob(JB):                        0.114\nKurtosis:                       2.390   Cond. No.                         1.00\n==============================================================================\n\nNotes:\n[1] R² is computed without centering (uncentered) since the model does not contain a constant.\n[2] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n\n\nAs shown above, the P-value is less than 0.000. With an alpha value of 0.05, I have now shown that the P-value is less than our alpha of 0.05 meaning that there is a statistically significant relationship between the number of Flock cameras in a state and that states immigration population share. My hypothesis is correct, with the maps and statistical model both showing there is a relationship."
+    "text": "The Results\n\nCalifornia\nThis map shows the share of immigrants per county in California.\n\n\n\n\n\n\n\n\n\nWhile this map shows the locations of all of the reported Flock Cameras in California as of November 2026.\n\n\n\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\n\n\nMap Analysis\nBoth of the maps have a high concentration around the same places, the central western portion called the Bay Area, and the south western part where Los Angeles is located. It is important to note that these two areas are the hot spots on both of the maps, showing that in places were immigrants hold a higher percentage of the population, we can also find there is larger amounts of Flock Cameras. In the northern most part of the state there is a very small percentage of immigrants, and virtually no cameras in comparison to the southern parts. Looking at counties that has the darkest shade of purple in the south eastern boarder, this in Inyo County. At the time of collection, there was one reported camera in the entire county. This rains true for most of the other counties that show a small percentage of immigrants. Los Angeles and Orange Counties in the south west coast have a higher share of immigrants than the counties around them, keeping with the trend they hold the majority of the Flock cameras in the south.\n\n\nStatistical Model\nFollowing the map analysis of California, I wanted to see if this pattern stayed throughout the entire country. The scatterplot above showed the positive semi-linear relationship between the amount of Flock cameras a state has and what percentage of the states population are immigrants. I had to transform the y axis to the log scale in order to clean the graph so when making the linear regression model I also took the log scale of the y axis. This way the model represents the graph instead of the raw data.\n\n\n                                 OLS Regression Results                                \n=======================================================================================\nDep. Variable:          Flock Cameras   R-squared (uncentered):                   0.766\nModel:                            OLS   Adj. R-squared (uncentered):              0.762\nMethod:                 Least Squares   F-statistic:                              163.9\nDate:                Sun, 20 Dec 2026   Prob (F-statistic):                    2.11e-17\nTime:                        16:08:14   Log-Likelihood:                         -133.00\nNo. Observations:                  51   AIC:                                      268.0\nDf Residuals:                      50   BIC:                                      269.9\nDf Model:                           1                                                  \nCovariance Type:            nonrobust                                                  \n===============================================================================================================\n                                                  coef    std err          t      P&gt;|t|      [0.025      0.975]\n---------------------------------------------------------------------------------------------------------------\nImmigrant Share of Total State Population24     0.4878      0.038     12.802      0.000       0.411       0.564\n==============================================================================\nOmnibus:                        4.707   Durbin-Watson:                   1.480\nProb(Omnibus):                  0.095   Jarque-Bera (JB):                4.343\nSkew:                          -0.646   Prob(JB):                        0.114\nKurtosis:                       2.390   Cond. No.                         1.00\n==============================================================================\n\nNotes:\n[1] R² is computed without centering (uncentered) since the model does not contain a constant.\n[2] Standard Errors assume that the covariance matrix of the errors is correctly specified.\n\n\nAs shown above, the P-value is less than 0.000. With an alpha value of 0.05, I have now shown that the P-value is less than our alpha of 0.05 meaning that there is a statistically significant relationship between the number of Flock cameras in a state and that states immigration population share. My hypothesis is correct, with the maps and statistical model both showing there is a relationship."
   },
   {
     "objectID": "projects/leah/index.html#broader-connections",
@@ -1089,7 +1089,7 @@
     "href": "lectures.html",
     "title": "Course Lectures",
     "section": "",
-    "text": "Every slide deck that you see in class is listed here, along with a high-level list of the topics we covered. You can view the slideshow (including any speaker notes), or head over to the repo and browse the source itself. If we paused the lecture to take notes on something in the middle, you’ll find those notes randomly in the slideshow wherever that happened.\nIf the class hasn’t happened yet, no need to review it - it’s available in the repo so that students can put their slides in early.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nTitle\n\n\n\nDescription\n\n\n\ntopics\n\n\n\n\n\n\n\n\nCarceral centralization and expansion\n\n\nLecture for Week9-C1\n\n\nRacial Criminalization, History\n\n\n\n\n\n\nCreating a Website on Github\n\n\nA few tips on how to create, customize, and publish a website using Github!\n\n\nGithub, Web Building\n\n\n\n\n\n\nVirtual Environments\n\n\n\n\n\n \n\n\n\n\n\n\nWeek 1, Class 1\n\n\nPhases of the criminal legal system\n\n\nsyllabus, how to read, steps of the CLS\n\n\n\n\n\n\nBrayne, Chs 1 & 2\n\n\nDiscussion about Chs 1 & 2 of Brayne\n\n\nBrayne, Chs 1 & 2, Research Question review\n\n\n\n\n\n\nHow to Viz for Dummies (jk ily yall)\n\n\nWhat exactly makes a visualization good + examples\n\n\nPositron, Data Visualizations\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\nHistorical Significance, Carceral Space, Racial Criminalization\n\n\nLecture for Week8-C1\n\n\nRacial Criminalization, History\n\n\n\n\n\n\nMy Top 10 Git Tips\n\n\nTen practical git habits, plus a demo in Positron\n\n\ngit, github\n\n\n\n\n\n\nAPI’s. What Are They?\n\n\nAn Introduction to APIs\n\n\nAPIs\n\n\n\n\n\n\nHow to use research groups\n\n\nResearch group round up\n\n\nresearch, group work\n\n\n\n\n\n\nHow Mass Incarceration Affects Families\n\n\nDiscussion of the effects of parental incarceration on families\n\n\nParental incarceration, Family separation, Children of incarcerated parents, Intergenerational effects of incarceration\n\n\n\n\n\n\nCoding Inequality, Algorithms, Legality, and the end!\n\n\nLecture for Week7-C1\n\n\nCoding Inequality, Algorithms, Legality\n\n\n\n\n\n\nDirected Surveillance and Police Pushback\n\n\nBrayne, Ch 4 and 5\n\n\nDirected Surveillance, Police Pushback\n\n\n\n\n\n\nDragnet Surveillance\n\n\nBrayne, Ch 3\n\n\nDragnet Surveillance\n\n\n\n\n\n\nWeek 2, Class 2\n\n\nWalkthrough of the tech stack\n\n\nPositron, git, python, demo projects\n\n\n\n\n\n\nTerminal Review & Tips\n\n\nTerminal review and demo\n\n\nmac terminal\n\n\n\n\n\n\nWeek 2, Class 1\n\n\nHistory of data in the CLS\n\n\nJohnson - 2 regimes, UCR reports\n\n\n\n\n\n\nCode Review / Peer Review + Upgrading our Visualizations\n\n\nA few tips on how to pick a good visualization, how to edit the visual appeal, and make them interesting!\n\n\nPositron, Data Visualizations\n\n\n\n\n\n\nNo matching items"
+    "text": "Every slide deck that you see in class is listed here, along with a high-level list of the topics we covered. You can view the slideshow (including any speaker notes), or head over to the repo and browse the source itself. If we paused the lecture to take notes on something in the middle, you’ll find those notes randomly in the slideshow wherever that happened.\nIf the class hasn’t happened yet, no need to review it - it’s available in the repo so that students can put their slides in early.\n\n\n\n\n\n\n   \n    \n    \n      Order By\n      Default\n      \n        Title\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nTitle\n\n\n\nDescription\n\n\n\ntopics\n\n\n\n\n\n\n\n\nCarceral centralization and expansion\n\n\nLecture for Week9-C1\n\n\nRacial Criminalization, History\n\n\n\n\n\n\nCreating a Website on Github\n\n\nA few tips on how to create, customize, and publish a website using Github!\n\n\nGithub, Web Building\n\n\n\n\n\n\nVirtual Environments\n\n\n\n\n\n \n\n\n\n\n\n\nWeek 1, Class 1\n\n\nPhases of the criminal legal system\n\n\nsyllabus, how to read, steps of the CLS\n\n\n\n\n\n\nBrayne, Chs 1 & 2\n\n\nDiscussion about Chs 1 & 2 of Brayne\n\n\nBrayne, Chs 1 & 2, Research Question review\n\n\n\n\n\n\nTechnology and the Expansion of Surveillance\n\n\nDiscussion of Predict and Surveil\n\n\nSurveillance, Policing, Artificial Intelligence\n\n\n\n\n\n\nHow to Viz for Dummies (jk ily yall)\n\n\nWhat exactly makes a visualization good + examples\n\n\nPositron, Data Visualizations\n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\n \n\n\n\n\n\n \n\n\n\n\n\n\nHistorical Significance, Carceral Space, Racial Criminalization\n\n\nLecture for Week8-C1\n\n\nRacial Criminalization, History\n\n\n\n\n\n\nMy Top 10 Git Tips\n\n\nTen practical git habits, plus a demo in Positron\n\n\ngit, github\n\n\n\n\n\n\nAPI’s. What Are They?\n\n\nAn Introduction to APIs\n\n\nAPIs\n\n\n\n\n\n\nHow to use research groups\n\n\nResearch group round up\n\n\nresearch, group work\n\n\n\n\n\n\nHow Mass Incarceration Affects Families\n\n\nDiscussion of the effects of parental incarceration on families\n\n\nParental incarceration, Family separation, Children of incarcerated parents, Intergenerational effects of incarceration\n\n\n\n\n\n\nCoding Inequality, Algorithms, Legality, and the end!\n\n\nLecture for Week7-C1\n\n\nCoding Inequality, Algorithms, Legality\n\n\n\n\n\n\nDirected Surveillance and Police Pushback\n\n\nBrayne, Ch 4 and 5\n\n\nDirected Surveillance, Police Pushback\n\n\n\n\n\n\nDragnet Surveillance\n\n\nBrayne, Ch 3\n\n\nDragnet Surveillance\n\n\n\n\n\n\nWeek 2, Class 2\n\n\nWalkthrough of the tech stack\n\n\nPositron, git, python, demo projects\n\n\n\n\n\n\nTerminal Review & Tips\n\n\nTerminal review and demo\n\n\nmac terminal\n\n\n\n\n\n\nWeek 2, Class 1\n\n\nHistory of data in the CLS\n\n\nJohnson - 2 regimes, UCR reports\n\n\n\n\n\n\nCode Review / Peer Review + Upgrading our Visualizations\n\n\nA few tips on how to pick a good visualization, how to edit the visual appeal, and make them interesting!\n\n\nPositron, Data Visualizations\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "lectures/week9-c2.html#todays-plan",
@@ -1631,207 +1631,319 @@
     "text": "Sources!\nlink"
   },
   {
-    "objectID": "lectures/week1-c1.html#todays-agenda",
-    "href": "lectures/week1-c1.html#todays-agenda",
-    "title": "Week 1, Class 1",
+    "objectID": "lectures/week3-c1.html#todays-agenda",
+    "href": "lectures/week3-c1.html#todays-agenda",
+    "title": "Brayne, Chs 1 & 2",
     "section": "Today’s Agenda",
-    "text": "Today’s Agenda\n\nIntros\nSyllabus, Class Policies, etc\nSequence of events\nPIC"
+    "text": "Today’s Agenda\n\ndiscussion!\nresearch topic &gt; research groups\nAaminah - last 15m"
   },
   {
-    "objectID": "lectures/week1-c1.html#your-turn",
-    "href": "lectures/week1-c1.html#your-turn",
-    "title": "Week 1, Class 1",
-    "section": "Your Turn",
-    "text": "Your Turn\n\nName, pronouns (if you want), class year\nWhere do you consider yourself from?\nIf time travel or teleportation were possible, where/when would you go?"
+    "objectID": "lectures/week3-c1.html#related",
+    "href": "lectures/week3-c1.html#related",
+    "title": "Brayne, Chs 1 & 2",
+    "section": "Related",
+    "text": "Related\n\nPrison surveillance videos should be public information by Jeffrey McKee from Prison Journalism Project\n[How rogue officers turned a nationwide camera network into a tool for stalking] - Aug 2, 2026 Washington Post\nhow surveillance material is collected and who has control over it is hugely important to conversations about whether or not surveillance infrastructure “works” or is “worth it”"
   },
   {
-    "objectID": "lectures/week1-c1.html#bjs-flow",
-    "href": "lectures/week1-c1.html#bjs-flow",
-    "title": "Week 1, Class 1",
-    "section": "BJS flow",
-    "text": "BJS flow\n\nhttps://bjs.ojp.gov/media/image/45506"
-  },
-  {
-    "objectID": "lectures/week1-c1.html#on-sticky-notes",
-    "href": "lectures/week1-c1.html#on-sticky-notes",
-    "title": "Week 1, Class 1",
-    "section": "On sticky notes",
-    "text": "On sticky notes\nWrite ONE question or idea per sticky note and put it roughly in the section where you think it fits."
-  },
-  {
-    "objectID": "lectures/week1-c1.html#checkout",
-    "href": "lectures/week1-c1.html#checkout",
-    "title": "Week 1, Class 1",
-    "section": "Checkout:",
-    "text": "Checkout:\nOn a sheet of paper, write your name and then:\nWrite FIVE questions you have about how the US criminal legal system works, why it works in a particular way, or what you’re interested in studying."
-  },
-  {
-    "objectID": "lectures/template-lab.html#todays-plan",
-    "href": "lectures/template-lab.html#todays-plan",
-    "title": "LAB TEMPLATE",
-    "section": "Today’s Plan",
-    "text": "Today’s Plan\n\nReview XY"
-  },
-  {
-    "objectID": "lectures/template-lab.html#by-the-end-of-today-you-will-probably-know-how-to",
-    "href": "lectures/template-lab.html#by-the-end-of-today-you-will-probably-know-how-to",
-    "title": "LAB TEMPLATE",
-    "section": "By the end of today, you will (probably) know how to:",
-    "text": "By the end of today, you will (probably) know how to:"
-  },
-  {
-    "objectID": "lectures/template-lab.html#reference",
-    "href": "lectures/template-lab.html#reference",
-    "title": "LAB TEMPLATE",
-    "section": "Reference",
-    "text": "Reference\n\nBlockquote"
-  },
-  {
-    "objectID": "lectures/template-lab.html#executable-code-is-easy",
-    "href": "lectures/template-lab.html#executable-code-is-easy",
-    "title": "LAB TEMPLATE",
-    "section": "Executable Code is easy",
-    "text": "Executable Code is easy\n\n\nsomething"
-  },
-  {
-    "objectID": "lectures/template-lab.html#visual-code-is-easy",
-    "href": "lectures/template-lab.html#visual-code-is-easy",
-    "title": "LAB TEMPLATE",
-    "section": "Visual code is easy",
-    "text": "Visual code is easy\n# This is a comment on some python code.\nprint(\"something\")"
-  },
-  {
-    "objectID": "lectures/template-lab.html#key-takeaways",
-    "href": "lectures/template-lab.html#key-takeaways",
-    "title": "LAB TEMPLATE",
-    "section": "Key Takeaways",
-    "text": "Key Takeaways"
-  },
-  {
-    "objectID": "lectures/template-lab.html#next-weeks-skill-review",
-    "href": "lectures/template-lab.html#next-weeks-skill-review",
-    "title": "LAB TEMPLATE",
-    "section": "Next week’s skill review",
-    "text": "Next week’s skill review\n\nTOPIC\nPRESENTER"
-  },
-  {
-    "objectID": "lectures/template-lab.html#next-steps",
-    "href": "lectures/template-lab.html#next-steps",
-    "title": "LAB TEMPLATE",
-    "section": "Next Steps",
-    "text": "Next Steps"
-  },
-  {
-    "objectID": "lectures/week9-c1.html#todays-agenda",
-    "href": "lectures/week9-c1.html#todays-agenda",
-    "title": "Carceral centralization and expansion",
-    "section": "Today’s Agenda",
-    "text": "Today’s Agenda\n\n1-2 data visualizations and 1-2 paragraphs of writing are DUE Wednesday\nRae’s our discussion leader!"
-  },
-  {
-    "objectID": "lectures/week9-c1.html#related-events",
-    "href": "lectures/week9-c1.html#related-events",
-    "title": "Carceral centralization and expansion",
-    "section": "Related Events",
-    "text": "Related Events\n\nICE ankle monitors in Springfield , Ohio\nAn Ankle Monitor Gives a False Taste of Freedom\n\nRelevance?\nThe reading describes electronic ankle monitors as one way that the carceral apparatus extends its control into public and private life. Jefferson observes that these monitors are another way to micromanage devalued populations while appearing to address issues around prisoners rights and prison overcrowding. In separating urban space into inclusion and exclusion zones, electronic monitoring systems compound/codify existing urban divisions and reinforce geographic notions of criminality."
-  },
-  {
-    "objectID": "lectures/week9-c1.html#reading",
-    "href": "lectures/week9-c1.html#reading",
-    "title": "Carceral centralization and expansion",
+    "objectID": "lectures/week3-c1.html#reading",
+    "href": "lectures/week3-c1.html#reading",
+    "title": "Brayne, Chs 1 & 2",
     "section": "Reading",
-    "text": "Reading\n\nUrban governments abdicate control to companies and respond to resultant increased wealth inequality by criminalizing poverty\nTech/tech-enabled companies fuel and capitalized on this inequality, building tools that both centralized and decentralized carceral control\nBeyond prisons, technology has become incorporated into the judicial system, further marginalizing devalued peoples\nUltimately, creates a carceral system akin to a factory, where control, speed, and cost-effectiveness predominate\nAltogether, the “barbarity” of the system is veiled by a combination of concerns over public-safety, intellectual property laws, and the social-scientific research apparatus"
+    "text": "Reading\n\nwe are in a transitional moment from “traditional” police work to Big Data driven police work (recall the 3 vs - velocity, variety, volume)\nbig data only makes meaning in aggregate, thus we need mass collection for the technology to “work”\npolice departments used to collect data manually (in the “traditional” ways). That data collection is now being done by big tech / data brokers / surveillance-focused vendors"
   },
   {
-    "objectID": "lectures/week9-c1.html#main-points",
-    "href": "lectures/week9-c1.html#main-points",
-    "title": "Carceral centralization and expansion",
+    "objectID": "lectures/week3-c1.html#main-points",
+    "href": "lectures/week3-c1.html#main-points",
+    "title": "Brayne, Chs 1 & 2",
     "section": "Main Points",
-    "text": "Main Points\n\nPrisons have always been designed to micromanage certain populations (& the emergence of technology only made this easier and more expansive)\nCorporations seek/build new avenues of revenue to stave off stagnation; they aren’t only complicit in the implementation of carceral tech, but actively shape society’s hunger for it\nThis effects more than just incarcerated individuals – public space is increasingly under the influence of the carceral apparatus"
+    "text": "Main Points\n\n“private” data is not subject to same legal oversight as “public” data\n“objective” technlogy is used to justify police behavior and legitimize outcomes"
   },
   {
-    "objectID": "lectures/week9-c1.html#questions",
-    "href": "lectures/week9-c1.html#questions",
-    "title": "Carceral centralization and expansion",
-    "section": "Questions!",
-    "text": "Questions!\n\nJefferson notes that there is a “scientific veil” that “conceals the barbarity” of the current carceral system, citing examples of social science researchers who assist in building risk algorithms, or journals dedicated to criminology and crime science research. What are the benefits of having academia involved in this work? What are the pitfalls? What responsibility do academic researchers have to engage/not engage in this kind of work?\nWhat does Jefferson mean by “disciplinary society”? “Control society”? What are the distinctions they draw between the two and how has the digitization of incarceration caused the two to merge?\nHow does the use of technology in court cases (particularly algorithms that assign defendants risk scores) undermine the notion of “innocent until proven guilty”? Is there a universe in which predictive technologies coexist with this standard?"
+    "objectID": "lectures/week3-c1.html#questions",
+    "href": "lectures/week3-c1.html#questions",
+    "title": "Brayne, Chs 1 & 2",
+    "section": "Questions?",
+    "text": "Questions?\n\nHow do ideas of quantification show up in Brayne’s analysis of LAPD’s tech use?\nDo you think “old” ways of doing things is/were better? Is the trade off worth it?\nIn what meaningful ways are “Big Data” uses of data distinct? What differences are most distinct to you?\nHow (if at all) does this influence how you’re thinking about your own data sources?"
   },
   {
-    "objectID": "datasets.html",
-    "href": "datasets.html",
-    "title": "Data Sources",
+    "objectID": "lectures/week3-c1.html#research-groups",
+    "href": "lectures/week3-c1.html#research-groups",
+    "title": "Brayne, Chs 1 & 2",
+    "section": "Research Groups!",
+    "text": "Research Groups!\n\nSay your close-enough-for-now research question\nGroups!\nMegan is coming on Wednesday to talk about the groups!"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#first-some-vocab",
+    "href": "lectures/week5-c2.html#first-some-vocab",
+    "title": "Virtual Environments",
+    "section": "First, some vocab:",
+    "text": "First, some vocab:\n\nPython dependency: an external package that a script (or other package requires to run)\nExecutable: a script that can be read and run by your computer without additional compiling\nInterpreter: an executable file that takes a .py script and actually runs it \nsymlinks: pointers that lead to a file\nPATH executable: the directory in which a computer can search for executables when the full path name isn’t given"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#why-not-just-install-packages-globally",
+    "href": "lectures/week5-c2.html#why-not-just-install-packages-globally",
+    "title": "Virtual Environments",
+    "section": "Why not just install packages globally?",
+    "text": "Why not just install packages globally?\n\nDependency conflicts! Different projects need different versions of packages (and each package may need a specific version of its dependencies)"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#enter-virtual-environments",
+    "href": "lectures/week5-c2.html#enter-virtual-environments",
+    "title": "Virtual Environments",
+    "section": "Enter Virtual Environments…",
+    "text": "Enter Virtual Environments…\nEssentially, a subfolder specific to a single Python version containing all of the executables and packages needed for your project.\nTwo types we’ll cover today:\n\nPython’s built-in environment manager: venv\nuv, modern package installer built in Rust"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#pros-of-venv",
+    "href": "lectures/week5-c2.html#pros-of-venv",
+    "title": "Virtual Environments",
+    "section": "Pros of Venv",
+    "text": "Pros of Venv\n\nBuilt-in (no additional install)\nEasy to use and conceptualize\n\nVenv is used largely for dependency isolation."
+  },
+  {
+    "objectID": "lectures/week5-c2.html#what-happens-when-you-use-venv",
+    "href": "lectures/week5-c2.html#what-happens-when-you-use-venv",
+    "title": "Virtual Environments",
+    "section": "What happens when you use venv?",
+    "text": "What happens when you use venv?\nActivating a venv changes where your computer assumes your files are! Here’s what changes:\n\nsys.prefix and sys.exec_prefix:\n\n\nsys.prefix: path to platform-independent (OS-independent) Python packages\nsys.exec_prefix: path to platform-dependent (OS-ndependent) Python packages"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#what-happens-when-you-use-venv-cont.",
+    "href": "lectures/week5-c2.html#what-happens-when-you-use-venv-cont.",
+    "title": "Virtual Environments",
+    "section": "What happens when you use venv (cont.)",
+    "text": "What happens when you use venv (cont.)\n\nPYTHONPATH:\n\n\ntells Python where to look for modules (i.e., to go to venv sites-packaes NOT the base sites-packages)\n\n\nPATH variable changes\n\n\nmodifies the PATH variable to include the virtual environment Python executable\n\nIn short: Python is told to STOP looking for exectuables, modules, and 3rd-party packages in the directory where base Python is installed. Instead, Python looks for files inside the virtual environment"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#what-does-a-venv-include",
+    "href": "lectures/week5-c2.html#what-does-a-venv-include",
+    "title": "Virtual Environments",
+    "section": "What does a “venv” include?",
+    "text": "What does a “venv” include?\n\nA typical virtual environment file setup\n/bin: stores the python interpreter, pip, and activation symlinks\nlib/sites-packages: directory where 3rd party packages are installed\n/include directory where C headers for packages are stored\nConfiguration file: all details needed to configure the venv"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#what-about-uv",
+    "href": "lectures/week5-c2.html#what-about-uv",
+    "title": "Virtual Environments",
+    "section": "What about uv?",
+    "text": "What about uv?\n\nfaster package installation than venv/pip install\nmore robust dependency handling\nproject initialization (will initialize a root directory, git repo, .gitignore, etc.)"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#what-does-uv-include",
+    "href": "lectures/week5-c2.html#what-does-uv-include",
+    "title": "Virtual Environments",
+    "section": "What does uv include?",
+    "text": "What does uv include?\n\nA uv project file setup for a project called “rpcats”Here the .toml file is a configuration file!"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#in-conclusion",
+    "href": "lectures/week5-c2.html#in-conclusion",
+    "title": "Virtual Environments",
+    "section": "In conclusion…",
+    "text": "In conclusion…\n\nalways use some kind of virtual environment / project isolation method\nuse venv for “simple and dirty”\nuse uv for more complex projects that involve publishing or development"
+  },
+  {
+    "objectID": "lectures/week5-c2.html#sources",
+    "href": "lectures/week5-c2.html#sources",
+    "title": "Virtual Environments",
+    "section": "Sources",
+    "text": "Sources\n\nhttps://ashutosh-batra.medium.com/understanding-python-virtual-environments-venv-vs-uv-9d9811f2c073\nhttps://snarky.ca/how-virtual-environments-work/\nhttps://janelbrandon.medium.com/understanding-the-path-variable-6eae0936e976\nhttps://medium.com/@dakota.lillie/an-introduction-to-virtual-environments-in-python-ce16cda92853\nhttps://www.w3schools.com/python/ref_module_sys.asp\nhttps://realpython.com/python-uv/#installing-uv-to-manage-python-projects\nhttps://realpython.com/python-virtual-environments-a-primer/#a-folder-structure"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#todays-plan",
+    "href": "lectures/week10-c2.html#todays-plan",
+    "title": "Creating a Website on Github",
+    "section": "Today’s Plan",
+    "text": "Today’s Plan\n\nReading for next week - VOTE\nCommunciating Data\nBibliographies/citing work\n(tech) Walk through steps for creating a website\nUpdating and maintaining"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#what-do-you-want-to-read-next",
+    "href": "lectures/week10-c2.html#what-do-you-want-to-read-next",
+    "title": "Creating a Website on Github",
+    "section": "What do you want to read next?",
+    "text": "What do you want to read next?"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#creating-an-outline",
+    "href": "lectures/week10-c2.html#creating-an-outline",
+    "title": "Creating a Website on Github",
+    "section": "Creating an Outline",
+    "text": "Creating an Outline\n\nPrison Policy Initiative’s Guide to Writing about the Criminal Legal System (and other complex topics)"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#biliography",
+    "href": "lectures/week10-c2.html#biliography",
+    "title": "Creating a Website on Github",
+    "section": "Biliography",
+    "text": "Biliography\n\nZotero w/ Biblatex plugin\nBiblatex\nBibIt"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#biblatex",
+    "href": "lectures/week10-c2.html#biblatex",
+    "title": "Creating a Website on Github",
+    "section": "Biblatex",
+    "text": "Biblatex\n@article{ovienmhada,\n  title = {Resisting {{Detached Datafication}}: {{What Toxic Prisons Teach Us}} about the {{Imperative}} of {{Restorative}}/{{Transformative Data Science}} for {{Environmental}} and {{Social Justice}}},\n  author = {Ovienmhada, Ufuoma},\n  langid = {english},\n  file = {/Users/nstevens/Dropbox/zotero/files/Ovienmhada - Resisting Detached Datafication What Toxic Prisons Teach Us about the Imperative of RestorativeTra.pdf}\n}"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#where-to-get-biblatex",
+    "href": "lectures/week10-c2.html#where-to-get-biblatex",
+    "title": "Creating a Website on Github",
+    "section": "Where to get biblatex?",
+    "text": "Where to get biblatex?\n\nZotero (demo)\nBrowser extension (demo)\nGoogle Scholar (demo)\nDO NOT HAND WRITE IT"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#where-to-put-biblatex",
+    "href": "lectures/week10-c2.html#where-to-put-biblatex",
+    "title": "Creating a Website on Github",
+    "section": "Where to PUT biblatex",
+    "text": "Where to PUT biblatex\n\nin your bibliography.bib file\nin the same folder as your project"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#by-the-end-you-should-know",
+    "href": "lectures/week10-c2.html#by-the-end-you-should-know",
+    "title": "Creating a Website on Github",
+    "section": "By the end, you should know:",
+    "text": "By the end, you should know:\n\nHow to make your own website for a portfolio, event, or just for fun!\nHow to create a custome domain"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#using-a-template-or-starting-from-scratch",
+    "href": "lectures/week10-c2.html#using-a-template-or-starting-from-scratch",
+    "title": "Creating a Website on Github",
+    "section": "Using a template or starting from scratch",
+    "text": "Using a template or starting from scratch\n\nEither way is perfectly fine, its users preference.\nUtilize public github repos!!!!\nSearch on github for a template you like, clone repo!"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#what-is-github-pages",
+    "href": "lectures/week10-c2.html#what-is-github-pages",
+    "title": "Creating a Website on Github",
+    "section": "What is Github Pages?",
+    "text": "What is Github Pages?\n\nStaic site hosting service\nTakes HTML, CSS, and JS files right from a repo, builds, and publishes a website\nYou can host your own domain or use the standard github.io/user domain"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#necesssary-files",
+    "href": "lectures/week10-c2.html#necesssary-files",
+    "title": "Creating a Website on Github",
+    "section": "Necesssary Files",
+    "text": "Necesssary Files\n\nindex.qmd\n\nDefault homepage, primary entry point\n\n_quarto.yml\n\nConfig file, themes, layouts, visuals"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#setting-up-pages",
+    "href": "lectures/week10-c2.html#setting-up-pages",
+    "title": "Creating a Website on Github",
+    "section": "Setting up Pages",
+    "text": "Setting up Pages\n\nBuild and deployment, deploy from branch chose main and /docs folder!"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#custom-domain",
+    "href": "lectures/week10-c2.html#custom-domain",
+    "title": "Creating a Website on Github",
+    "section": "Custom domain",
+    "text": "Custom domain\n\nIf you choose, you can go to any domain site and pay cents for a domain, namecheap\nType in the settings, DNS check to see if it is a real domain"
+  },
+  {
+    "objectID": "lectures/week10-c2.html#live-demo",
+    "href": "lectures/week10-c2.html#live-demo",
+    "title": "Creating a Website on Github",
+    "section": "Live demo",
+    "text": "Live demo\n\nMy websites!"
+  },
+  {
+    "objectID": "tech-stack.html",
+    "href": "tech-stack.html",
+    "title": "Development Environment",
     "section": "",
-    "text": "Fatal Encounters\nMapping Police Violence\nCalifornia Open Justice (open datasets)\nWashington Post Police Shootings Dataset\nU of Chicago’s Crime lab\nU Miss Library Guide for Crime Statistics\nFBI Crime Data Explorer\nVera Institute’s Incarceration Trends\nPrison Map - Geography of Incarceration\nCorrectional Procurement Contracts\nFlock Camera’s Per State\nFlock camera locations by state\nElection Results 2024\nFlock camera laws by state\nNorth Carolina Department of Public Instruction\nCMPD Incidents\nCharlotte Mecklenburg Quality of Life Explorer\nU.S. Census Bureau - American Community Survey (ACS)\nStudent Boundary Maps\nRedistricting Data Hub - TX PL 94-171 Data\nRedistricting Data Hub - TX 2026-2035 Population Estimates by Census Block\nRedistricting Data Hub - TX Correctional Facility Population Counts by Census Block (2020)\nRedistricting Data Hub - TX Counterfactual Prisoner Adjusted Data (2020)"
+    "text": "In order to follow along with this class (and as a customary practice in industry), it’s your responsibility to make sure that your working environment matches what’s below.\n\n\n\n\n\n\nImportant\n\n\n\nIf you are using a Windows machine, it’s also your responsibility to make sure that you have a Linux/Unix terminal available to you on your machine. Windows users, it might be useful to review the difference between a terminal, a console, and a shell\n\n\nDevelopment: You’ll see me write code, and do all of the work for this course in Positron. 💡 Installation Instructions\nCoding Language: You can write code in any language you choose. However, I will only be teaching, troubleshooting, and doing demos in Python. You’ll need to be running Python version 3.14.5. Check your python version with python –-version in the terminal. If you’d like to do your coursework in R, you may be able to get support through the Spinelli Center\nInstalling packages/libraries/modules: We never install python libraries globally. Instead, we work within python virtual environments. There are many modern virtual environments you can use, but I’ll default to the one that comes with Python: venv. 💡 How venv works\nVersion control: We use git for version control. You will not be able to complete class assignments, participate in in-class activities, or complete your final if you don’t have git installed on your machine and if you are not comfortable using it. I teach git skills in the terminal. Check that you have git installed by running git --version in the terminal.\nBonus: When you look at my terminal, you’ll notice some bells and whistles that you likely don’t have available. If you’d like them, you can use Oh My Zsh as your shell."
   },
   {
-    "objectID": "datasets.html#datasets",
-    "href": "datasets.html#datasets",
-    "title": "Data Sources",
+    "objectID": "class-log.html",
+    "href": "class-log.html",
+    "title": "Class Log",
     "section": "",
-    "text": "Fatal Encounters\nMapping Police Violence\nCalifornia Open Justice (open datasets)\nWashington Post Police Shootings Dataset\nU of Chicago’s Crime lab\nU Miss Library Guide for Crime Statistics\nFBI Crime Data Explorer\nVera Institute’s Incarceration Trends\nPrison Map - Geography of Incarceration\nCorrectional Procurement Contracts\nFlock Camera’s Per State\nFlock camera locations by state\nElection Results 2024\nFlock camera laws by state\nNorth Carolina Department of Public Instruction\nCMPD Incidents\nCharlotte Mecklenburg Quality of Life Explorer\nU.S. Census Bureau - American Community Survey (ACS)\nStudent Boundary Maps\nRedistricting Data Hub - TX PL 94-171 Data\nRedistricting Data Hub - TX 2026-2035 Population Estimates by Census Block\nRedistricting Data Hub - TX Correctional Facility Population Counts by Census Block (2020)\nRedistricting Data Hub - TX Counterfactual Prisoner Adjusted Data (2020)"
+    "text": "List of questions in no particular order:\n\nHow has the prison industrial complex system contributed to the “death” of the American dream?\nRico, how effective is this?\nHow are cases handled or processed in criminal court?\nAverage waiting trial period?\nHow are people prioritized in the queue?\nCan records be expunged? Basically, what does due process look like, and how does it play out?\nI’ve been in a lot of classes that discuss the surveillance state and the panopticon Foucault, so I want to learn more about it in the context of real data. What does this look like in practice?\nWhat about the EJI, the Equal Justice Initiative?\nHow is organized crime treated differently in the U.S. legal system?\nHow is blackness treated in the U.S. legal system?\nWhere do human disasters like plane crashes, cyber attacks, factory explosions, and chemical spills fit into the system?\nWhat are some resistances against surveillance, like face paint or body coverings?\nI want to learn more about how race maps onto arrests and prison data as a national pattern or trend. How is this an inherent part of the prison industrial complex related to racial capitalism.\nIn regarding holding patterns, what are the differences between prisons and jails?\nAre there biases involved in holding procedures for prisoners based on identity?\nHow do we think about data workers training AI models and their work contracts and the context that they see.\nWhy are non-violent offenders sentenced to long prison sentences?\nHow do we think about the identity of victims and perpetrators.\nWhat about recidivism?\nWhat about prison abolition?\nWhat about recidivism?\nWhat about search for and disposal of evidence?\nHow are public and private prisons different?\nWhat is political polarization in the legal system? Are there geographical differences?\nWhere does redlining fit in?\nWhat are urban versus rural legal and criminal conditions?\nHow does healthcare work within the criminal system?\nWhat about the school-to-prison pipeline?\nWhat about victim desires in terms of sentencing?\nHow do they keep track of people?\nDo people’s files ever get lost?\nHow do we think about the concept of being able to pay for better lawyers or attorneys?\nHow do state laws about what’s legal or not legal disseminate?\nWhat is pretty privilege in mugshots?\nPolice presence in neighborhoods?\nHow are people disabling flock cameras and surveillance?\nWhat is trans healthcare in prison?\nHow do guards get jobs? Why do they go along with treating prisoners poorly?\nWhat about Scandinavian or alternative approaches to punishment?\nWhat happens when people leave the system? How can this transition be made easier?\nTo what extent does media perception affect convictions?\nWhy can you charge children as adults? Who decides that?\nWhat is the prison system’s relationship to the foster care system.\nHow do mothers in prison get custody back?\nWhat is sentencing in the South versus the North?\nWho is Brian Stevenson, the criminal justice lawyer?\nWhat about risk assessments and using technology to determine if someone will commit crimes again.\nWhat about prisons and small towns?\nWhat about white collar crimes?\nWhat about the public perception of prisons and perceptions of prisons’ purpose?\nWhat happens to immigrants or people on visas or work study after they are accused of a crime.\nWhat happens to people who are wrongly accused of crime and convicted, but exonerated out years later? Do they still have a record on file?\nTo what extent does public opinion on social media affect how someone gets executed, good or bad?\nHow does the U.S. legal system handle foreign criminals in the U.S.\nWhat about the internal prison economy?\nWhat about people charged with sex crimes?\nAre they releasing people with old marijuana convictions?\nWhat about gender nonconforming and transphobic violence? I feel like there’s not enough clarity and information.\nHow do we think about AI tech companies and user harm, like chatbots and suicide?\nHow does artificial intelligence change the U.S. criminal justice system?\nWhat about enslavement to the prison-industrial complex pipeline?\nHow do long-term cases get traced and changed depending on law changes?\nWhat about solitary confinement?\nWhat are the differences between women’s and men’s rights and Protection differences.\nWho and how decides if an offender is juvenile?\nWho decides whether an offender deserves rehab and healing or punishment?\nWhat about the use of DNA evidence to reverse indictments?\nWhat about the concept of paying to get out of jail and the power of money.\nWhat about cannabis laws?\nWhat about the war on drugs?\nWhat about women in prison?\nWhat about politicians funding prisons?\nWho benefits the most from prison?\nWhat about politicians in support of prisons?\nWhat are the qualities of prison facilities?\nWhat about white women tears?\nWhat about surveillance body cameras and neighborhoods?\nWhat about mnematic warfare?\nWhat about low-income housing leading to low-income jobs leading to foster care, leading to prison, leading to racism"
   },
   {
-    "objectID": "datasets.html#texas-specific-datasets",
-    "href": "datasets.html#texas-specific-datasets",
-    "title": "Data Sources",
-    "section": "Texas specific datasets",
-    "text": "Texas specific datasets\n\nTexas Department of Criminal Justice Releases 2024\nTexas Department of Criminal Justice Releases 2022\nTexas Department of Criminal Justice Releases 2021\nTexas Department of Criminal Justice Releases 2020\nTexas Department of Criminal Justice Releases 2023"
+    "objectID": "class-log.html#sept-9",
+    "href": "class-log.html#sept-9",
+    "title": "Class Log",
+    "section": "",
+    "text": "List of questions in no particular order:\n\nHow has the prison industrial complex system contributed to the “death” of the American dream?\nRico, how effective is this?\nHow are cases handled or processed in criminal court?\nAverage waiting trial period?\nHow are people prioritized in the queue?\nCan records be expunged? Basically, what does due process look like, and how does it play out?\nI’ve been in a lot of classes that discuss the surveillance state and the panopticon Foucault, so I want to learn more about it in the context of real data. What does this look like in practice?\nWhat about the EJI, the Equal Justice Initiative?\nHow is organized crime treated differently in the U.S. legal system?\nHow is blackness treated in the U.S. legal system?\nWhere do human disasters like plane crashes, cyber attacks, factory explosions, and chemical spills fit into the system?\nWhat are some resistances against surveillance, like face paint or body coverings?\nI want to learn more about how race maps onto arrests and prison data as a national pattern or trend. How is this an inherent part of the prison industrial complex related to racial capitalism.\nIn regarding holding patterns, what are the differences between prisons and jails?\nAre there biases involved in holding procedures for prisoners based on identity?\nHow do we think about data workers training AI models and their work contracts and the context that they see.\nWhy are non-violent offenders sentenced to long prison sentences?\nHow do we think about the identity of victims and perpetrators.\nWhat about recidivism?\nWhat about prison abolition?\nWhat about recidivism?\nWhat about search for and disposal of evidence?\nHow are public and private prisons different?\nWhat is political polarization in the legal system? Are there geographical differences?\nWhere does redlining fit in?\nWhat are urban versus rural legal and criminal conditions?\nHow does healthcare work within the criminal system?\nWhat about the school-to-prison pipeline?\nWhat about victim desires in terms of sentencing?\nHow do they keep track of people?\nDo people’s files ever get lost?\nHow do we think about the concept of being able to pay for better lawyers or attorneys?\nHow do state laws about what’s legal or not legal disseminate?\nWhat is pretty privilege in mugshots?\nPolice presence in neighborhoods?\nHow are people disabling flock cameras and surveillance?\nWhat is trans healthcare in prison?\nHow do guards get jobs? Why do they go along with treating prisoners poorly?\nWhat about Scandinavian or alternative approaches to punishment?\nWhat happens when people leave the system? How can this transition be made easier?\nTo what extent does media perception affect convictions?\nWhy can you charge children as adults? Who decides that?\nWhat is the prison system’s relationship to the foster care system.\nHow do mothers in prison get custody back?\nWhat is sentencing in the South versus the North?\nWho is Brian Stevenson, the criminal justice lawyer?\nWhat about risk assessments and using technology to determine if someone will commit crimes again.\nWhat about prisons and small towns?\nWhat about white collar crimes?\nWhat about the public perception of prisons and perceptions of prisons’ purpose?\nWhat happens to immigrants or people on visas or work study after they are accused of a crime.\nWhat happens to people who are wrongly accused of crime and convicted, but exonerated out years later? Do they still have a record on file?\nTo what extent does public opinion on social media affect how someone gets executed, good or bad?\nHow does the U.S. legal system handle foreign criminals in the U.S.\nWhat about the internal prison economy?\nWhat about people charged with sex crimes?\nAre they releasing people with old marijuana convictions?\nWhat about gender nonconforming and transphobic violence? I feel like there’s not enough clarity and information.\nHow do we think about AI tech companies and user harm, like chatbots and suicide?\nHow does artificial intelligence change the U.S. criminal justice system?\nWhat about enslavement to the prison-industrial complex pipeline?\nHow do long-term cases get traced and changed depending on law changes?\nWhat about solitary confinement?\nWhat are the differences between women’s and men’s rights and Protection differences.\nWho and how decides if an offender is juvenile?\nWho decides whether an offender deserves rehab and healing or punishment?\nWhat about the use of DNA evidence to reverse indictments?\nWhat about the concept of paying to get out of jail and the power of money.\nWhat about cannabis laws?\nWhat about the war on drugs?\nWhat about women in prison?\nWhat about politicians funding prisons?\nWho benefits the most from prison?\nWhat about politicians in support of prisons?\nWhat are the qualities of prison facilities?\nWhat about white women tears?\nWhat about surveillance body cameras and neighborhoods?\nWhat about mnematic warfare?\nWhat about low-income housing leading to low-income jobs leading to foster care, leading to prison, leading to racism"
   },
   {
-    "objectID": "datasets.html#data-collections",
-    "href": "datasets.html#data-collections",
-    "title": "Data Sources",
-    "section": "Data Collections",
-    "text": "Data Collections\nThese have more tha one dataset, but are not massive clearinghouses - Across Walls *This site can be a little difficult to navigate, but they have a lot of specific data not generally available elsewhere, like this final statements, last meals dataset. - and other repos by the Vera Institute - Flock Statistics - 2025 Census Population Estimates at County/Metropolitan Level"
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "SDS316 Syllabus",
+    "section": "",
+    "text": "Prerequisites: SDS 270 or SDS 271 or CSC 210 or CSC/SDS 235 or by permission of the instructor\nMeetings: Monday & Wednesday || 7:00 - 8:15pm || Bass 002\n💡 Office hours, booking non-office hour time, etc You can also catch me for about 20 minutes after class on Wednesdays.\n\n\nThe United States criminal legal system is increasingly data-driven. Technologies like recidivism algorithms and predictive policing give the appearance of numerical objectivity. But, without sufficient context, we cannot understand how these technologies work or the data that they are using. This course introduces students to the theory and practice of handling data about the United States criminal legal system. Students will engage with this material through in-depth reading about the history of crime, policing, and incarceration; seminar discussions; research design; and large data-driven projects.\n\n\n\nAfter completing this course, students will be able to:\n\nIdentify ethical concerns in the development and implementation of data-driven systems, specifically in the context of the criminal legal system\n\nIdentify the phases of the US criminal legal system, and several data-centric challenges within each\n\nDesign and execute a data-centered research project about the criminal legal system\n\nImplement a data-driven dashboard to showcase their findings\n\nConvey quantitative information in written, oral and graphical forms of communication to both technical and nontechnical audiences (an SDS learning objective)"
   },
   {
-    "objectID": "datasets.html#data-clearinghouses",
-    "href": "datasets.html#data-clearinghouses",
-    "title": "Data Sources",
-    "section": "Data Clearinghouses",
-    "text": "Data Clearinghouses\n\nICPSR\nData.gov"
+    "objectID": "syllabus.html#course-information",
+    "href": "syllabus.html#course-information",
+    "title": "SDS316 Syllabus",
+    "section": "",
+    "text": "Prerequisites: SDS 270 or SDS 271 or CSC 210 or CSC/SDS 235 or by permission of the instructor\nMeetings: Monday & Wednesday || 7:00 - 8:15pm || Bass 002\n💡 Office hours, booking non-office hour time, etc You can also catch me for about 20 minutes after class on Wednesdays.\n\n\nThe United States criminal legal system is increasingly data-driven. Technologies like recidivism algorithms and predictive policing give the appearance of numerical objectivity. But, without sufficient context, we cannot understand how these technologies work or the data that they are using. This course introduces students to the theory and practice of handling data about the United States criminal legal system. Students will engage with this material through in-depth reading about the history of crime, policing, and incarceration; seminar discussions; research design; and large data-driven projects.\n\n\n\nAfter completing this course, students will be able to:\n\nIdentify ethical concerns in the development and implementation of data-driven systems, specifically in the context of the criminal legal system\n\nIdentify the phases of the US criminal legal system, and several data-centric challenges within each\n\nDesign and execute a data-centered research project about the criminal legal system\n\nImplement a data-driven dashboard to showcase their findings\n\nConvey quantitative information in written, oral and graphical forms of communication to both technical and nontechnical audiences (an SDS learning objective)"
   },
   {
-    "objectID": "datasets.html#what-about-_______",
-    "href": "datasets.html#what-about-_______",
-    "title": "Data Sources",
-    "section": "What about _______?",
-    "text": "What about _______?\nThe Prison Policy Initative has a list of datasets they wish existed, but which do not."
+    "objectID": "syllabus.html#course-materials",
+    "href": "syllabus.html#course-materials",
+    "title": "SDS316 Syllabus",
+    "section": "Course Materials",
+    "text": "Course Materials\n\nRequired Reading\nYou will be required to purchase two books. Other assigned readings will be provided on this website.\n\nBrayne, S. (2021). Predict and Surveil: Data, Discretion, and the Future of Policing. Oxford University Press.\nJefferson, B. (2020). Digitize and punish: Racial criminalization in the digital age. U of Minnesota Press.\n\n\n\nUseful Reference\nThese are not required, but you might find these useful:\n\nPython Data Science Handbook\nPython for Data Analysis\nPython Reference Guide\nPrison Policy Initiative’s Guide to Writing about the Criminal Legal System (and other complex topics)"
   },
   {
-    "objectID": "datasets.html#catherines-datasets",
-    "href": "datasets.html#catherines-datasets",
-    "title": "Data Sources",
-    "section": "Catherine’s Datasets",
-    "text": "Catherine’s Datasets\n\nNew York City Surveillance Atlas Dataset with government information and nonprofit reports on different surveillance technologies in New York City.\nNew York City Racial Demographics by Neighborhood A tabulation of the proportion of racial demographics, broken down by neighborhood in each borough in New York.\nIncarceration Rates by Race US state-level data on incarceration rates based on racial demographics.\nMap of Police Killings A database corresponding to a map of police killings across the United States, along with the victim’s information like race and gender.\nPrevalence of Surveillance Cameras in 10 US Cities Data showing the prevalence of surveillance cameras in different neighborhoods across 10 US cities."
+    "objectID": "syllabus.html#participation-and-classroom-expectations",
+    "href": "syllabus.html#participation-and-classroom-expectations",
+    "title": "SDS316 Syllabus",
+    "section": "Participation and Classroom Expectations",
+    "text": "Participation and Classroom Expectations\nWhen we have classroom discussions, we’ll be covering material that may have impacted our lives or our communities. It is impossible to separate our lived experience from our academic work, and indeed our expertise and knowledge lies within our experiences. That’s an academic way of saying – bring your whole self to class with you because it’s who you are and because it makes you a better student and researcher. When everyone is bringing their whole selves to class, there is likely to be disagreement, conflict, or at least some discomfort. During the first week of class, we’ll set some norms together that work for our group.\nI expect that you will come to class prepared to participate, and willing to participate in ways that are both familiar and unfamiliar to you.\n\nNames and Personal Pronouns\nI affirm all forms of gender expression and identities. If you prefer to be called a different name than what is on the class roster, please let me know. Feel free to correct me on your gender pronoun, if you don’t use any pronouns, or if your pronouns change during the semester. If you have any questions or concerns about being addressed respectfully, please do not hesitate to contact me. For more information, see Smith’s page about gender identity and expression.\n\n\nTime Commitment and Labor Expectations\nThis course requires a weekly time commitment. On an average week, you’ll spend about 10-12 hours total on this course (this is also a federal requirement for universities!). In a typical week, you’ll spend 2.5 in class, about 3 hours doing reading, and an average of 4-6 hours working on class projects. The distribution of this time will shift over the course of the semester with some weeks having mostly reading work and others having mostly hands-on development work.\n\n\nOffice Hours\nMy office hours are listed in the document linked from the syllabus, and I strongly encourage each of you to use them. Studies have shown (e.g. Henry, 2014) that some students do not take advantage of office hours or are otherwise afraid to “bother” faculty. When I was an undergraduate student, the first in my family to go to college, I never went to office hours and I really missed out. This paragraph is my formal invitation to you to come to as many office hours as are helpful to you. Holding these hours is a literal part of my job – and I like my job – so please use all of the resources available to you, including my office hours."
   },
   {
-    "objectID": "datasets.html#kaylas-potential-data-sets",
-    "href": "datasets.html#kaylas-potential-data-sets",
-    "title": "Data Sources",
-    "section": "Kayla’s Potential Data Sets",
-    "text": "Kayla’s Potential Data Sets\n\nhttps://github.com/jkbren/incarcerated-populations-data/tree/main/data This data set is about incarcerated populations and has variables of race and state.\nhttps://openpolicing.stanford.edu/data/ This data has separate datasets by state and county is about traffic stops and has variables related to race.\nhttps://www.ussc.gov/research/datafiles/commission-datafiles This is data over Federal sentencing.\nhttps://cdr.lib.unc.edu/concern/data_sets/6q182v788?locale=en Training set data over if a law is a jim crow law or not, helpful to trace the count of Jim Crow Laws and where.\nhttps://exonerationregistry.org/ This dataset is about exonerations which could be a useful lens to look through."
+    "objectID": "syllabus.html#grading-schedule",
+    "href": "syllabus.html#grading-schedule",
+    "title": "SDS316 Syllabus",
+    "section": "Grading & Schedule",
+    "text": "Grading & Schedule\nYour final grade will be determined by a combination of:\n\nClass Summary Sheets - 15%\n\nLeading class and/or leading small group discussions - 15%\n\nResearch project (and its component parts) - 50%\n\nMidterm and final evaluations - 10%\n\nFinal presentation - 10%\n\nFor more details about each component, please see Assignments Overview\n\nFinal Project\nThis course satisfies the application domain requirement for the SDS major. As such, students will complete a large, independent data analysis project. In the first third of the class, students will dive into the history and theory of the criminal legal system, develop data-centric research questions, and construct their research approach. In the middle-third, students will wrangle (clean, normalize, model, etc) data. In the final third, students will build, refine, and present a dashboard of their results.\nSee the full breakdown (in progress) on the Schedule page"
   },
   {
-    "objectID": "datasets.html#ruolins-datasets-for-stage-1",
-    "href": "datasets.html#ruolins-datasets-for-stage-1",
-    "title": "Data Sources",
-    "section": "Ruolin’s Datasets for Stage 1",
-    "text": "Ruolin’s Datasets for Stage 1\n\nUnited States Sentencing Commission - Interactive Data Analyzer\nFederally Sentenced Non-U.S. Citizens -Commission Datafiles -Immigration and Customs Enforcement - Arrests -Immigration and Customs Enforcement - Arrests joined with detention stays"
+    "objectID": "syllabus.html#course-policies",
+    "href": "syllabus.html#course-policies",
+    "title": "SDS316 Syllabus",
+    "section": "Course Policies",
+    "text": "Course Policies\n\nCode of Conduct and Interpersonal Safety\nIt is important to me to create a classroom environment where everyone can be successful. We will work together to develop a classroom code of conduct that works for the group that we will become this semester, and we will check in about it regularly. At a minimum, this code of conduct will include:\n\nrespecting and affirming the identities and lived experiences of everyone in the classroom\n\nmoving slowly when difficult content is presented\n\nduring disagreements, disagreeing with the idea and not the person\n\nassuming positive intent when someone makes a mistake\n\nhonoring those who speak up about something that doesn’t feel good\n\nThis class has an unconditional timeout policy, which means that any person can call a time out for any reason. When someone calls a time out, we will thank them for being brave enough to assert their needs. My commitment to you is that I will:\n\nwork to acknowledge structural and interpersonal power imbalances\nbelieve your accounts of your life and experiences\ninterrupt any harassing behavior\n\nIf you have any concerns or suggestions for how to make this class more inclusive, please reach out to me. If you’d rather do it anonymously, please leave a note in my faculty mailbox in Burton Hall.\n\n\nAttendance\nYou are an adult and you can choose whether or not to attend class. Except in exceptional circumstances, I don’t provide summaries of missed material for students who miss class; students who miss class will need to get course materials from a classmate.\nIf you are sick, please don’t come to class! In general, the SDS department has a no-remote-attendance policy. However, we live in community here, and staying home from class when you’re sick is a way of caring for your Smith community. In these cases, you are welcome to contact a classmate to zoom you into class. I will not set up zoom for you when you are sick. Students should reach out to their class dean in the event of an extended illness or emergency; they can help you to navigate these situations with your instructors. Consistent with the college’s policy on student academic standing, if you miss more than four weeks of class meetings, you are in danger of failing to earn credit for this course (receiving a grade of E).\n\n\nElectronic Devices\nThis course combines seminar-style discussion and hands-on technical work.\nDuring seminar conversations, I ask that you close your laptops, put away your phones and participate in class discussion. Of course, there may be times when you need to take a call or send a message. In these cases, please step out of class to do so – do not use your device under the table, out of respect for your classmates. The is no exception to this policy other than an ARC accommodation.\nDuring lab work, I expect you to come to class with a working development environment – there will not be time to troubleshoot your machine in class. If you need help, please come to office hours.\n\n\nAI Policy\nThis Fall 2026 edition of the class will have a pedagogical partner who will join us to think about if and how we use AI in this class. The policy is one we will develop together. However, there are some guideliness that will hold regardless of the outcome of that partnership:\n\nyou may not use AI to generate ideas. AI is not an idea generation machine, it is a probablistic language predictor. As a result, any idea that AI generates is one that many people have had before.\n\nyou may not use AI to generate writing or to edit/proofread something that you wrote. I would rather read your worst writing on your worst day than a single sentence generated by AI. Communicating complex ideas of the key skills that we practice in this class and AI cannot help you develop that skill, unfortunately."
   },
   {
-    "objectID": "datasets.html#children-criminal-justice-system-datasets",
-    "href": "datasets.html#children-criminal-justice-system-datasets",
-    "title": "Data Sources",
-    "section": "Children & Criminal Justice System Datasets",
-    "text": "Children & Criminal Justice System Datasets\n\nSurvey of Youths in Custody, 1987 The survey provides detailed information on the characteristics of youths held primarily in secure settings within the juvenile justice system. The data contain information on criminal histories, family situations, drug and alcohol use, and peer group activities. For youths committed for violent acts, data are available on the victims of their crimes and on weapon use\nSurvey of Youth in Residential Placement (SYRP) 2003 [United States] According to the description, the Survey of Youth in Residential Placement (SYRP) is the only national survey that collects information directly from young people in the juvenile justice system. Developed by the Office of Juvenile Justice and Delinquency Prevention (OJJDP), it uses anonymous interviews to ask youth aged 10 to 20 about their backgrounds, facility conditions, and personal experiences\nNational Survey of Youth in Custody, 2012 The National Survey of Youth in Custody collects confidential data on sexual assault in juvenile facilities to fulfill requirements of the Prison Rape Elimination Act of 2003. Using private audio computer assisted self interviews, the survey gathers detailed background, perception, and victimization information from thousands of youth across various facilities. These findings help the Bureau of Justice Statistics measure and report on the prevalence of sexual victimization in the juvenile justice system\nCompendium of National Juvenile Justice Datasets The links aren’t working but I can guess that these data sets will be of use for my project once I find out how to get to them\nJDAI DashboardState level data showing demographic information about Juveniles in Massachusetts prison. Also includes some data on youth held without bail."
+    "objectID": "syllabus.html#smith-college-policies",
+    "href": "syllabus.html#smith-college-policies",
+    "title": "SDS316 Syllabus",
+    "section": "Smith College Policies",
+    "text": "Smith College Policies\n\nAccommodations\nSmith is committed to providing support services and reasonable accommodations to all students with disabilities. To request an accommodation, please register with the Accessibility Research Center (ARC) at the beginning of the semester. To contact ARC, please email arc@smith.edu\n\n\nAcademic Integrity\nIt should go without saying that this course is one in which we do not cheat, plagiarize or otherwise act without academic integrity. This includes adhering to this course’s AI Policy.\n\n\nRecording\nUnless specific accommodations are requested, there will be no recording of class lecture or class discussion. This class relies on collectively creating spaces where we are free to discuss difficult subjects, and to stumble through hard topics as part of learning. Having our best, sometimes fumbling, efforts recorded for posterity is the opposite of the class environment that we need. For more information, please refer to the college policy on recording."
   },
   {
-    "objectID": "datasets.html#jessie",
-    "href": "datasets.html#jessie",
-    "title": "Data Sources",
-    "section": "jessie",
-    "text": "jessie\n\nsome prison coordinates\ninteractive prison map\nmap with infor for each state\nsome more prison coordinates\ndata from DIG, correctional facilities by state"
+    "objectID": "syllabus.html#additional-resources",
+    "href": "syllabus.html#additional-resources",
+    "title": "SDS316 Syllabus",
+    "section": "Additional Resources",
+    "text": "Additional Resources\n\nStats & CS Tutoring\nIf you are struggling with any quantitative/computational part of the course, I strongly encourage you to use the Spinelli Center’s Tutoring Hours. If you’ve been before and had a negative experience, please try again or come to my office hours to strategize how to connect you with more outside-of-class support.\n\n\nWriting\nIf you need support with writing, please use the Jacobson Center for Writing.\n\n\nMental Health\nIn addition to challenging themes that we will discuss in this class, being a student can be both a time of exciting learning and also intense stress. If you need mental health support, please take advantage of the Wellness resources provided by Smith."
+  },
+  {
+    "objectID": "examples.html",
+    "href": "examples.html",
+    "title": "Examples",
+    "section": "",
+    "text": "Pudding.cool is a good starting point to see examples of storytelling with data.\nr/dataisbeautful has a ton of examples of data visualization and data storytelling"
+  },
+  {
+    "objectID": "examples.html#general-examples",
+    "href": "examples.html#general-examples",
+    "title": "Examples",
+    "section": "General examples",
+    "text": "General examples\nMany of these are “scrolly telling” sites, where components move as you scroll. We won’t be building anything quite so complicated, but pay attention to what you like about these!\n\nA text analysis of last meals\nCharts and data stories from Vital NYC\nMurky Waters: Navigating the risks of China’s Dual-use Shipyards The tiers are handled especially well!\nPudding: The size of pockets\nPudding: Who is in crosswords\nPudding: birthday death effect (we will likely discuss this one in class)\nSelfie City\nThe Washington Post on Solar Eclipses"
+  },
+  {
+    "objectID": "examples.html#maps",
+    "href": "examples.html#maps",
+    "title": "Examples",
+    "section": "Maps",
+    "text": "Maps\n\nHow the US generates electricity\nDisease related deaths\nEvery prison in the US"
   },
   {
     "objectID": "schedule.html",
@@ -1946,319 +2058,249 @@
     "text": "NOTE: Final Oral Exams\nThese must be done in person and cannot be done during reading period or during the semester. Final oral exams will be given during final exam periods."
   },
   {
-    "objectID": "examples.html",
-    "href": "examples.html",
-    "title": "Examples",
+    "objectID": "datasets.html",
+    "href": "datasets.html",
+    "title": "Data Sources",
     "section": "",
-    "text": "Pudding.cool is a good starting point to see examples of storytelling with data.\nr/dataisbeautful has a ton of examples of data visualization and data storytelling"
+    "text": "Fatal Encounters\nMapping Police Violence\nCalifornia Open Justice (open datasets)\nWashington Post Police Shootings Dataset\nU of Chicago’s Crime lab\nU Miss Library Guide for Crime Statistics\nFBI Crime Data Explorer\nVera Institute’s Incarceration Trends\nPrison Map - Geography of Incarceration\nCorrectional Procurement Contracts\nFlock Camera’s Per State\nFlock camera locations by state\nElection Results 2024\nFlock camera laws by state\nNorth Carolina Department of Public Instruction\nCMPD Incidents\nCharlotte Mecklenburg Quality of Life Explorer\nU.S. Census Bureau - American Community Survey (ACS)\nStudent Boundary Maps\nRedistricting Data Hub - TX PL 94-171 Data\nRedistricting Data Hub - TX 2026-2035 Population Estimates by Census Block\nRedistricting Data Hub - TX Correctional Facility Population Counts by Census Block (2020)\nRedistricting Data Hub - TX Counterfactual Prisoner Adjusted Data (2020)"
   },
   {
-    "objectID": "examples.html#general-examples",
-    "href": "examples.html#general-examples",
-    "title": "Examples",
-    "section": "General examples",
-    "text": "General examples\nMany of these are “scrolly telling” sites, where components move as you scroll. We won’t be building anything quite so complicated, but pay attention to what you like about these!\n\nA text analysis of last meals\nCharts and data stories from Vital NYC\nMurky Waters: Navigating the risks of China’s Dual-use Shipyards The tiers are handled especially well!\nPudding: The size of pockets\nPudding: Who is in crosswords\nPudding: birthday death effect (we will likely discuss this one in class)\nSelfie City\nThe Washington Post on Solar Eclipses"
-  },
-  {
-    "objectID": "examples.html#maps",
-    "href": "examples.html#maps",
-    "title": "Examples",
-    "section": "Maps",
-    "text": "Maps\n\nHow the US generates electricity\nDisease related deaths\nEvery prison in the US"
-  },
-  {
-    "objectID": "syllabus.html",
-    "href": "syllabus.html",
-    "title": "SDS316 Syllabus",
+    "objectID": "datasets.html#datasets",
+    "href": "datasets.html#datasets",
+    "title": "Data Sources",
     "section": "",
-    "text": "Prerequisites: SDS 270 or SDS 271 or CSC 210 or CSC/SDS 235 or by permission of the instructor\nMeetings: Monday & Wednesday || 7:00 - 8:15pm || Bass 002\n💡 Office hours, booking non-office hour time, etc You can also catch me for about 20 minutes after class on Wednesdays.\n\n\nThe United States criminal legal system is increasingly data-driven. Technologies like recidivism algorithms and predictive policing give the appearance of numerical objectivity. But, without sufficient context, we cannot understand how these technologies work or the data that they are using. This course introduces students to the theory and practice of handling data about the United States criminal legal system. Students will engage with this material through in-depth reading about the history of crime, policing, and incarceration; seminar discussions; research design; and large data-driven projects.\n\n\n\nAfter completing this course, students will be able to:\n\nIdentify ethical concerns in the development and implementation of data-driven systems, specifically in the context of the criminal legal system\n\nIdentify the phases of the US criminal legal system, and several data-centric challenges within each\n\nDesign and execute a data-centered research project about the criminal legal system\n\nImplement a data-driven dashboard to showcase their findings\n\nConvey quantitative information in written, oral and graphical forms of communication to both technical and nontechnical audiences (an SDS learning objective)"
+    "text": "Fatal Encounters\nMapping Police Violence\nCalifornia Open Justice (open datasets)\nWashington Post Police Shootings Dataset\nU of Chicago’s Crime lab\nU Miss Library Guide for Crime Statistics\nFBI Crime Data Explorer\nVera Institute’s Incarceration Trends\nPrison Map - Geography of Incarceration\nCorrectional Procurement Contracts\nFlock Camera’s Per State\nFlock camera locations by state\nElection Results 2024\nFlock camera laws by state\nNorth Carolina Department of Public Instruction\nCMPD Incidents\nCharlotte Mecklenburg Quality of Life Explorer\nU.S. Census Bureau - American Community Survey (ACS)\nStudent Boundary Maps\nRedistricting Data Hub - TX PL 94-171 Data\nRedistricting Data Hub - TX 2026-2035 Population Estimates by Census Block\nRedistricting Data Hub - TX Correctional Facility Population Counts by Census Block (2020)\nRedistricting Data Hub - TX Counterfactual Prisoner Adjusted Data (2020)"
   },
   {
-    "objectID": "syllabus.html#course-information",
-    "href": "syllabus.html#course-information",
-    "title": "SDS316 Syllabus",
-    "section": "",
-    "text": "Prerequisites: SDS 270 or SDS 271 or CSC 210 or CSC/SDS 235 or by permission of the instructor\nMeetings: Monday & Wednesday || 7:00 - 8:15pm || Bass 002\n💡 Office hours, booking non-office hour time, etc You can also catch me for about 20 minutes after class on Wednesdays.\n\n\nThe United States criminal legal system is increasingly data-driven. Technologies like recidivism algorithms and predictive policing give the appearance of numerical objectivity. But, without sufficient context, we cannot understand how these technologies work or the data that they are using. This course introduces students to the theory and practice of handling data about the United States criminal legal system. Students will engage with this material through in-depth reading about the history of crime, policing, and incarceration; seminar discussions; research design; and large data-driven projects.\n\n\n\nAfter completing this course, students will be able to:\n\nIdentify ethical concerns in the development and implementation of data-driven systems, specifically in the context of the criminal legal system\n\nIdentify the phases of the US criminal legal system, and several data-centric challenges within each\n\nDesign and execute a data-centered research project about the criminal legal system\n\nImplement a data-driven dashboard to showcase their findings\n\nConvey quantitative information in written, oral and graphical forms of communication to both technical and nontechnical audiences (an SDS learning objective)"
+    "objectID": "datasets.html#texas-specific-datasets",
+    "href": "datasets.html#texas-specific-datasets",
+    "title": "Data Sources",
+    "section": "Texas specific datasets",
+    "text": "Texas specific datasets\n\nTexas Department of Criminal Justice Releases 2024\nTexas Department of Criminal Justice Releases 2022\nTexas Department of Criminal Justice Releases 2021\nTexas Department of Criminal Justice Releases 2020\nTexas Department of Criminal Justice Releases 2023"
   },
   {
-    "objectID": "syllabus.html#course-materials",
-    "href": "syllabus.html#course-materials",
-    "title": "SDS316 Syllabus",
-    "section": "Course Materials",
-    "text": "Course Materials\n\nRequired Reading\nYou will be required to purchase two books. Other assigned readings will be provided on this website.\n\nBrayne, S. (2021). Predict and Surveil: Data, Discretion, and the Future of Policing. Oxford University Press.\nJefferson, B. (2020). Digitize and punish: Racial criminalization in the digital age. U of Minnesota Press.\n\n\n\nUseful Reference\nThese are not required, but you might find these useful:\n\nPython Data Science Handbook\nPython for Data Analysis\nPython Reference Guide\nPrison Policy Initiative’s Guide to Writing about the Criminal Legal System (and other complex topics)"
+    "objectID": "datasets.html#data-collections",
+    "href": "datasets.html#data-collections",
+    "title": "Data Sources",
+    "section": "Data Collections",
+    "text": "Data Collections\nThese have more tha one dataset, but are not massive clearinghouses - Across Walls *This site can be a little difficult to navigate, but they have a lot of specific data not generally available elsewhere, like this final statements, last meals dataset. - and other repos by the Vera Institute - Flock Statistics - 2025 Census Population Estimates at County/Metropolitan Level"
   },
   {
-    "objectID": "syllabus.html#participation-and-classroom-expectations",
-    "href": "syllabus.html#participation-and-classroom-expectations",
-    "title": "SDS316 Syllabus",
-    "section": "Participation and Classroom Expectations",
-    "text": "Participation and Classroom Expectations\nWhen we have classroom discussions, we’ll be covering material that may have impacted our lives or our communities. It is impossible to separate our lived experience from our academic work, and indeed our expertise and knowledge lies within our experiences. That’s an academic way of saying – bring your whole self to class with you because it’s who you are and because it makes you a better student and researcher. When everyone is bringing their whole selves to class, there is likely to be disagreement, conflict, or at least some discomfort. During the first week of class, we’ll set some norms together that work for our group.\nI expect that you will come to class prepared to participate, and willing to participate in ways that are both familiar and unfamiliar to you.\n\nNames and Personal Pronouns\nI affirm all forms of gender expression and identities. If you prefer to be called a different name than what is on the class roster, please let me know. Feel free to correct me on your gender pronoun, if you don’t use any pronouns, or if your pronouns change during the semester. If you have any questions or concerns about being addressed respectfully, please do not hesitate to contact me. For more information, see Smith’s page about gender identity and expression.\n\n\nTime Commitment and Labor Expectations\nThis course requires a weekly time commitment. On an average week, you’ll spend about 10-12 hours total on this course (this is also a federal requirement for universities!). In a typical week, you’ll spend 2.5 in class, about 3 hours doing reading, and an average of 4-6 hours working on class projects. The distribution of this time will shift over the course of the semester with some weeks having mostly reading work and others having mostly hands-on development work.\n\n\nOffice Hours\nMy office hours are listed in the document linked from the syllabus, and I strongly encourage each of you to use them. Studies have shown (e.g. Henry, 2014) that some students do not take advantage of office hours or are otherwise afraid to “bother” faculty. When I was an undergraduate student, the first in my family to go to college, I never went to office hours and I really missed out. This paragraph is my formal invitation to you to come to as many office hours as are helpful to you. Holding these hours is a literal part of my job – and I like my job – so please use all of the resources available to you, including my office hours."
+    "objectID": "datasets.html#data-clearinghouses",
+    "href": "datasets.html#data-clearinghouses",
+    "title": "Data Sources",
+    "section": "Data Clearinghouses",
+    "text": "Data Clearinghouses\n\nICPSR\nData.gov"
   },
   {
-    "objectID": "syllabus.html#grading-schedule",
-    "href": "syllabus.html#grading-schedule",
-    "title": "SDS316 Syllabus",
-    "section": "Grading & Schedule",
-    "text": "Grading & Schedule\nYour final grade will be determined by a combination of:\n\nClass Summary Sheets - 15%\n\nLeading class and/or leading small group discussions - 15%\n\nResearch project (and its component parts) - 50%\n\nMidterm and final evaluations - 10%\n\nFinal presentation - 10%\n\nFor more details about each component, please see Assignments Overview\n\nFinal Project\nThis course satisfies the application domain requirement for the SDS major. As such, students will complete a large, independent data analysis project. In the first third of the class, students will dive into the history and theory of the criminal legal system, develop data-centric research questions, and construct their research approach. In the middle-third, students will wrangle (clean, normalize, model, etc) data. In the final third, students will build, refine, and present a dashboard of their results.\nSee the full breakdown (in progress) on the Schedule page"
+    "objectID": "datasets.html#what-about-_______",
+    "href": "datasets.html#what-about-_______",
+    "title": "Data Sources",
+    "section": "What about _______?",
+    "text": "What about _______?\nThe Prison Policy Initative has a list of datasets they wish existed, but which do not."
   },
   {
-    "objectID": "syllabus.html#course-policies",
-    "href": "syllabus.html#course-policies",
-    "title": "SDS316 Syllabus",
-    "section": "Course Policies",
-    "text": "Course Policies\n\nCode of Conduct and Interpersonal Safety\nIt is important to me to create a classroom environment where everyone can be successful. We will work together to develop a classroom code of conduct that works for the group that we will become this semester, and we will check in about it regularly. At a minimum, this code of conduct will include:\n\nrespecting and affirming the identities and lived experiences of everyone in the classroom\n\nmoving slowly when difficult content is presented\n\nduring disagreements, disagreeing with the idea and not the person\n\nassuming positive intent when someone makes a mistake\n\nhonoring those who speak up about something that doesn’t feel good\n\nThis class has an unconditional timeout policy, which means that any person can call a time out for any reason. When someone calls a time out, we will thank them for being brave enough to assert their needs. My commitment to you is that I will:\n\nwork to acknowledge structural and interpersonal power imbalances\nbelieve your accounts of your life and experiences\ninterrupt any harassing behavior\n\nIf you have any concerns or suggestions for how to make this class more inclusive, please reach out to me. If you’d rather do it anonymously, please leave a note in my faculty mailbox in Burton Hall.\n\n\nAttendance\nYou are an adult and you can choose whether or not to attend class. Except in exceptional circumstances, I don’t provide summaries of missed material for students who miss class; students who miss class will need to get course materials from a classmate.\nIf you are sick, please don’t come to class! In general, the SDS department has a no-remote-attendance policy. However, we live in community here, and staying home from class when you’re sick is a way of caring for your Smith community. In these cases, you are welcome to contact a classmate to zoom you into class. I will not set up zoom for you when you are sick. Students should reach out to their class dean in the event of an extended illness or emergency; they can help you to navigate these situations with your instructors. Consistent with the college’s policy on student academic standing, if you miss more than four weeks of class meetings, you are in danger of failing to earn credit for this course (receiving a grade of E).\n\n\nElectronic Devices\nThis course combines seminar-style discussion and hands-on technical work.\nDuring seminar conversations, I ask that you close your laptops, put away your phones and participate in class discussion. Of course, there may be times when you need to take a call or send a message. In these cases, please step out of class to do so – do not use your device under the table, out of respect for your classmates. The is no exception to this policy other than an ARC accommodation.\nDuring lab work, I expect you to come to class with a working development environment – there will not be time to troubleshoot your machine in class. If you need help, please come to office hours.\n\n\nAI Policy\nThis Fall 2026 edition of the class will have a pedagogical partner who will join us to think about if and how we use AI in this class. The policy is one we will develop together. However, there are some guideliness that will hold regardless of the outcome of that partnership:\n\nyou may not use AI to generate ideas. AI is not an idea generation machine, it is a probablistic language predictor. As a result, any idea that AI generates is one that many people have had before.\n\nyou may not use AI to generate writing or to edit/proofread something that you wrote. I would rather read your worst writing on your worst day than a single sentence generated by AI. Communicating complex ideas of the key skills that we practice in this class and AI cannot help you develop that skill, unfortunately."
+    "objectID": "datasets.html#catherines-datasets",
+    "href": "datasets.html#catherines-datasets",
+    "title": "Data Sources",
+    "section": "Catherine’s Datasets",
+    "text": "Catherine’s Datasets\n\nNew York City Surveillance Atlas Dataset with government information and nonprofit reports on different surveillance technologies in New York City.\nNew York City Racial Demographics by Neighborhood A tabulation of the proportion of racial demographics, broken down by neighborhood in each borough in New York.\nIncarceration Rates by Race US state-level data on incarceration rates based on racial demographics.\nMap of Police Killings A database corresponding to a map of police killings across the United States, along with the victim’s information like race and gender.\nPrevalence of Surveillance Cameras in 10 US Cities Data showing the prevalence of surveillance cameras in different neighborhoods across 10 US cities."
   },
   {
-    "objectID": "syllabus.html#smith-college-policies",
-    "href": "syllabus.html#smith-college-policies",
-    "title": "SDS316 Syllabus",
-    "section": "Smith College Policies",
-    "text": "Smith College Policies\n\nAccommodations\nSmith is committed to providing support services and reasonable accommodations to all students with disabilities. To request an accommodation, please register with the Accessibility Research Center (ARC) at the beginning of the semester. To contact ARC, please email arc@smith.edu\n\n\nAcademic Integrity\nIt should go without saying that this course is one in which we do not cheat, plagiarize or otherwise act without academic integrity. This includes adhering to this course’s AI Policy.\n\n\nRecording\nUnless specific accommodations are requested, there will be no recording of class lecture or class discussion. This class relies on collectively creating spaces where we are free to discuss difficult subjects, and to stumble through hard topics as part of learning. Having our best, sometimes fumbling, efforts recorded for posterity is the opposite of the class environment that we need. For more information, please refer to the college policy on recording."
+    "objectID": "datasets.html#kaylas-potential-data-sets",
+    "href": "datasets.html#kaylas-potential-data-sets",
+    "title": "Data Sources",
+    "section": "Kayla’s Potential Data Sets",
+    "text": "Kayla’s Potential Data Sets\n\nhttps://github.com/jkbren/incarcerated-populations-data/tree/main/data This data set is about incarcerated populations and has variables of race and state.\nhttps://openpolicing.stanford.edu/data/ This data has separate datasets by state and county is about traffic stops and has variables related to race.\nhttps://www.ussc.gov/research/datafiles/commission-datafiles This is data over Federal sentencing.\nhttps://cdr.lib.unc.edu/concern/data_sets/6q182v788?locale=en Training set data over if a law is a jim crow law or not, helpful to trace the count of Jim Crow Laws and where.\nhttps://exonerationregistry.org/ This dataset is about exonerations which could be a useful lens to look through."
   },
   {
-    "objectID": "syllabus.html#additional-resources",
-    "href": "syllabus.html#additional-resources",
-    "title": "SDS316 Syllabus",
-    "section": "Additional Resources",
-    "text": "Additional Resources\n\nStats & CS Tutoring\nIf you are struggling with any quantitative/computational part of the course, I strongly encourage you to use the Spinelli Center’s Tutoring Hours. If you’ve been before and had a negative experience, please try again or come to my office hours to strategize how to connect you with more outside-of-class support.\n\n\nWriting\nIf you need support with writing, please use the Jacobson Center for Writing.\n\n\nMental Health\nIn addition to challenging themes that we will discuss in this class, being a student can be both a time of exciting learning and also intense stress. If you need mental health support, please take advantage of the Wellness resources provided by Smith."
+    "objectID": "datasets.html#ruolins-datasets-for-stage-1",
+    "href": "datasets.html#ruolins-datasets-for-stage-1",
+    "title": "Data Sources",
+    "section": "Ruolin’s Datasets for Stage 1",
+    "text": "Ruolin’s Datasets for Stage 1\n\nUnited States Sentencing Commission - Interactive Data Analyzer\nFederally Sentenced Non-U.S. Citizens -Commission Datafiles -Immigration and Customs Enforcement - Arrests -Immigration and Customs Enforcement - Arrests joined with detention stays"
   },
   {
-    "objectID": "class-log.html",
-    "href": "class-log.html",
-    "title": "Class Log",
-    "section": "",
-    "text": "List of questions in no particular order:\n\nHow has the prison industrial complex system contributed to the “death” of the American dream?\nRico, how effective is this?\nHow are cases handled or processed in criminal court?\nAverage waiting trial period?\nHow are people prioritized in the queue?\nCan records be expunged? Basically, what does due process look like, and how does it play out?\nI’ve been in a lot of classes that discuss the surveillance state and the panopticon Foucault, so I want to learn more about it in the context of real data. What does this look like in practice?\nWhat about the EJI, the Equal Justice Initiative?\nHow is organized crime treated differently in the U.S. legal system?\nHow is blackness treated in the U.S. legal system?\nWhere do human disasters like plane crashes, cyber attacks, factory explosions, and chemical spills fit into the system?\nWhat are some resistances against surveillance, like face paint or body coverings?\nI want to learn more about how race maps onto arrests and prison data as a national pattern or trend. How is this an inherent part of the prison industrial complex related to racial capitalism.\nIn regarding holding patterns, what are the differences between prisons and jails?\nAre there biases involved in holding procedures for prisoners based on identity?\nHow do we think about data workers training AI models and their work contracts and the context that they see.\nWhy are non-violent offenders sentenced to long prison sentences?\nHow do we think about the identity of victims and perpetrators.\nWhat about recidivism?\nWhat about prison abolition?\nWhat about recidivism?\nWhat about search for and disposal of evidence?\nHow are public and private prisons different?\nWhat is political polarization in the legal system? Are there geographical differences?\nWhere does redlining fit in?\nWhat are urban versus rural legal and criminal conditions?\nHow does healthcare work within the criminal system?\nWhat about the school-to-prison pipeline?\nWhat about victim desires in terms of sentencing?\nHow do they keep track of people?\nDo people’s files ever get lost?\nHow do we think about the concept of being able to pay for better lawyers or attorneys?\nHow do state laws about what’s legal or not legal disseminate?\nWhat is pretty privilege in mugshots?\nPolice presence in neighborhoods?\nHow are people disabling flock cameras and surveillance?\nWhat is trans healthcare in prison?\nHow do guards get jobs? Why do they go along with treating prisoners poorly?\nWhat about Scandinavian or alternative approaches to punishment?\nWhat happens when people leave the system? How can this transition be made easier?\nTo what extent does media perception affect convictions?\nWhy can you charge children as adults? Who decides that?\nWhat is the prison system’s relationship to the foster care system.\nHow do mothers in prison get custody back?\nWhat is sentencing in the South versus the North?\nWho is Brian Stevenson, the criminal justice lawyer?\nWhat about risk assessments and using technology to determine if someone will commit crimes again.\nWhat about prisons and small towns?\nWhat about white collar crimes?\nWhat about the public perception of prisons and perceptions of prisons’ purpose?\nWhat happens to immigrants or people on visas or work study after they are accused of a crime.\nWhat happens to people who are wrongly accused of crime and convicted, but exonerated out years later? Do they still have a record on file?\nTo what extent does public opinion on social media affect how someone gets executed, good or bad?\nHow does the U.S. legal system handle foreign criminals in the U.S.\nWhat about the internal prison economy?\nWhat about people charged with sex crimes?\nAre they releasing people with old marijuana convictions?\nWhat about gender nonconforming and transphobic violence? I feel like there’s not enough clarity and information.\nHow do we think about AI tech companies and user harm, like chatbots and suicide?\nHow does artificial intelligence change the U.S. criminal justice system?\nWhat about enslavement to the prison-industrial complex pipeline?\nHow do long-term cases get traced and changed depending on law changes?\nWhat about solitary confinement?\nWhat are the differences between women’s and men’s rights and Protection differences.\nWho and how decides if an offender is juvenile?\nWho decides whether an offender deserves rehab and healing or punishment?\nWhat about the use of DNA evidence to reverse indictments?\nWhat about the concept of paying to get out of jail and the power of money.\nWhat about cannabis laws?\nWhat about the war on drugs?\nWhat about women in prison?\nWhat about politicians funding prisons?\nWho benefits the most from prison?\nWhat about politicians in support of prisons?\nWhat are the qualities of prison facilities?\nWhat about white women tears?\nWhat about surveillance body cameras and neighborhoods?\nWhat about mnematic warfare?\nWhat about low-income housing leading to low-income jobs leading to foster care, leading to prison, leading to racism"
+    "objectID": "datasets.html#children-criminal-justice-system-datasets",
+    "href": "datasets.html#children-criminal-justice-system-datasets",
+    "title": "Data Sources",
+    "section": "Children & Criminal Justice System Datasets",
+    "text": "Children & Criminal Justice System Datasets\n\nSurvey of Youths in Custody, 1987 The survey provides detailed information on the characteristics of youths held primarily in secure settings within the juvenile justice system. The data contain information on criminal histories, family situations, drug and alcohol use, and peer group activities. For youths committed for violent acts, data are available on the victims of their crimes and on weapon use\nSurvey of Youth in Residential Placement (SYRP) 2003 [United States] According to the description, the Survey of Youth in Residential Placement (SYRP) is the only national survey that collects information directly from young people in the juvenile justice system. Developed by the Office of Juvenile Justice and Delinquency Prevention (OJJDP), it uses anonymous interviews to ask youth aged 10 to 20 about their backgrounds, facility conditions, and personal experiences\nNational Survey of Youth in Custody, 2012 The National Survey of Youth in Custody collects confidential data on sexual assault in juvenile facilities to fulfill requirements of the Prison Rape Elimination Act of 2003. Using private audio computer assisted self interviews, the survey gathers detailed background, perception, and victimization information from thousands of youth across various facilities. These findings help the Bureau of Justice Statistics measure and report on the prevalence of sexual victimization in the juvenile justice system\nCompendium of National Juvenile Justice Datasets The links aren’t working but I can guess that these data sets will be of use for my project once I find out how to get to them\nJDAI DashboardState level data showing demographic information about Juveniles in Massachusetts prison. Also includes some data on youth held without bail."
   },
   {
-    "objectID": "class-log.html#sept-9",
-    "href": "class-log.html#sept-9",
-    "title": "Class Log",
-    "section": "",
-    "text": "List of questions in no particular order:\n\nHow has the prison industrial complex system contributed to the “death” of the American dream?\nRico, how effective is this?\nHow are cases handled or processed in criminal court?\nAverage waiting trial period?\nHow are people prioritized in the queue?\nCan records be expunged? Basically, what does due process look like, and how does it play out?\nI’ve been in a lot of classes that discuss the surveillance state and the panopticon Foucault, so I want to learn more about it in the context of real data. What does this look like in practice?\nWhat about the EJI, the Equal Justice Initiative?\nHow is organized crime treated differently in the U.S. legal system?\nHow is blackness treated in the U.S. legal system?\nWhere do human disasters like plane crashes, cyber attacks, factory explosions, and chemical spills fit into the system?\nWhat are some resistances against surveillance, like face paint or body coverings?\nI want to learn more about how race maps onto arrests and prison data as a national pattern or trend. How is this an inherent part of the prison industrial complex related to racial capitalism.\nIn regarding holding patterns, what are the differences between prisons and jails?\nAre there biases involved in holding procedures for prisoners based on identity?\nHow do we think about data workers training AI models and their work contracts and the context that they see.\nWhy are non-violent offenders sentenced to long prison sentences?\nHow do we think about the identity of victims and perpetrators.\nWhat about recidivism?\nWhat about prison abolition?\nWhat about recidivism?\nWhat about search for and disposal of evidence?\nHow are public and private prisons different?\nWhat is political polarization in the legal system? Are there geographical differences?\nWhere does redlining fit in?\nWhat are urban versus rural legal and criminal conditions?\nHow does healthcare work within the criminal system?\nWhat about the school-to-prison pipeline?\nWhat about victim desires in terms of sentencing?\nHow do they keep track of people?\nDo people’s files ever get lost?\nHow do we think about the concept of being able to pay for better lawyers or attorneys?\nHow do state laws about what’s legal or not legal disseminate?\nWhat is pretty privilege in mugshots?\nPolice presence in neighborhoods?\nHow are people disabling flock cameras and surveillance?\nWhat is trans healthcare in prison?\nHow do guards get jobs? Why do they go along with treating prisoners poorly?\nWhat about Scandinavian or alternative approaches to punishment?\nWhat happens when people leave the system? How can this transition be made easier?\nTo what extent does media perception affect convictions?\nWhy can you charge children as adults? Who decides that?\nWhat is the prison system’s relationship to the foster care system.\nHow do mothers in prison get custody back?\nWhat is sentencing in the South versus the North?\nWho is Brian Stevenson, the criminal justice lawyer?\nWhat about risk assessments and using technology to determine if someone will commit crimes again.\nWhat about prisons and small towns?\nWhat about white collar crimes?\nWhat about the public perception of prisons and perceptions of prisons’ purpose?\nWhat happens to immigrants or people on visas or work study after they are accused of a crime.\nWhat happens to people who are wrongly accused of crime and convicted, but exonerated out years later? Do they still have a record on file?\nTo what extent does public opinion on social media affect how someone gets executed, good or bad?\nHow does the U.S. legal system handle foreign criminals in the U.S.\nWhat about the internal prison economy?\nWhat about people charged with sex crimes?\nAre they releasing people with old marijuana convictions?\nWhat about gender nonconforming and transphobic violence? I feel like there’s not enough clarity and information.\nHow do we think about AI tech companies and user harm, like chatbots and suicide?\nHow does artificial intelligence change the U.S. criminal justice system?\nWhat about enslavement to the prison-industrial complex pipeline?\nHow do long-term cases get traced and changed depending on law changes?\nWhat about solitary confinement?\nWhat are the differences between women’s and men’s rights and Protection differences.\nWho and how decides if an offender is juvenile?\nWho decides whether an offender deserves rehab and healing or punishment?\nWhat about the use of DNA evidence to reverse indictments?\nWhat about the concept of paying to get out of jail and the power of money.\nWhat about cannabis laws?\nWhat about the war on drugs?\nWhat about women in prison?\nWhat about politicians funding prisons?\nWho benefits the most from prison?\nWhat about politicians in support of prisons?\nWhat are the qualities of prison facilities?\nWhat about white women tears?\nWhat about surveillance body cameras and neighborhoods?\nWhat about mnematic warfare?\nWhat about low-income housing leading to low-income jobs leading to foster care, leading to prison, leading to racism"
+    "objectID": "datasets.html#jessie",
+    "href": "datasets.html#jessie",
+    "title": "Data Sources",
+    "section": "jessie",
+    "text": "jessie\n\nsome prison coordinates\ninteractive prison map\nmap with infor for each state\nsome more prison coordinates\ndata from DIG, correctional facilities by state"
   },
   {
-    "objectID": "tech-stack.html",
-    "href": "tech-stack.html",
-    "title": "Development Environment",
-    "section": "",
-    "text": "In order to follow along with this class (and as a customary practice in industry), it’s your responsibility to make sure that your working environment matches what’s below.\n\n\n\n\n\n\nImportant\n\n\n\nIf you are using a Windows machine, it’s also your responsibility to make sure that you have a Linux/Unix terminal available to you on your machine. Windows users, it might be useful to review the difference between a terminal, a console, and a shell\n\n\nDevelopment: You’ll see me write code, and do all of the work for this course in Positron. 💡 Installation Instructions\nCoding Language: You can write code in any language you choose. However, I will only be teaching, troubleshooting, and doing demos in Python. You’ll need to be running Python version 3.14.5. Check your python version with python –-version in the terminal. If you’d like to do your coursework in R, you may be able to get support through the Spinelli Center\nInstalling packages/libraries/modules: We never install python libraries globally. Instead, we work within python virtual environments. There are many modern virtual environments you can use, but I’ll default to the one that comes with Python: venv. 💡 How venv works\nVersion control: We use git for version control. You will not be able to complete class assignments, participate in in-class activities, or complete your final if you don’t have git installed on your machine and if you are not comfortable using it. I teach git skills in the terminal. Check that you have git installed by running git --version in the terminal.\nBonus: When you look at my terminal, you’ll notice some bells and whistles that you likely don’t have available. If you’d like them, you can use Oh My Zsh as your shell."
-  },
-  {
-    "objectID": "lectures/week10-c2.html#todays-plan",
-    "href": "lectures/week10-c2.html#todays-plan",
-    "title": "Creating a Website on Github",
-    "section": "Today’s Plan",
-    "text": "Today’s Plan\n\nReading for next week - VOTE\nCommunciating Data\nBibliographies/citing work\n(tech) Walk through steps for creating a website\nUpdating and maintaining"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#what-do-you-want-to-read-next",
-    "href": "lectures/week10-c2.html#what-do-you-want-to-read-next",
-    "title": "Creating a Website on Github",
-    "section": "What do you want to read next?",
-    "text": "What do you want to read next?"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#creating-an-outline",
-    "href": "lectures/week10-c2.html#creating-an-outline",
-    "title": "Creating a Website on Github",
-    "section": "Creating an Outline",
-    "text": "Creating an Outline\n\nPrison Policy Initiative’s Guide to Writing about the Criminal Legal System (and other complex topics)"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#biliography",
-    "href": "lectures/week10-c2.html#biliography",
-    "title": "Creating a Website on Github",
-    "section": "Biliography",
-    "text": "Biliography\n\nZotero w/ Biblatex plugin\nBiblatex\nBibIt"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#biblatex",
-    "href": "lectures/week10-c2.html#biblatex",
-    "title": "Creating a Website on Github",
-    "section": "Biblatex",
-    "text": "Biblatex\n@article{ovienmhada,\n  title = {Resisting {{Detached Datafication}}: {{What Toxic Prisons Teach Us}} about the {{Imperative}} of {{Restorative}}/{{Transformative Data Science}} for {{Environmental}} and {{Social Justice}}},\n  author = {Ovienmhada, Ufuoma},\n  langid = {english},\n  file = {/Users/nstevens/Dropbox/zotero/files/Ovienmhada - Resisting Detached Datafication What Toxic Prisons Teach Us about the Imperative of RestorativeTra.pdf}\n}"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#where-to-get-biblatex",
-    "href": "lectures/week10-c2.html#where-to-get-biblatex",
-    "title": "Creating a Website on Github",
-    "section": "Where to get biblatex?",
-    "text": "Where to get biblatex?\n\nZotero (demo)\nBrowser extension (demo)\nGoogle Scholar (demo)\nDO NOT HAND WRITE IT"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#where-to-put-biblatex",
-    "href": "lectures/week10-c2.html#where-to-put-biblatex",
-    "title": "Creating a Website on Github",
-    "section": "Where to PUT biblatex",
-    "text": "Where to PUT biblatex\n\nin your bibliography.bib file\nin the same folder as your project"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#by-the-end-you-should-know",
-    "href": "lectures/week10-c2.html#by-the-end-you-should-know",
-    "title": "Creating a Website on Github",
-    "section": "By the end, you should know:",
-    "text": "By the end, you should know:\n\nHow to make your own website for a portfolio, event, or just for fun!\nHow to create a custome domain"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#using-a-template-or-starting-from-scratch",
-    "href": "lectures/week10-c2.html#using-a-template-or-starting-from-scratch",
-    "title": "Creating a Website on Github",
-    "section": "Using a template or starting from scratch",
-    "text": "Using a template or starting from scratch\n\nEither way is perfectly fine, its users preference.\nUtilize public github repos!!!!\nSearch on github for a template you like, clone repo!"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#what-is-github-pages",
-    "href": "lectures/week10-c2.html#what-is-github-pages",
-    "title": "Creating a Website on Github",
-    "section": "What is Github Pages?",
-    "text": "What is Github Pages?\n\nStaic site hosting service\nTakes HTML, CSS, and JS files right from a repo, builds, and publishes a website\nYou can host your own domain or use the standard github.io/user domain"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#necesssary-files",
-    "href": "lectures/week10-c2.html#necesssary-files",
-    "title": "Creating a Website on Github",
-    "section": "Necesssary Files",
-    "text": "Necesssary Files\n\nindex.qmd\n\nDefault homepage, primary entry point\n\n_quarto.yml\n\nConfig file, themes, layouts, visuals"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#setting-up-pages",
-    "href": "lectures/week10-c2.html#setting-up-pages",
-    "title": "Creating a Website on Github",
-    "section": "Setting up Pages",
-    "text": "Setting up Pages\n\nBuild and deployment, deploy from branch chose main and /docs folder!"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#custom-domain",
-    "href": "lectures/week10-c2.html#custom-domain",
-    "title": "Creating a Website on Github",
-    "section": "Custom domain",
-    "text": "Custom domain\n\nIf you choose, you can go to any domain site and pay cents for a domain, namecheap\nType in the settings, DNS check to see if it is a real domain"
-  },
-  {
-    "objectID": "lectures/week10-c2.html#live-demo",
-    "href": "lectures/week10-c2.html#live-demo",
-    "title": "Creating a Website on Github",
-    "section": "Live demo",
-    "text": "Live demo\n\nMy websites!"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#first-some-vocab",
-    "href": "lectures/week5-c2.html#first-some-vocab",
-    "title": "Virtual Environments",
-    "section": "First, some vocab:",
-    "text": "First, some vocab:\n\nPython dependency: an external package that a script (or other package requires to run)\nExecutable: a script that can be read and run by your computer without additional compiling\nInterpreter: an executable file that takes a .py script and actually runs it \nsymlinks: pointers that lead to a file\nPATH executable: the directory in which a computer can search for executables when the full path name isn’t given"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#why-not-just-install-packages-globally",
-    "href": "lectures/week5-c2.html#why-not-just-install-packages-globally",
-    "title": "Virtual Environments",
-    "section": "Why not just install packages globally?",
-    "text": "Why not just install packages globally?\n\nDependency conflicts! Different projects need different versions of packages (and each package may need a specific version of its dependencies)"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#enter-virtual-environments",
-    "href": "lectures/week5-c2.html#enter-virtual-environments",
-    "title": "Virtual Environments",
-    "section": "Enter Virtual Environments…",
-    "text": "Enter Virtual Environments…\nEssentially, a subfolder specific to a single Python version containing all of the executables and packages needed for your project.\nTwo types we’ll cover today:\n\nPython’s built-in environment manager: venv\nuv, modern package installer built in Rust"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#pros-of-venv",
-    "href": "lectures/week5-c2.html#pros-of-venv",
-    "title": "Virtual Environments",
-    "section": "Pros of Venv",
-    "text": "Pros of Venv\n\nBuilt-in (no additional install)\nEasy to use and conceptualize\n\nVenv is used largely for dependency isolation."
-  },
-  {
-    "objectID": "lectures/week5-c2.html#what-happens-when-you-use-venv",
-    "href": "lectures/week5-c2.html#what-happens-when-you-use-venv",
-    "title": "Virtual Environments",
-    "section": "What happens when you use venv?",
-    "text": "What happens when you use venv?\nActivating a venv changes where your computer assumes your files are! Here’s what changes:\n\nsys.prefix and sys.exec_prefix:\n\n\nsys.prefix: path to platform-independent (OS-independent) Python packages\nsys.exec_prefix: path to platform-dependent (OS-ndependent) Python packages"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#what-happens-when-you-use-venv-cont.",
-    "href": "lectures/week5-c2.html#what-happens-when-you-use-venv-cont.",
-    "title": "Virtual Environments",
-    "section": "What happens when you use venv (cont.)",
-    "text": "What happens when you use venv (cont.)\n\nPYTHONPATH:\n\n\ntells Python where to look for modules (i.e., to go to venv sites-packaes NOT the base sites-packages)\n\n\nPATH variable changes\n\n\nmodifies the PATH variable to include the virtual environment Python executable\n\nIn short: Python is told to STOP looking for exectuables, modules, and 3rd-party packages in the directory where base Python is installed. Instead, Python looks for files inside the virtual environment"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#what-does-a-venv-include",
-    "href": "lectures/week5-c2.html#what-does-a-venv-include",
-    "title": "Virtual Environments",
-    "section": "What does a “venv” include?",
-    "text": "What does a “venv” include?\n\nA typical virtual environment file setup\n/bin: stores the python interpreter, pip, and activation symlinks\nlib/sites-packages: directory where 3rd party packages are installed\n/include directory where C headers for packages are stored\nConfiguration file: all details needed to configure the venv"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#what-about-uv",
-    "href": "lectures/week5-c2.html#what-about-uv",
-    "title": "Virtual Environments",
-    "section": "What about uv?",
-    "text": "What about uv?\n\nfaster package installation than venv/pip install\nmore robust dependency handling\nproject initialization (will initialize a root directory, git repo, .gitignore, etc.)"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#what-does-uv-include",
-    "href": "lectures/week5-c2.html#what-does-uv-include",
-    "title": "Virtual Environments",
-    "section": "What does uv include?",
-    "text": "What does uv include?\n\nA uv project file setup for a project called “rpcats”Here the .toml file is a configuration file!"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#in-conclusion",
-    "href": "lectures/week5-c2.html#in-conclusion",
-    "title": "Virtual Environments",
-    "section": "In conclusion…",
-    "text": "In conclusion…\n\nalways use some kind of virtual environment / project isolation method\nuse venv for “simple and dirty”\nuse uv for more complex projects that involve publishing or development"
-  },
-  {
-    "objectID": "lectures/week5-c2.html#sources",
-    "href": "lectures/week5-c2.html#sources",
-    "title": "Virtual Environments",
-    "section": "Sources",
-    "text": "Sources\n\nhttps://ashutosh-batra.medium.com/understanding-python-virtual-environments-venv-vs-uv-9d9811f2c073\nhttps://snarky.ca/how-virtual-environments-work/\nhttps://janelbrandon.medium.com/understanding-the-path-variable-6eae0936e976\nhttps://medium.com/@dakota.lillie/an-introduction-to-virtual-environments-in-python-ce16cda92853\nhttps://www.w3schools.com/python/ref_module_sys.asp\nhttps://realpython.com/python-uv/#installing-uv-to-manage-python-projects\nhttps://realpython.com/python-virtual-environments-a-primer/#a-folder-structure"
-  },
-  {
-    "objectID": "lectures/week3-c1.html#todays-agenda",
-    "href": "lectures/week3-c1.html#todays-agenda",
-    "title": "Brayne, Chs 1 & 2",
+    "objectID": "lectures/week9-c1.html#todays-agenda",
+    "href": "lectures/week9-c1.html#todays-agenda",
+    "title": "Carceral centralization and expansion",
     "section": "Today’s Agenda",
-    "text": "Today’s Agenda\n\ndiscussion!\nresearch topic &gt; research groups\nAaminah - last 15m"
+    "text": "Today’s Agenda\n\n1-2 data visualizations and 1-2 paragraphs of writing are DUE Wednesday\nRae’s our discussion leader!"
   },
   {
-    "objectID": "lectures/week3-c1.html#related",
-    "href": "lectures/week3-c1.html#related",
-    "title": "Brayne, Chs 1 & 2",
-    "section": "Related",
-    "text": "Related\n\nPrison surveillance videos should be public information by Jeffrey McKee from Prison Journalism Project\n[How rogue officers turned a nationwide camera network into a tool for stalking] - Aug 2, 2026 Washington Post\nhow surveillance material is collected and who has control over it is hugely important to conversations about whether or not surveillance infrastructure “works” or is “worth it”"
+    "objectID": "lectures/week9-c1.html#related-events",
+    "href": "lectures/week9-c1.html#related-events",
+    "title": "Carceral centralization and expansion",
+    "section": "Related Events",
+    "text": "Related Events\n\nICE ankle monitors in Springfield , Ohio\nAn Ankle Monitor Gives a False Taste of Freedom\n\nRelevance?\nThe reading describes electronic ankle monitors as one way that the carceral apparatus extends its control into public and private life. Jefferson observes that these monitors are another way to micromanage devalued populations while appearing to address issues around prisoners rights and prison overcrowding. In separating urban space into inclusion and exclusion zones, electronic monitoring systems compound/codify existing urban divisions and reinforce geographic notions of criminality."
   },
   {
-    "objectID": "lectures/week3-c1.html#reading",
-    "href": "lectures/week3-c1.html#reading",
-    "title": "Brayne, Chs 1 & 2",
+    "objectID": "lectures/week9-c1.html#reading",
+    "href": "lectures/week9-c1.html#reading",
+    "title": "Carceral centralization and expansion",
     "section": "Reading",
-    "text": "Reading\n\nwe are in a transitional moment from “traditional” police work to Big Data driven police work (recall the 3 vs - velocity, variety, volume)\nbig data only makes meaning in aggregate, thus we need mass collection for the technology to “work”\npolice departments used to collect data manually (in the “traditional” ways). That data collection is now being done by big tech / data brokers / surveillance-focused vendors"
+    "text": "Reading\n\nUrban governments abdicate control to companies and respond to resultant increased wealth inequality by criminalizing poverty\nTech/tech-enabled companies fuel and capitalized on this inequality, building tools that both centralized and decentralized carceral control\nBeyond prisons, technology has become incorporated into the judicial system, further marginalizing devalued peoples\nUltimately, creates a carceral system akin to a factory, where control, speed, and cost-effectiveness predominate\nAltogether, the “barbarity” of the system is veiled by a combination of concerns over public-safety, intellectual property laws, and the social-scientific research apparatus"
   },
   {
-    "objectID": "lectures/week3-c1.html#main-points",
-    "href": "lectures/week3-c1.html#main-points",
-    "title": "Brayne, Chs 1 & 2",
+    "objectID": "lectures/week9-c1.html#main-points",
+    "href": "lectures/week9-c1.html#main-points",
+    "title": "Carceral centralization and expansion",
     "section": "Main Points",
-    "text": "Main Points\n\n“private” data is not subject to same legal oversight as “public” data\n“objective” technlogy is used to justify police behavior and legitimize outcomes"
+    "text": "Main Points\n\nPrisons have always been designed to micromanage certain populations (& the emergence of technology only made this easier and more expansive)\nCorporations seek/build new avenues of revenue to stave off stagnation; they aren’t only complicit in the implementation of carceral tech, but actively shape society’s hunger for it\nThis effects more than just incarcerated individuals – public space is increasingly under the influence of the carceral apparatus"
   },
   {
-    "objectID": "lectures/week3-c1.html#questions",
-    "href": "lectures/week3-c1.html#questions",
-    "title": "Brayne, Chs 1 & 2",
+    "objectID": "lectures/week9-c1.html#questions",
+    "href": "lectures/week9-c1.html#questions",
+    "title": "Carceral centralization and expansion",
+    "section": "Questions!",
+    "text": "Questions!\n\nJefferson notes that there is a “scientific veil” that “conceals the barbarity” of the current carceral system, citing examples of social science researchers who assist in building risk algorithms, or journals dedicated to criminology and crime science research. What are the benefits of having academia involved in this work? What are the pitfalls? What responsibility do academic researchers have to engage/not engage in this kind of work?\nWhat does Jefferson mean by “disciplinary society”? “Control society”? What are the distinctions they draw between the two and how has the digitization of incarceration caused the two to merge?\nHow does the use of technology in court cases (particularly algorithms that assign defendants risk scores) undermine the notion of “innocent until proven guilty”? Is there a universe in which predictive technologies coexist with this standard?"
+  },
+  {
+    "objectID": "lectures/template-lab.html#todays-plan",
+    "href": "lectures/template-lab.html#todays-plan",
+    "title": "LAB TEMPLATE",
+    "section": "Today’s Plan",
+    "text": "Today’s Plan\n\nReview XY"
+  },
+  {
+    "objectID": "lectures/template-lab.html#by-the-end-of-today-you-will-probably-know-how-to",
+    "href": "lectures/template-lab.html#by-the-end-of-today-you-will-probably-know-how-to",
+    "title": "LAB TEMPLATE",
+    "section": "By the end of today, you will (probably) know how to:",
+    "text": "By the end of today, you will (probably) know how to:"
+  },
+  {
+    "objectID": "lectures/template-lab.html#reference",
+    "href": "lectures/template-lab.html#reference",
+    "title": "LAB TEMPLATE",
+    "section": "Reference",
+    "text": "Reference\n\nBlockquote"
+  },
+  {
+    "objectID": "lectures/template-lab.html#executable-code-is-easy",
+    "href": "lectures/template-lab.html#executable-code-is-easy",
+    "title": "LAB TEMPLATE",
+    "section": "Executable Code is easy",
+    "text": "Executable Code is easy\n\n\nsomething"
+  },
+  {
+    "objectID": "lectures/template-lab.html#visual-code-is-easy",
+    "href": "lectures/template-lab.html#visual-code-is-easy",
+    "title": "LAB TEMPLATE",
+    "section": "Visual code is easy",
+    "text": "Visual code is easy\n# This is a comment on some python code.\nprint(\"something\")"
+  },
+  {
+    "objectID": "lectures/template-lab.html#key-takeaways",
+    "href": "lectures/template-lab.html#key-takeaways",
+    "title": "LAB TEMPLATE",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways"
+  },
+  {
+    "objectID": "lectures/template-lab.html#next-weeks-skill-review",
+    "href": "lectures/template-lab.html#next-weeks-skill-review",
+    "title": "LAB TEMPLATE",
+    "section": "Next week’s skill review",
+    "text": "Next week’s skill review\n\nTOPIC\nPRESENTER"
+  },
+  {
+    "objectID": "lectures/template-lab.html#next-steps",
+    "href": "lectures/template-lab.html#next-steps",
+    "title": "LAB TEMPLATE",
+    "section": "Next Steps",
+    "text": "Next Steps"
+  },
+  {
+    "objectID": "lectures/week1-c1.html#todays-agenda",
+    "href": "lectures/week1-c1.html#todays-agenda",
+    "title": "Week 1, Class 1",
+    "section": "Today’s Agenda",
+    "text": "Today’s Agenda\n\nIntros\nSyllabus, Class Policies, etc\nSequence of events\nPIC"
+  },
+  {
+    "objectID": "lectures/week1-c1.html#your-turn",
+    "href": "lectures/week1-c1.html#your-turn",
+    "title": "Week 1, Class 1",
+    "section": "Your Turn",
+    "text": "Your Turn\n\nName, pronouns (if you want), class year\nWhere do you consider yourself from?\nIf time travel or teleportation were possible, where/when would you go?"
+  },
+  {
+    "objectID": "lectures/week1-c1.html#bjs-flow",
+    "href": "lectures/week1-c1.html#bjs-flow",
+    "title": "Week 1, Class 1",
+    "section": "BJS flow",
+    "text": "BJS flow\n\nhttps://bjs.ojp.gov/media/image/45506"
+  },
+  {
+    "objectID": "lectures/week1-c1.html#on-sticky-notes",
+    "href": "lectures/week1-c1.html#on-sticky-notes",
+    "title": "Week 1, Class 1",
+    "section": "On sticky notes",
+    "text": "On sticky notes\nWrite ONE question or idea per sticky note and put it roughly in the section where you think it fits."
+  },
+  {
+    "objectID": "lectures/week1-c1.html#checkout",
+    "href": "lectures/week1-c1.html#checkout",
+    "title": "Week 1, Class 1",
+    "section": "Checkout:",
+    "text": "Checkout:\nOn a sheet of paper, write your name and then:\nWrite FIVE questions you have about how the US criminal legal system works, why it works in a particular way, or what you’re interested in studying."
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#todays-agenda",
+    "href": "lectures/week14-c1-kayla.html#todays-agenda",
+    "title": "Technology and the Expansion of Surveillance",
+    "section": "Today’s Agenda",
+    "text": "Today’s Agenda\n\nLast day of class!\nThink about all the ways Kayla has made you laugh this semester\nStage 4 due TOMORROW"
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#articles",
+    "href": "lectures/week14-c1-kayla.html#articles",
+    "title": "Technology and the Expansion of Surveillance",
+    "section": "Articles",
+    "text": "Articles\nNews item: Inside ICE’s Plan to Monitor ‘All Social Media Activities’ — The Christian Science Monitor\nInside journalism: - ICE Is Using Palantir’s AI Tools to Sort Through Tips — WIRED"
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#relevance",
+    "href": "lectures/week14-c1-kayla.html#relevance",
+    "title": "Technology and the Expansion of Surveillance",
+    "section": "Relevance",
+    "text": "Relevance\nIn the Brayne book, she discusses the use of Palantir within the LAPD and how the use of big data has changed policing. We’re now seeing the same company work with ICE, but with the added component of generative AI. I wanted to look at how some of the things Brayne discussed in 2021 have continued to develop as the technology itself has developed."
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#article-summaries",
+    "href": "lectures/week14-c1-kayla.html#article-summaries",
+    "title": "Technology and the Expansion of Surveillance",
+    "section": "Article Summaries",
+    "text": "Article Summaries\nNews Item: Inside ICE’s Plan to Monitor ‘All Social Media Activities’\n\nAn investigation conducted alongside UC Berkeley’s Investigation Lab found government documents outlinig ICE’s plans to monitor publicly available social media activity across platforms such as Instagram, Reddit, and Facebook.\nThis expansion of suverillance was authorized through a Privacy Impact Assessment with the justification of protecting ICE agents, officials, and facilities.\nIndividuals whose information is collected are not directly notified that they are being surveilied.\nThe article discusses the experience of a content creator who says ICE agents approached her with a written warning over an Instagram post criticizing an ICE agent.\n\nInside Journalism: WIRED\n\nA DHS document revealed that ICE has been using Palantair’s generative AI technology to process tips submitted by the public since May 2025.\nThe technology translates, categorizes, and summarizes submissions to reduce investigators’ workload and identify urgent cases more quickly.\nInternal Slack messages obtained by WIRED revealed that some employees questioned/disagreed with Palantir’s involvement with ICE and wanted more transparency about it.\nPalantir has worked with ICE since 2011 and has defended the partnership, arguing that its technology allows ICE to make more “informed and precise decisions.”"
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#main-pointsconnection-to-the-reading",
+    "href": "lectures/week14-c1-kayla.html#main-pointsconnection-to-the-reading",
+    "title": "Technology and the Expansion of Surveillance",
+    "section": "Main Points/Connection to the Reading",
+    "text": "Main Points/Connection to the Reading\n\nBrayne discusses the shift from query-based to alert-based surveillance. We’re seeing a similar shift in ICE’s plans to monitor social media activity rather than only collecting information related to an existing investigation.\nBrayne also discusses how the threshold to be included in law enforcement databases has become lower. Looking at the ICE surveilance article, people dont need to have had any prior involvement with the immigration system to become subjected to ICE surveillance.\nWith the displacement of discretion, Brayne argues that technology moves discretion to earlier and less visible parts of the policing process. With Palantir’s AI interpreting and summarizing tips, decisions about what information is important are being made before an investigator even reviews that information."
+  },
+  {
+    "objectID": "lectures/week14-c1-kayla.html#questions",
+    "href": "lectures/week14-c1-kayla.html#questions",
+    "title": "Technology and the Expansion of Surveillance",
     "section": "Questions?",
-    "text": "Questions?\n\nHow do ideas of quantification show up in Brayne’s analysis of LAPD’s tech use?\nDo you think “old” ways of doing things is/were better? Is the trade off worth it?\nIn what meaningful ways are “Big Data” uses of data distinct? What differences are most distinct to you?\nHow (if at all) does this influence how you’re thinking about your own data sources?"
-  },
-  {
-    "objectID": "lectures/week3-c1.html#research-groups",
-    "href": "lectures/week3-c1.html#research-groups",
-    "title": "Brayne, Chs 1 & 2",
-    "section": "Research Groups!",
-    "text": "Research Groups!\n\nSay your close-enough-for-now research question\nGroups!\nMegan is coming on Wednesday to talk about the groups!"
+    "text": "Questions?\n\nAs law enforcement gains access to more information about individuals, are we also expanding our understanding of who is considered a potential criminal or threat?\nWhen we think about the prison industrial complex, we often discuss how private companies benefit from incarceration. How does the involvement of companies like Palantir in surveillance and immigration fit into that conversation? Do these companies also have an incentive to expand the reach of these systems?"
   },
   {
     "objectID": "lectures/week8-c1.html#todays-agenda",
@@ -3000,7 +3042,7 @@
     "href": "projects/jessie_project/index.html#the-process",
     "title": "Florida’s Prisons as a Symptom of Disenfranchisement",
     "section": "The Process",
-    "text": "The Process\n\nData Cleaning & Preprocessing\nDataset 1, allprisons, did not need any cleaning or wrangling.\nDataset 2 and 3, the demographic data, did need to be cleaned. I transposed the data so that the race/ethnicities were the variables and that the cities/counties was its own column, not indexes. Once I decided to focus on counties, I made a separate column for the percent of POC in a county.\nI also made a dataframe of fips codes for the florida counties, and filtered allprisons for just florida ones, then created a dataframe with all the needed prison name, longitude, and latitude neatly together.\n\n\nExploratory Data Analysis\nMy initial exploration was focused on prison location statistics and the demographics of Florida.\n\nTotal Prisons\nThe first thing I wanted to know was in which states prisons are located.\n\n\n\n\n\nDistrubtion of Prisons by State, Top Ten\n\n\n\n\nWe can see that Texas has the most prisons, which is not entirely unexpected due to its history and to its size/population. Here are the specific numbers of the top ten states:\n\n\n\nTable showing the top ten states with the most prisons {#933330b0}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nTexas88\nFlorida77\nNorth Carolina59\nCalifornia54\nNew York48\nIllinois45\nGeorgia43\nVirginia43\nColorado39\nOklahoma34\n\n\n\n\n\n\n\nPublic VS Private\nSince the data set is split into federal and not, let’s check what the distribution is of federal vs not federal between states.\n\n\n\n\n\nPrisons in Top Ten States, Public VS Private\n\n\n\n\nIt should be noted that Federal Prisons are 88% of this dataset.\nThe exact numeric counts for Public Prisons are as follows:\n\n\n\nTable showing the top ten states with the most public prisons {#086b3d53}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nFlorida70\nTexas60\nNorth Carolina56\nNew York46\nIllinois45\nVirginia41\nCalifornia40\nGeorgia35\nMichigan30\nPennsylvania29\n\n\n\n\n\nThe exact numeric counts of Private Prisons are as follows:\n\n\n\nTable showing the top ten states with the most private prisons {#34c69463}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nTexas28\nColorado19\nCalifornia14\nArizona9\nOklahoma9\nGeorgia8\nFlorida7\nTennessee6\nNew Mexico5\nLouisiana4\n\n\n\n\n\nIt is pretty surprising to me that Florida has the most public prisons despite Texas having the most overall. This is what led me to choose Florida as a focal point for this project.\n\n\nCounty Mapping\nI hoped to examine whether or not Florida’s nonwhite demographics match with its prison locations. To do that, I first needed to visualize the demographics\nBecause of the magnitude of Florida’s county demographics, I thought that a choropleth map would be best suited to comparing and contrasting non-white population density in each county, where the darker colors have more nonwhite people.\n\n\n                            \n                                            \nPercent of POC in Florida Counties\n\n\nNext, I wanted to visualize the locations of Florida prisons and their spread.\nHere is the mapping of Florida Prisons.\n\n\n                            \n                                            \nLocations of Florida Prisons\n\n\nLooking at the map, I saw that there are places where prisons are clumped together closely and I wondered if total population was a contributing factor, so I made a choropleth map for total population density. Here, the darker colors also symbolize a higher density.\n\n\n                            \n                                            \nPopulation Density in Florida Counties\n\n\n\n\n\n\n\n\nNoteNote\n\n\n\nThese graphs were made with plotly.express.\n\n\nGlancing quickly between (tp?) and (prisons?), there doesn’t seem to a strong correlation between total population and the spread of prisons. However, when we take a quick glance at (ppoc?) and (prisons?), there seems to be a possibility of a pattern. I want to take a better look at these relationships, so I will plot them in a way where I can directly compare them."
+    "text": "The Process\n\nData Cleaning & Preprocessing\nDataset 1, allprisons, did not need any cleaning or wrangling.\nDataset 2 and 3, the demographic data, did need to be cleaned. I transposed the data so that the race/ethnicities were the variables and that the cities/counties was its own column, not indexes. Once I decided to focus on counties, I made a separate column for the percent of POC in a county.\nI also made a dataframe of fips codes for the florida counties, and filtered allprisons for just florida ones, then created a dataframe with all the needed prison name, longitude, and latitude neatly together.\n\n\nExploratory Data Analysis\nMy initial exploration was focused on prison location statistics and the demographics of Florida.\n\nTotal Prisons\nThe first thing I wanted to know was in which states prisons are located.\n\n\n\n\n\nDistrubtion of Prisons by State, Top Ten\n\n\n\n\nWe can see that Texas has the most prisons, which is not entirely unexpected due to its history and to its size/population. Here are the specific numbers of the top ten states:\n\n\n\nTable showing the top ten states with the most prisons {#5604bf71}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nTexas88\nFlorida77\nNorth Carolina59\nCalifornia54\nNew York48\nIllinois45\nGeorgia43\nVirginia43\nColorado39\nOklahoma34\n\n\n\n\n\n\n\nPublic VS Private\nSince the data set is split into federal and not, let’s check what the distribution is of federal vs not federal between states.\n\n\n\n\n\nPrisons in Top Ten States, Public VS Private\n\n\n\n\nIt should be noted that Federal Prisons are 88% of this dataset.\nThe exact numeric counts for Public Prisons are as follows:\n\n\n\nTable showing the top ten states with the most public prisons {#3147e0ba}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nFlorida70\nTexas60\nNorth Carolina56\nNew York46\nIllinois45\nVirginia41\nCalifornia40\nGeorgia35\nMichigan30\nPennsylvania29\n\n\n\n\n\nThe exact numeric counts of Private Prisons are as follows:\n\n\n\nTable showing the top ten states with the most private prisons {#c1e84114}\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.9.2 from the internet...\n        (need help?)\n      \n    \n  \n\n    \n      🔒ⓘstate\n      prison counts\n    \nTexas28\nColorado19\nCalifornia14\nArizona9\nOklahoma9\nGeorgia8\nFlorida7\nTennessee6\nNew Mexico5\nLouisiana4\n\n\n\n\n\nIt is pretty surprising to me that Florida has the most public prisons despite Texas having the most overall. This is what led me to choose Florida as a focal point for this project.\n\n\nCounty Mapping\nI hoped to examine whether or not Florida’s nonwhite demographics match with its prison locations. To do that, I first needed to visualize the demographics\nBecause of the magnitude of Florida’s county demographics, I thought that a choropleth map would be best suited to comparing and contrasting non-white population density in each county, where the darker colors have more nonwhite people.\n\n\n                            \n                                            \nPercent of POC in Florida Counties\n\n\nNext, I wanted to visualize the locations of Florida prisons and their spread.\nHere is the mapping of Florida Prisons.\n\n\n                            \n                                            \nLocations of Florida Prisons\n\n\nLooking at the map, I saw that there are places where prisons are clumped together closely and I wondered if total population was a contributing factor, so I made a choropleth map for total population density. Here, the darker colors also symbolize a higher density.\n\n\n                            \n                                            \nPopulation Density in Florida Counties\n\n\n\n\n\n\n\n\nNoteNote\n\n\n\nThese graphs were made with plotly.express.\n\n\nGlancing quickly between (tp?) and (prisons?), there doesn’t seem to a strong correlation between total population and the spread of prisons. However, when we take a quick glance at (ppoc?) and (prisons?), there seems to be a possibility of a pattern. I want to take a better look at these relationships, so I will plot them in a way where I can directly compare them."
   },
   {
     "objectID": "projects/jessie_project/index.html#the-results",
@@ -3364,7 +3406,7 @@
     "href": "projects/tanisha-template/stage-2.html#qestion-6-what-are-the-criminal-offenses-people-are-primarily-in-for",
     "title": "Stage 2",
     "section": "QESTION #6: what are the criminal offenses people are primarily in for?",
-    "text": "QESTION #6: what are the criminal offenses people are primarily in for?\n\n#grouping by offense and seeing how big the categories are\noffense_groups = april26.groupby('TDCJ Offense')\nprint(offense_groups.ngroups)\nprint(offense_groups.size())\n\noffense_groups.size().sort_values(ascending=False)\n\n20690\nTDCJ Offense\n\"Z\"POSS CS PG1 4-200G             1\n(SUPER) AGG SEX ASLT CHILD U/6    1\n2D DEL OF MARIHUANA               2\n3D DEL MARIHUANA                  1\nAA/DW                             3\n                                 ..\nVOLUNTARY MANSLAUGHTER            3\nVOLUNTARY MANSLAUGTHER            1\nVOYEURISM VICTIM U/14             1\nWIT GAMMA HYDROXYBUTYRATE         1\nWPN POSS-PROH PLACE               1\nLength: 20690, dtype: int64\n\n\nTDCJ Offense\nMURDER                             11928\nAGG ROBBERY                         7532\nAGG SEX ASLT CHILD                  4213\nAGG ASLT W/DWPN                     3261\nROBBERY                             2645\n                                   ...  \nABAN ENDAN CHILD INT/KN/RCK/CN         1\nABAN ENDAN CHLD CRIM NEGLI             1\nABAN ENDANGER CHILD CRIM EPI           1\nABAN ENDANGER CHILD IMM DAN BI         1\nABAN ENDANGER CHILD INDV IMM BI        1\nLength: 20690, dtype: int64\n\n\nIt seems like the most common offenses are murder, aggravated robbery, aggravated sexual assult with a child, aggravated assault with a deadly weapon, and robbery."
+    "text": "QESTION #6: what are the criminal offenses people are primarily in for?\n\n#grouping by offense and seeing how big the categories are\noffense_groups = april26.groupby('TDCJ Offense')\nprint(offense_groups.ngroups)\nprint(offense_groups.size())\n\noffense_groups.size().sort_values(ascending=False)\n\n20690\nTDCJ Offense\n\"Z\"POSS CS PG1 4-200G             1\n(SUPER) AGG SEX ASLT CHILD U/6    1\n2D DEL OF MARIHUANA               2\n3D DEL MARIHUANA                  1\nAA/DW                             3\n                                 ..\nVOLUNTARY MANSLAUGHTER            3\nVOLUNTARY MANSLAUGTHER            1\nVOYEURISM VICTIM U/14             1\nWIT GAMMA HYDROXYBUTYRATE         1\nWPN POSS-PROH PLACE               1\nLength: 20690, dtype: int64\n\n\nTDCJ Offense\nMURDER                              11928\nAGG ROBBERY                          7532\nAGG SEX ASLT CHILD                   4213\nAGG ASLT W/DWPN                      3261\nROBBERY                              2645\n                                    ...  \nENGAGING ORG CRIM ACT/ARSON             1\nENGAGING ORG CRIM                       1\nENGAGING OR CRIMINAL ACT                1\nENGAGING IN ORGANIZED CRIM ACTIV        1\nENGAGING ORGAN CRIMINAL ACTIVITY        1\nLength: 20690, dtype: int64\n\n\nIt seems like the most common offenses are murder, aggravated robbery, aggravated sexual assult with a child, aggravated assault with a deadly weapon, and robbery."
   },
   {
     "objectID": "projects/tanisha-template/stage-2.html#question-7-how-much-of-the-incarcerated-population-is-carrying-some-sort-of-drug-charge-not-including-dwidui",
@@ -3707,7 +3749,7 @@
     "href": "projects/reagan/index.html#the-process",
     "title": "Treatment of Children in the US Criminal Justice System",
     "section": "The Process",
-    "text": "The Process\n\nData Cleaning & Preprocessing\nMany responses were recorded numerically rather than as written categories, so to make the results easier to interpret, I used the code book to map numerical responses to their corresponding labels. I mapped the educational aspiration response 2, 4, 5 to categories “Graduate high school,” “Graduate college,” and “Graduate/professional school.”\nLastly, some variables contain special numerical codes, such as -9 for “Don’t Know,” while other codes indicate that a question was skipped. When calculating percentages, I focused on valid responses to the individual questions and included how many missing/I don’t know responses there were.\n\n\nExploratory Data Analysis\nMy initial exploration began with the future orientation dataset. I wanted to understand whether participants regularly thought about their futures and whether their responses changed across interviews. I examined the question asking whether participants thought about how things might be in the future. The most common response was generally “Always true” across the first five interview waves, although “Often true” was slightly more common in the second interview. Since the responses did not show a particularly dramatic change, I decided to focus more closely on educational aspirations and expectations.\n\nimport pandas as pd\nfrom pyprojroot import here # this helps us navigate tricky path stuff between local runs and quarto builds\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n\n# Load the data using here() with the path from the project root\nfile_path_perceptions_success = here(\"projects/reagan/ICPSR_36800/DS0040/36800-0040-Data.tsv\")\nfile_path_procedural_justice = here(\"projects/reagan/ICPSR_36800/DS0042/36800-0042-Data.tsv\")\nfile_path_motivation_succeed = here(\"projects/reagan/ICPSR_36800/DS0031/36800-0031-Data.tsv\")\n\nperceptions_success = pd.read_csv(file_path_perceptions_success, sep = '\\t')\nprocedural_justice = pd.read_csv(file_path_procedural_justice, sep = '\\t')\nmotivation_succeed = pd.read_csv(file_path_motivation_succeed, sep='\\t')\n\n\nEDA 1: Educational Aspirations Over Time\n\n\n\n\n\nEducational Aspirations Over Time\n\n\n\n\nBaseline valid responses: 1351\nBaseline missing responses: 3\nFollow-up valid responses: 1177\nFollow-up missing responses: 177\n\n\n::: {#1afc2607 .cell execution_count=4}\n::: {.cell-output .cell-output-stdout} ``` Numberof participants per response: S0SCH46 4 633 2 385 3 184 5 133 1 16 -9 3 Name: count, dtype: int64\nPercentageof participants per response: S0SCH46 4 46.75 2 28.43 3 13.59 5 9.82 1 1.18 -9 0.22 Name: count, dtype: float64 Numberof participants per response: S9SCH_SCH46 4 456 3 333 2 250 -201 175 5 104 1 34 -9 2 Name: count, dtype: int64\nPercentageof participants per response: S9SCH_SCH46 4 33.68 3 24.59 2 18.46 -201 12.92 5 7.68 1 2.51 -9 0.15 Name: count, dtype: float64 ``` ::: :::\n\n# How far they think they will go first interview\n# Count each response\nresponse_counts = motivation_succeed['S0SCH47'].value_counts()\n\n# Calculate the total number of responses\ntotal_rows = motivation_succeed['S0SCH47'].count()\n\n# Calculate the percentage for each response\nresponse_percentages = response_counts / total_rows * 100\n\nprint(\"Number of participants per response:\")\nprint(response_counts)\n\nprint(\"\\nPercentage of participants per response:\")\nprint(response_percentages.round(2))\n# How far they think they'll go last interview\n# Count each response\nresponse_counts = motivation_succeed['S9SCH_SCH47'].value_counts()\n\n# Calculate the total number of responses\ntotal_rows = motivation_succeed['S9SCH_SCH47'].count()\n\n# Calculate the percentage for each response\nresponse_percentages = response_counts / total_rows * 100\n\nprint(\"Number of participants per response:\")\nprint(response_counts)\n\nprint(\"\\nPercentage of participants per response:\")\nprint(response_percentages.round(2))\n\nNumber of participants per response:\nS0SCH47\n 2    479\n 4    463\n 3    232\n 5     94\n 1     73\n-9     13\nName: count, dtype: int64\n\nPercentage of participants per response:\nS0SCH47\n 2    35.38\n 4    34.19\n 3    17.13\n 5     6.94\n 1     5.39\n-9     0.96\nName: count, dtype: float64\nNumber of participants per response:\nS9SCH_SCH47\n 4      371\n 3      366\n 2      299\n-201    175\n 5       73\n 1       64\n-9        6\nName: count, dtype: int64\n\nPercentage of participants per response:\nS9SCH_SCH47\n 4      27.40\n 3      27.03\n 2      22.08\n-201    12.92\n 5       5.39\n 1       4.73\n-9       0.44\nName: count, dtype: float64\n\n\nThe proportion of participants who wanted to graduate from college decreased from 46.75% in the first interview to 33.68% in the last. Similarly, the proportion who expected to graduate from college decreased from 34.19% to 27.40%. However, the number of participants responding to the questions also changed across interviews. In the first interview, 3 said “I don’t know” to the question about how far they’d like to go, and the last interview 2 said they didn’t know, with 175 (12.92%) missing followup responses.\n\n\nEDA 2: Participants perceptions of opportunities and barries to success\n\n\n\n\n\nParticipant’s Perceptions of Opportunities and Barriers to Success\n\n\n\n\nThis made me curious as to how these responses changed by the last interview.\n\n\n\n\n\nParticipant’s Perceptions of Opportunities and Barriers to Success - Final Interview\n\n\n\n\nI see the percentage of those who disagreed with the question about how it’s easy to get a job decreased the most than any other response over time. And the percentage who disagreed with the statement their chances at success are not very good increased by ~10% by the last interview.\nFinally, I explored the procedural justice dataset. I wanted to understand whether participants felt they had an opportunity to explain their experiences to the people involved in their cases. I focused on two questions asking how much of their story police officers and judges allowed them to tell. For the police question, 35.67% reported that they were allowed to tell none of their story. For the judge question, 36.93% gave the same response. However, other participants reported being allowed to tell all of their story. These contrasting responses made me interested in exploring how participants perceived their interactions with different parts of the justice system.\n\n\nEDA 4: Feeling heard by police and judges\n\n\n\n\n\nHow Much of Their Story Participants Felt They Could Tell"
+    "text": "The Process\n\nData Cleaning & Preprocessing\nMany responses were recorded numerically rather than as written categories, so to make the results easier to interpret, I used the code book to map numerical responses to their corresponding labels. I mapped the educational aspiration response 2, 4, 5 to categories “Graduate high school,” “Graduate college,” and “Graduate/professional school.”\nLastly, some variables contain special numerical codes, such as -9 for “Don’t Know,” while other codes indicate that a question was skipped. When calculating percentages, I focused on valid responses to the individual questions and included how many missing/I don’t know responses there were.\n\n\nExploratory Data Analysis\nMy initial exploration began with the future orientation dataset. I wanted to understand whether participants regularly thought about their futures and whether their responses changed across interviews. I examined the question asking whether participants thought about how things might be in the future. The most common response was generally “Always true” across the first five interview waves, although “Often true” was slightly more common in the second interview. Since the responses did not show a particularly dramatic change, I decided to focus more closely on educational aspirations and expectations.\n\nimport pandas as pd\nfrom pyprojroot import here # this helps us navigate tricky path stuff between local runs and quarto builds\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\n\n# Load the data using here() with the path from the project root\nfile_path_perceptions_success = here(\"projects/reagan/ICPSR_36800/DS0040/36800-0040-Data.tsv\")\nfile_path_procedural_justice = here(\"projects/reagan/ICPSR_36800/DS0042/36800-0042-Data.tsv\")\nfile_path_motivation_succeed = here(\"projects/reagan/ICPSR_36800/DS0031/36800-0031-Data.tsv\")\n\nperceptions_success = pd.read_csv(file_path_perceptions_success, sep = '\\t')\nprocedural_justice = pd.read_csv(file_path_procedural_justice, sep = '\\t')\nmotivation_succeed = pd.read_csv(file_path_motivation_succeed, sep='\\t')\n\n\nEDA 1: Educational Aspirations Over Time\n\n\n\n\n\nEducational Aspirations Over Time\n\n\n\n\nBaseline valid responses: 1351\nBaseline missing responses: 3\nFollow-up valid responses: 1177\nFollow-up missing responses: 177\n\n\n::: {#7274374e .cell execution_count=4}\n::: {.cell-output .cell-output-stdout} ``` Numberof participants per response: S0SCH46 4 633 2 385 3 184 5 133 1 16 -9 3 Name: count, dtype: int64\nPercentageof participants per response: S0SCH46 4 46.75 2 28.43 3 13.59 5 9.82 1 1.18 -9 0.22 Name: count, dtype: float64 Numberof participants per response: S9SCH_SCH46 4 456 3 333 2 250 -201 175 5 104 1 34 -9 2 Name: count, dtype: int64\nPercentageof participants per response: S9SCH_SCH46 4 33.68 3 24.59 2 18.46 -201 12.92 5 7.68 1 2.51 -9 0.15 Name: count, dtype: float64 ``` ::: :::\n\n# How far they think they will go first interview\n# Count each response\nresponse_counts = motivation_succeed['S0SCH47'].value_counts()\n\n# Calculate the total number of responses\ntotal_rows = motivation_succeed['S0SCH47'].count()\n\n# Calculate the percentage for each response\nresponse_percentages = response_counts / total_rows * 100\n\nprint(\"Number of participants per response:\")\nprint(response_counts)\n\nprint(\"\\nPercentage of participants per response:\")\nprint(response_percentages.round(2))\n# How far they think they'll go last interview\n# Count each response\nresponse_counts = motivation_succeed['S9SCH_SCH47'].value_counts()\n\n# Calculate the total number of responses\ntotal_rows = motivation_succeed['S9SCH_SCH47'].count()\n\n# Calculate the percentage for each response\nresponse_percentages = response_counts / total_rows * 100\n\nprint(\"Number of participants per response:\")\nprint(response_counts)\n\nprint(\"\\nPercentage of participants per response:\")\nprint(response_percentages.round(2))\n\nNumber of participants per response:\nS0SCH47\n 2    479\n 4    463\n 3    232\n 5     94\n 1     73\n-9     13\nName: count, dtype: int64\n\nPercentage of participants per response:\nS0SCH47\n 2    35.38\n 4    34.19\n 3    17.13\n 5     6.94\n 1     5.39\n-9     0.96\nName: count, dtype: float64\nNumber of participants per response:\nS9SCH_SCH47\n 4      371\n 3      366\n 2      299\n-201    175\n 5       73\n 1       64\n-9        6\nName: count, dtype: int64\n\nPercentage of participants per response:\nS9SCH_SCH47\n 4      27.40\n 3      27.03\n 2      22.08\n-201    12.92\n 5       5.39\n 1       4.73\n-9       0.44\nName: count, dtype: float64\n\n\nThe proportion of participants who wanted to graduate from college decreased from 46.75% in the first interview to 33.68% in the last. Similarly, the proportion who expected to graduate from college decreased from 34.19% to 27.40%. However, the number of participants responding to the questions also changed across interviews. In the first interview, 3 said “I don’t know” to the question about how far they’d like to go, and the last interview 2 said they didn’t know, with 175 (12.92%) missing followup responses.\n\n\nEDA 2: Participants perceptions of opportunities and barries to success\n\n\n\n\n\nParticipant’s Perceptions of Opportunities and Barriers to Success\n\n\n\n\nThis made me curious as to how these responses changed by the last interview.\n\n\n\n\n\nParticipant’s Perceptions of Opportunities and Barriers to Success - Final Interview\n\n\n\n\nI see the percentage of those who disagreed with the question about how it’s easy to get a job decreased the most than any other response over time. And the percentage who disagreed with the statement their chances at success are not very good increased by ~10% by the last interview.\nFinally, I explored the procedural justice dataset. I wanted to understand whether participants felt they had an opportunity to explain their experiences to the people involved in their cases. I focused on two questions asking how much of their story police officers and judges allowed them to tell. For the police question, 35.67% reported that they were allowed to tell none of their story. For the judge question, 36.93% gave the same response. However, other participants reported being allowed to tell all of their story. These contrasting responses made me interested in exploring how participants perceived their interactions with different parts of the justice system.\n\n\nEDA 4: Feeling heard by police and judges\n\n\n\n\n\nHow Much of Their Story Participants Felt They Could Tell"
   },
   {
     "objectID": "projects/reagan/index.html#the-results",
