@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Kayla Tillmon">
 
-<title>kayla-stage2 – SDS316 - Fall 2026</title>
+<title>Stage 2 Writing – SDS316 - Fall 2026</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -81,7 +47,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2ec721191f9b48d08d9b58fbcc6ca4b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-14c25a27d85fae5dad612a5663f15a99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -211,124 +177,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Stage 2 Writing</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<div id="394a4192" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here </span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#loading the data sets</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>file_path <span class="op">=</span> here(<span class="st">"projects/kaylas-deliverable2/_data/populations_states.csv"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>incarerated_pop <span class="op">=</span> pd.read_csv(file_path)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># what do the first 10 rows look like?</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>incarerated_pop.head()</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># just wondering what columns exist in the dataframe</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>incarerated_pop.columns</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># just wondering the how many cols and rows there are</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>incarerated_pop.shape</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># now onto my first question: what states are represented in the data frame</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>incarerated_pop[<span class="st">'state'</span>].unique()</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># okay so we can see that all 50 states are represented, Fedeeral and DC are not technically states so I need to think about how to exclude that in my analysis. </span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># need to know what year range this data set contains so my other data sets can follow / are consistent with these values</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># second question: what range does this data set contain</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>min_year_incar_pop <span class="op">=</span> incarerated_pop[<span class="st">'date'</span>].<span class="bu">min</span>()</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>max_year_incar_pop <span class="op">=</span> incarerated_pop[<span class="st">'date'</span>].<span class="bu">max</span>()</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(max_year_incar_pop, min_year_incar_pop)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">#okay so this data ranges from 1990 to 2022. if i decide to use this dataset, my other data sets should be around the same period ... or maybe I can look at one year or one range of year specifically. I don't know yet. </span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># I noticed when I was looking at head, shape, and columns that there's data vs inferred, i should probably look at how much of this data is inferred vs well ... data, for my research, I want as much concrete data as possible so I would probably like to remove the inferred data. </span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># my third question is just that, how much of this data is inferred vs raw. </span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(incarerated_pop[<span class="st">'data_or_inferred'</span>].value_counts())</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># okay so more raw data than inferred ... that's good and I would still be able to work with a good bit of data even if inferred is removed which is good to know. </span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># My last question is which 10 states have the largest Black incarcerated populations, on average?</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>largest_black_population <span class="op">=</span> incarerated_pop.groupby(<span class="st">'state'</span>)[<span class="st">'incarcerated_black'</span>].mean().sort_values(ascending <span class="op">=</span> <span class="va">False</span>)</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((largest_black_population).head(<span class="dv">11</span>))</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co"># this is across 1990 and 2022, I am not entirely sure if I want to do a speciifc year or a range of year, but just to see, let's cut it down to just 2022! </span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># to do this we have to do some light data cleaning since I saw that year is a string </span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>incarerated_pop[<span class="st">'date'</span>] <span class="op">=</span> pd.to_datetime(incarerated_pop[<span class="st">'date'</span>])</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>most_recent_year <span class="op">=</span> incarerated_pop[incarerated_pop[<span class="st">'date'</span>].dt.year <span class="op">==</span> <span class="dv">2022</span>]</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>largest_black_population_2022 <span class="op">=</span> most_recent_year.groupby(<span class="st">'state'</span>)[<span class="st">'incarcerated_black'</span>].mean().sort_values(ascending <span class="op">=</span> <span class="va">False</span>)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>largest_black_population_2022.head(<span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>okay, for this stage I found out that there are multiple observations for one year which is why I took an average. I need to figure out if that is what is right for my project or if I should take the most recent data. But I do think this dataset is useful and clean so I will continue working with it.</p>
-<p>Other than that, we found out that the average Black incarerated population across multiple 2022 observations is highest in Texas, which also tracked with the highest average Black incarcerated population over multiple observations across 1990-2022, which was also Texas.</p>
-<p>I do need to do some more data cleaning, but I did not want to clean too much during this round of EDA in case I hated the data set.</p>
-<p>Question 5 What happens to states when I remove inferred data?</p>
-<div id="66ac4f10" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># created a new df of just raw data in 2022 by filtering the data_or_inferred column in the most recent year df to raw data</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>raw_2022 <span class="op">=</span> most_recent_year[</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    most_recent_year[<span class="st">'data_or_inferred'</span>] <span class="op">==</span> <span class="st">'raw data'</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>raw_2022[<span class="st">'state'</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div id="ca01d820" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># cross tab of state and raw data vs inferred data to see the count of raw v inferred data break down of states in 2022 </span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pd.crosstab(</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    most_recent_year[<span class="st">'state'</span>],</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    most_recent_year[<span class="st">'data_or_inferred'</span>]</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Okay, so maybe I should not remove inferred data, if I do, I would basically be removing two states: Virginia and Rhode Island, which maybe is not helpful for my comparison. Also, this shows how uneven the current spread of data is, so it’s a methodical question of if I should remove inferred counts or not. For now, I will not. This does provide a clearer direction for my EDA, instead of looking at raw counts and averages, I should explore proportions.</p>
-<p>Question 6 Which states had the highest proportion of Black incarceration in 2022, on average</p>
-<div id="a1476b17" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#making a copy because I will be directly manipulating the df </span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>most_recent_year <span class="op">=</span> most_recent_year.copy()</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># creating the black proportion column</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># accessing the incarcerated black column and incarcerated total and dividing to get the proportion</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>most_recent_year[<span class="st">'black_proportion'</span>] <span class="op">=</span> (most_recent_year[<span class="st">'incarcerated_black'</span>] <span class="op">/</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    most_recent_year[<span class="st">'incarcerated_total'</span>]</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ) </span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># creating a new df using the copy, grouping by state and filtered to black proportion and getting the mean of black proportion, then sorting it by highest to lowest</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>black_proportion_2022 <span class="op">=</span> most_recent_year.groupby(<span class="st">'state'</span>)[<span class="st">'black_proportion'</span>].mean().sort_values(ascending <span class="op">=</span> <span class="va">False</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>black_proportion_2022.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Oh wow, this changes the story a lot. When we take into account the states incarcerated population, the states that we saw earlier (Florida, Texas, California) are not in the top 10, including DC (which is not a state, I mentioned earlier on excluding it, but we’ll save that for more formal data cleaning and based off of literature research since that’s a methodology decision).</p>
-<p>What’s interesting about this is that you can see both southern and northern states, so it isn’t just southern states with higher incarcerated Black individuals.</p>
-<p>Question 7: How do white and black incarerated populations compare within each state</p>
-<div id="a9639efd" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># same code, just replaced black with white</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>most_recent_year <span class="op">=</span> most_recent_year.copy()</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>most_recent_year[<span class="st">'white_proportion'</span>] <span class="op">=</span> (most_recent_year[<span class="st">'incarcerated_white'</span>] <span class="op">/</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    most_recent_year[<span class="st">'incarcerated_total'</span>]</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ) </span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># to compare race proportions in 2022, i grouped by state, and filtered to black and white proprotions to calculate the mean</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>race_compare_2022 <span class="op">=</span> most_recent_year.groupby(<span class="st">'state'</span>)[[<span class="st">'black_proportion'</span>, <span class="st">'white_proportion'</span>]].mean()</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(race_compare_2022)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Question 8: Within the top 10 states of Black incarceration, what are the incarceration rates for White individuals?</p>
-<div id="790e6424" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># this lists the values from the top 10 states </span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>race_compare_2022.loc[[<span class="st">'District of Columbia'</span>,    </span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="st">'Maryland'</span>, <span class="st">'Louisiana'</span>, <span class="st">'New Jersey'</span>, <span class="st">'South Carolina'</span>, <span class="st">'Mississippi'</span>, <span class="st">'Georgia'</span>, <span class="st">'Delaware'</span>, <span class="st">'Virginia'</span>, <span class="st">'Illinois'</span> ]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Revealing results, if these proportions were similar then we’d see that there is not much of a difference, but a lot of these states have more than a .10 difference in incarcerated population proprtions which means there is a difference to investigate. We can see that this table is more southen heavy, but it is interesting to see a Northern state up here such as New Jersey, and in my opinion, a culturally northern state such as Maryland.</p>
-<p>Another interesting data point that actually might change my research question is DC … there is such a big difference in the population that it could be worth it to specifically investigate that and why DC has such a disproportionate prison population, or maybe comparing the DMV in general, a region with very different black incarerated populations that could be worth exploring.</p>
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kayla Tillmon </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this file, reflect on what you’ve learned (overall across all 8 or more questions you’ve asked and answered) and how you’d like to complete the project.</p>
+<p>Answer at least <strong>5</strong> of the following questions:</p>
+<ol type="1">
+<li><p>What most surprised you about the data you’ve been working with? My 90% D.C. statistic. As a considerably very woke Black woman from the south, given the racial makeup of D.C, the history behind it, and the governmental influence that exists in D.C, it does not surprise me. However, as a statistics girl, it does surprise me, because you do not see those numbers everyday, and again, as someone who has been doing these types of research projects for 3 years now, you don’t see those numbers everyday. Those numbers were shocking, but made me very intrigued to see what is going on in the DMV and explore that dataset, and along with others to see if I can gather some answers or even just more context behind it.</p></li>
+<li><p>What questions do you still have? What would help you answer them? Many questions. What are the respective population sizes of the DMV compared to the incarcerated population? I will be using my current data set to answer this question. What are the histories behind the creation of the DMV? I will be using literature to answer this question. What contributes to the arrests of Black individuals in the DMV? I’d answer this by analyzing the type of arrests. What are other ways Black people are disproportionately targeted and treated within the U.S. Legal systems, what are those ways represented in the DMV. I think looking at data about the way that Black people are treated even before they officially step inside of the Legal System (such as traffic stop data) would be a great way to start.</p></li>
+<li><p>How has your thinking changed since you first wrote your research question?</p></li>
+</ol>
+<p>A lot, especially because I changed my research question. The way that I thought about it was specifically through the lens and the regional differences between the North and South, which are composed of a multitude of states. Now I’m thinking about it through the makeup of 3 places: the DMV. This is because I found the differing statistics in the disproportionate amount Black incarcerated population shocking in general, but also how these differences are represented in the geographical area of the DMV.</p>
+<ol start="4" type="1">
+<li>How do you think you’ll be able to connect your project to others in your research cluster?</li>
+</ol>
+<p>Well, I might look at how segregated the schools are in the DMV to help shape and guide the answer to, “what shapes this?” which is very similar to other projects. Another way I think I’ll be able to connect my research project to the others is genuinely through what our research cluster is about, geography. We’re all looking at how locations impact experiences in the legal system. Mine is just specifically about Black experiences, which still does connect to the segregation research that others in my research cluster are doing.</p>
+<ol start="5" type="1">
+<li>What story are you trying to tell with this data? This is a really good question, I think the story I am trying to tell is one of understanding Black discrimination within the U.S. Legal System across space and time. I want to understand and also inform others on how anti-black discrimination is not the same everywhere and does look different across places, especially within the legal systems, and there usually are geographical reasons because of the history of this country.</li>
+</ol>
 
 
 
