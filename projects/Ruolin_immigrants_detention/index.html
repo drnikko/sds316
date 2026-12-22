@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ruolin Kang">
+<meta name="dcterms.date" content="2026-12-21">
+<meta name="description" content="An exploration of the criminal conviction status of people held in ICE detention during fiscal year 2025, the first year of President Trump’s second term.">
+
+<title>Who Is Held in ICE Detention? Criminal Conviction Status in the FY2025 Detained Population – SDS316 - Fall 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2ec721191f9b48d08d9b58fbcc6ca4b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">SDS316 - Fall 2026</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../syllabus.html"> <i class="bi bi-file-earmark" role="img">
+</i> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> <i class="bi bi-list-task" role="img">
+</i> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../lectures.html"> <i class="bi bi-chat" role="img">
+</i> 
+<span class="menu-text">Lectures</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../schedule.html"> <i class="bi bi-calendar-minus" role="img">
+</i> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> <i class="bi bi-rocket-takeoff" role="img">
+</i> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-tools" role="img">
+</i> 
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../../datasets.html"><i class="bi bi-table" role="img">
+</i> 
+ <span class="dropdown-text">Datasets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../tech-stack.html"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="dropdown-text">Working Environment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../examples.html"><i class="bi bi-bar-chart-steps" role="img">
+</i> 
+ <span class="dropdown-text">Examples</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../class-log.html"><i class="bi bi-box-arrow-in-right" role="img">
+</i> 
+ <span class="dropdown-text">Class Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://docs.google.com/document/d/1PpndXanj3ffEbUn9nla2POWdhno5BHOCkrkRx4DyzTc/edit?tab=t.0#heading=h.5xdobrmir9r2"> <i class="bi bi-envelope" role="img" aria-label="Contact and Office Hours">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/drnikko/sds316"> <i class="bi bi-github" role="img" aria-label="Github">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
+  <li><a href="#the-process" id="toc-the-process" class="nav-link" data-scroll-target="#the-process">The Process</a>
+  <ul class="collapse">
+  <li><a href="#data-cleaning-preprocessing" id="toc-data-cleaning-preprocessing" class="nav-link" data-scroll-target="#data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#result-1-most-people-in-ice-detention-did-not-have-a-criminal-conviction" id="toc-result-1-most-people-in-ice-detention-did-not-have-a-criminal-conviction" class="nav-link" data-scroll-target="#result-1-most-people-in-ice-detention-did-not-have-a-criminal-conviction">Result 1: Most people in ICE detention did not have a criminal conviction</a></li>
+  <li><a href="#result-2-only-a-small-share-of-detainees-were-in-ices-most-severe-threat-level" id="toc-result-2-only-a-small-share-of-detainees-were-in-ices-most-severe-threat-level" class="nav-link" data-scroll-target="#result-2-only-a-small-share-of-detainees-were-in-ices-most-severe-threat-level">Result 2: Only a small share of detainees were in ICE’s most severe threat level</a></li>
+  <li><a href="#result-3-about-half-of-detainees-with-convictions-had-no-threat-level" id="toc-result-3-about-half-of-detainees-with-convictions-had-no-threat-level" class="nav-link" data-scroll-target="#result-3-about-half-of-detainees-with-convictions-had-no-threat-level">Result 3: About half of detainees with convictions had no threat level</a></li>
+  <li><a href="#result-4-the-growth-in-detention-came-from-ice-arrests-of-people-without-convictions" id="toc-result-4-the-growth-in-detention-came-from-ice-arrests-of-people-without-convictions" class="nav-link" data-scroll-target="#result-4-the-growth-in-detention-came-from-ice-arrests-of-people-without-convictions">Result 4: The growth in detention came from ICE arrests of people without convictions</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#limitations-thoughts-for-future-research" id="toc-limitations-thoughts-for-future-research" class="nav-link" data-scroll-target="#limitations-thoughts-for-future-research">Limitations &amp; Thoughts for Future Research</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Who Is Held in ICE Detention? Criminal Conviction Status in the FY2025 Detained Population</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Demographics</div>
+    <div class="quarto-category">Immigration</div>
+    <div class="quarto-category">Detention</div>
+    <div class="quarto-category">Crimmigration</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    An exploration of the criminal conviction status of people held in ICE detention during fiscal year 2025, the first year of President Trump’s second term.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ruolin Kang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 21, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/2025-09-20_broadview_ice_processing_center_protest.png" class="img-fluid figure-img"></p>
+<figcaption>Protesters outside the ICE Processing Center in Broadview, Illinois, on September 20, 2025.</figcaption>
+</figure>
+</div>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Immigration detention is usually explained as a public safety tool: the people held by U.S. Immigration and Customs Enforcement (ICE) are described as dangerous people who need to be removed from communities. This project asks whether ICE’s own numbers fit that description. I look at how many detainees have a criminal conviction, how serious the recorded convictions are, and how the detained population changed over the year.</p>
+<p>I focus on fiscal year 2025 because it covers the start of President Trump’s second term. On January 20, 2025, his first day back in office, he signed Executive Order 14159, <em>Protecting the American People Against Invasion</em>, which revoked the previous administration’s immigration enforcement policies <span class="citation" data-cites="eo14159">(<a href="#ref-eo14159" role="doc-biblioref">Executive Office of the President 2025</a>)</span>. Detention grew quickly in the months that followed, which makes FY2025 a useful year for looking at who is held when detention expands.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This project examines the criminal conviction status of people held in ICE detention during FY2025, the first year of President Trump’s second term, and compares it with the idea that detention targets the “most dangerous” people. Early results show that about 71.5% of detainees had no criminal conviction, only about 6.6% were in ICE’s most severe threat level, and among people arrested by ICE, the group with no conviction and no pending charges grew almost 18 times between October 2024 and August 2025.</p>
+</div>
+</div>
+</section>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>Legal scholars have described the growing overlap between immigration law and criminal law as <strong>“crimmigration”</strong>: immigration enforcement borrows the tools of the criminal system, such as arrest and detention, while immigrants are increasingly treated as criminals <span class="citation" data-cites="stumpf2006">(<a href="#ref-stumpf2006" role="doc-biblioref">Stumpf 2006</a>)</span>. García Hernández traces how the United States built a large system of immigration prisons, and argues that locking up immigrants has become a normal part of immigration policy even though immigration detention is legally civil, not criminal <span class="citation" data-cites="garciahernandez2019">(<a href="#ref-garciahernandez2019" role="doc-biblioref">García Hernández 2019</a>)</span>.</p>
+<p>Earlier research has used government data to describe this system. Ryo and Peacock analyzed records for everyone ICE detained in FY2015 and showed how widely detention is spread across hundreds of facilities, many of them far from legal help <span class="citation" data-cites="ryo2018">(<a href="#ref-ryo2018" role="doc-biblioref">Ryo and Peacock 2018</a>)</span>. More recent analyses focus on the criminal records of detainees. Bier, at the Cato Institute, reported that 73% of people booked into ICE detention at the start of FY2026 had no criminal conviction, and only about 5% had a violent conviction <span class="citation" data-cites="bier2025">(<a href="#ref-bier2025" role="doc-biblioref">Bier 2025</a>)</span>. My project adds to this work by looking at the whole of FY2025 with ICE’s own published numbers.</p>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>The data come from ICE’s <strong>FY2025 Detention Statistics</strong> <span class="citation" data-cites="ice2025">(<a href="#ref-ice2025" role="doc-biblioref">U.S. Immigration and Customs Enforcement 2025</a>)</span>, which ICE publishes on its Detention Management website (<code>FY25_detentionStats09242025.xlsx</code>). It covers fiscal year 2025 (October 1, 2024 – September 30, 2025), but the numbers only go through September 20, 2025, so September is a partial month.</p>
+<p>The Excel file has 10 tabs. I used three of them:</p>
+<ul>
+<li><code>Detention FY25</code>: about 10 summary tables stacked on top of each other in one sheet. I used two of them: detainees by criminality and arresting agency, and monthly detention by criminality.</li>
+<li><code>Facilities FY25</code>: one row for each detention facility. I used it for the ICE Threat Levels and the number of detainees with and without convictions.</li>
+<li><code>Footnotes</code>: ICE’s definitions for each category. I used it to understand terms like “Convicted Criminal” and “ICE Threat Level.”</li>
+</ul>
+<p>The dataset has no rows for individual people. Every number is a count or an average that ICE has already summarized, so I can see how many people are in each category but not what anyone was charged with or convicted of.</p>
+<p>The numbers also come in two different units:</p>
+<ul>
+<li>A one-day count: the number of people in detention on September 21, 2025 (59,762 people).</li>
+<li>Average daily population (ADP): the number of people held on an average day, for each month or for the whole year. The threat levels and the monthly numbers use ADP.</li>
+</ul>
+<p>Because these are different units, I don’t compare them directly.</p>
+<p>ICE sorts detainees into three groups based on what is in its records at the time of arrest <span class="citation" data-cites="ice2025">(<a href="#ref-ice2025" role="doc-biblioref">U.S. Immigration and Customs Enforcement 2025</a>)</span>:</p>
+<ul>
+<li><code>Convicted Criminal</code>: has a criminal conviction.</li>
+<li><code>Pending Criminal Charges</code>: has criminal charges, but no conviction.</li>
+<li><code>Other Immigration Violator</code>: no known conviction and no pending charges.</li>
+</ul>
+<p>ICE also gives detainees with convictions an <strong>ICE Threat Level</strong> from 1 (most severe) to 3 (least severe), based on how serious and how recent their criminal history is. Detainees without a level are counted as “No ICE Threat Level.”</p>
+</section>
+<section id="the-process" class="level2">
+<h2 class="anchored" data-anchor-id="the-process">The Process</h2>
+<section id="data-cleaning-preprocessing" class="level3">
+<h3 class="anchored" data-anchor-id="data-cleaning-preprocessing">Data Cleaning &amp; Preprocessing</h3>
+<p>ICE only publishes the data as an Excel file, so I saved the three tabs I needed as CSV files. The <code>Detention FY25</code> tab has many small tables stacked on one sheet, so I cut out the two tables I needed by their row positions and kept only the count columns. The numbers in this tab were read in as text, so I converted them to numbers, and I gave the rows of the monthly table my own labels (like <code>ICE Convicted</code>). For the <code>Facilities FY25</code> tab, I skipped the notes at the top and added up the threat level columns across all 189 facilities.</p>
+<p>Since people with pending charges have not been convicted, I combined <code>Pending Criminal Charges</code> and <code>Other Immigration Violator</code> into one “no conviction” group for some results. I also found that about 6,883 people with convictions had no threat level, so when I look only at convicted detainees, I show them as their own group. Finally, because September 2025 is a partial month, I compared October 2024 with August 2025 when looking at change over time.</p>
+<p>None of the columns I used had missing values, and I did not remove any outliers.</p>
+</section>
+<section id="exploratory-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h3>
+<p>My exploration started with ICE’s table of people currently detained on September 21, 2025, when 59,762 people were in ICE detention. I wanted to, first, understand two things about the data: who arrested these detainees and how the detained population changed over FY2025.</p>
+<section id="arresting-agency" class="level4">
+<h4 class="anchored" data-anchor-id="arresting-agency">Arresting Agency</h4>
+<p>The table of people currently detained splits them by the agency that arrested them: ICE, which mostly arrests people inside the U.S., and Customs and Border Protection (CBP), which mostly arrests people at or near the border. <a href="#tbl-agency" class="quarto-xref">Table&nbsp;1</a> compares the two. Overall, ICE arrested 46,015 detainees (77.0%) and CBP arrested 13,747 (23.0%). However, the split was very different across the three groups. More than 90% of <code>Convicted Criminal</code> and <code>Pending Criminal Charges</code> detainees were arrested by ICE, but 40.4% of <code>Other Immigration Violator</code> detainees were arrested by CBP. In fact, 11,223 of the 13,747 detainees arrested by CBP were in this group. This means that a large part of the group with no record came from the border.</p>
+<div class="cell" data-execution_count="2">
+<div id="tbl-agency" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-agency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Detainees by criminality and arresting agency, September 21, 2025. Data from ICE’s FY2025 Detention Statistics
+</figcaption>
+<div aria-describedby="tbl-agency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ICE</th>
+<th data-quarto-table-cell-role="th">% ICE</th>
+<th data-quarto-table-cell-role="th">CBP</th>
+<th data-quarto-table-cell-role="th">% CBP</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Criminality</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>46015</td>
+<td>77.0</td>
+<td>13747</td>
+<td>23.0</td>
+<td>59762</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Convicted Criminal</th>
+<td>15725</td>
+<td>92.5</td>
+<td>1282</td>
+<td>7.5</td>
+<td>17007</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Pending Criminal Charges</th>
+<td>13767</td>
+<td>91.7</td>
+<td>1242</td>
+<td>8.3</td>
+<td>15009</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other Immigration Violator</th>
+<td>16523</td>
+<td>59.6</td>
+<td>11223</td>
+<td>40.4</td>
+<td>27746</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="detention-over-time" class="level4">
+<h4 class="anchored" data-anchor-id="detention-over-time">Detention Over Time</h4>
+<p>I also looked at how the detained population changed during FY2025 using the monthly average daily population. On an average day, detention grew from about 38,712 people to 60,930, an increase of about 57% in less than a year. Every group grew, but not at the same speed. <code>Pending Criminal Charges</code> grew the most, about three times larger (+211.4%), while <code>Convicted Criminal</code> grew by 71.7%. <code>Other Immigration Violator</code> only grew by 18.0% overall, which surprised me, since it was the largest group.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-change" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Average daily population by criminality, October 2024 vs.&nbsp;August 2025. Data from ICE’s FY2025 Detention Statistics
+</figcaption>
+<div aria-describedby="tbl-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">October 2024</th>
+<th data-quarto-table-cell-role="th">August 2025</th>
+<th data-quarto-table-cell-role="th">Change</th>
+<th data-quarto-table-cell-role="th">% Change</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Group</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Convicted Criminal</th>
+<td>10708</td>
+<td>18388</td>
+<td>7680</td>
+<td>71.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pending Criminal Charges</th>
+<td>4914</td>
+<td>15304</td>
+<td>10390</td>
+<td>211.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Other Immigration Violator</th>
+<td>23089</td>
+<td>27238</td>
+<td>4149</td>
+<td>18.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Total</th>
+<td>38712</td>
+<td>60930</td>
+<td>22218</td>
+<td>57.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="result-1-most-people-in-ice-detention-did-not-have-a-criminal-conviction" class="level3">
+<h3 class="anchored" data-anchor-id="result-1-most-people-in-ice-detention-did-not-have-a-criminal-conviction">Result 1: Most people in ICE detention did not have a criminal conviction</h3>
+<p>On September 21, 2025, 59,762 people were in ICE detention. As seen in <a href="#fig-criminality" class="quarto-xref">Figure&nbsp;1</a>, only 17,007 of them (28.5%) were <code>Convicted Criminal</code>. The largest group was <code>Other Immigration Violator</code>, with 27,746 people (46.4%) who had no conviction and no pending charges. Another 15,009 people (25.1%) had pending criminal charges but had not been convicted.</p>
+<div id="cell-fig-criminality" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-criminality" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-criminality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-criminality-output-1.png" width="863" height="374" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-criminality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Data from ICE’s FY2025 Detention Statistics, currently detained population on September 21, 2025
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Together, 42,755 detainees, about 71.5%, had no criminal conviction. That’s about 5 out of every 7 people. Even if I count everyone with pending charges as “criminal,” that only adds up to about 54% of detainees, which means almost half of the people in ICE detention had no criminal record in ICE’s own data. This is a count from one day, but the facilities tab, which uses the average daily population over the whole year, shows a similar split: about 30% of detainees had a conviction and about 70% did not.</p>
+</section>
+<section id="result-2-only-a-small-share-of-detainees-were-in-ices-most-severe-threat-level" class="level3">
+<h3 class="anchored" data-anchor-id="result-2-only-a-small-share-of-detainees-were-in-ices-most-severe-threat-level">Result 2: Only a small share of detainees were in ICE’s most severe threat level</h3>
+<p>Result 1 shows how many detainees had a conviction, but not how serious those convictions were. I looked at ICE Threat Levels, which ICE gives to detainees with criminal convictions based on how serious and how recent their criminal history is. These numbers are the average daily population over FY2025, added up across all 189 facilities. <a href="#fig-waffle" class="quarto-xref">Figure&nbsp;2</a> uses a waffle chart where each square is about 1% of detainees.</p>
+<div id="cell-fig-waffle" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-waffle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-waffle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-waffle-output-1.png" width="662" height="758" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-waffle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Data from ICE’s FY2025 Detention Statistics, average daily population across all facilities
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Only 7 of the 100 squares are Threat Level 1. On an average day in FY2025, about 3,145 people (6.6%) were in the most severe level, 1,749 (3.7%) were in Level 2, and 2,383 (5.0%) were in Level 3. All three levels together made up only about 15% of detainees, while 84.7% had no threat level at all. If detention mainly held the “most dangerous” people, I would expect Level 1 to be a much bigger part of this chart.</p>
+</section>
+<section id="result-3-about-half-of-detainees-with-convictions-had-no-threat-level" class="level3">
+<h3 class="anchored" data-anchor-id="result-3-about-half-of-detainees-with-convictions-had-no-threat-level">Result 3: About half of detainees with convictions had no threat level</h3>
+<p>The footnotes say that “No ICE Threat Level” is for detainees with no criminal convictions. To check this, I compared the number of people with convictions in the facilities tab (<code>Male Crim</code> + <code>Female Crim</code>) with the number of people who had a threat level. About 14,160 people had a conviction, but only about 7,277 had a threat level 1–3. That leaves about <strong>6,883 people with convictions who were never given a threat level</strong>, and they are counted in “No ICE Threat Level” along with people who have no conviction. <a href="#fig-convicted-level" class="quarto-xref">Figure&nbsp;3</a> shows only the detainees with convictions.</p>
+<div id="cell-fig-convicted-level" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-convicted-level" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-convicted-level-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-convicted-level-output-1.png" width="863" height="374" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convicted-level-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Data from ICE’s FY2025 Detention Statistics, average daily population of detainees with convictions
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Even among people who do have a conviction, only 22.2% were in Threat Level 1. Almost half (48.6%) had no threat level, which was the largest group in the chart. The dataset doesn’t explain why these people were not given a level. One possibility is that their records hadn’t been reviewed yet, but I can’t confirm this with ICE’s summary tables. What this does mean is that the threat level numbers leave out almost half of the people with convictions, so they are not a complete picture of how serious detainees’ criminal histories are. Even in the most extreme case, if every one of these 6,883 people belonged in Level 1, Level 1 would still only be about 21% of all detainees.</p>
+</section>
+<section id="result-4-the-growth-in-detention-came-from-ice-arrests-of-people-without-convictions" class="level3">
+<h3 class="anchored" data-anchor-id="result-4-the-growth-in-detention-came-from-ice-arrests-of-people-without-convictions">Result 4: The growth in detention came from ICE arrests of people without convictions</h3>
+<p>In <a href="#tbl-change" class="quarto-xref">Table&nbsp;2</a>, the <code>Other Immigration Violator</code> group only grew by 18% overall. But this number combines two agencies that moved in opposite directions. From October 2024 to August 2025, the number of detainees arrested by ICE more than tripled, from about 14,285 to 46,899.</p>
+<div id="cell-fig-ice-lines" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-ice-lines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ice-lines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-ice-lines-output-1.png" width="952" height="469" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ice-lines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Data from ICE’s FY2025 Detention Statistics, average daily population of ICE-arrested detainees by month (September is partial, through September 20)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Among ICE arrests, all three groups grew, but at very different speeds. From October 2024 to August 2025, the <code>Convicted Criminal</code> group grew 1.8 times (9,288 to 17,040), and the <code>Pending Criminal Charges</code> group grew 3.5 times (4,132 to 14,369). The <code>Other Immigration Violator</code> group, people with no conviction and no pending charges, grew almost <strong>18 times</strong>, from 865 to 15,490. By September, it had almost caught up with the <code>Convicted Criminal</code> group.</p>
+<p>The lines also show when the changes happened. All three groups stayed almost flat from October to January. They started rising in February, the first full month after President Trump returned to office on January 20, 2025. The biggest single jump was in the <code>Other Immigration Violator</code> group between May and June, when it almost doubled in one month, from about 6,063 to 11,819. Because of this, the makeup of ICE detention flipped. In October 2024, about 35% of ICE-arrested detainees had no conviction (pending charges or no record at all). By August 2025, the number grew to 64%</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>From the results above, we learn that ICE’s own numbers don’t match the idea that detention mainly holds the “most dangerous” people. Most detainees had no criminal conviction (Result 1), only a small share were in the most severe threat level (Result 2), and almost half of the people with convictions were never given a threat level (Result 3). As detention grew in FY2025, the fastest growth came from people arrested inside the country with no conviction and no pending charges (Result 4).</p>
+<p>This dataset can’t explain <em>why</em> this happened, but the timing of the changes lines up with several policy changes in 2025. Executive Order 14159 revoked Executive Order 13993, the Biden-era order that set civil immigration enforcement priorities, and let ICE, CBP, and USCIS set their own priorities instead <span class="citation" data-cites="eo14159">(<a href="#ref-eo14159" role="doc-biblioref">Executive Office of the President 2025</a>)</span>. Without a national rule that focused enforcement on specific groups, more people without criminal records could become targets for arrest. This fits with Result 4: ICE detainees with no record started rising in February, the first full month after the order, and tripled from about 1,041 in January to 3,165. The biggest jump came a few months later. On May 21, 2025, top administration officials told ICE to aim for at least 3,000 arrests a day, about three times the earlier pace <span class="citation" data-cites="axios2025">(<a href="#ref-axios2025" role="doc-biblioref">Axios 2025</a>)</span>. In the following month, ICE detainees with no record almost doubled, from about 6,063 in May to 11,819 in June. When an agency has to make many more arrests very quickly, the people it can find most easily may not be the people with the most serious criminal histories.</p>
+</section>
+<section id="limitations-thoughts-for-future-research" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-thoughts-for-future-research">Limitations &amp; Thoughts for Future Research</h2>
+<p>The biggest limitation of this project is that ICE only publishes aggregate data. I can count how many people are in each category, but I can’t follow any individual detainee. Because the data cover ICE’s whole detained population rather than a sample, I didn’t use significance tests, since the differences I report are actual differences in ICE’s counts, not estimates. My results also mix two units, a one-day count and the average daily population, so numbers from different results can’t be compared directly.</p>
+<p>There is no information about offenses, so “Convicted Criminal” could mean anything from a traffic offense to a violent crime. ICE’s categories and threat levels are ICE’s own labels, not a direct measure of how dangerous anyone is. The only demographic information is sex, so I can’t see the age or nationality of detainees, or how long they had lived in the U.S. before being arrested. The threat levels are also incomplete. About 6,883 people with convictions were never given a level, and the data don’t explain why. Finally, the policy changes I describe above line up with the timing of the changes in my data, but this dataset can’t show that they caused them.</p>
+<p>For future research, I would first want to compare FY2025 with earlier years. ICE publishes these statistics every fiscal year, so comparing FY2025 with the other years, would be interesting if other pattern appears. I would also want to look at individual-level data which could show what people were actually convicted of, how long ago, and where they were arrested. Lastly, I want to know what happens to detainees after detention. ICE’s <code>Final Book Outs by Release Reason</code> table shows whether people leave because they were removed, released, or paroled. Comparing these outcomes for detainees with and without convictions would show whether people with no criminal record are mostly deported or mostly released.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-axios2025" class="csl-entry" role="listitem">
+Axios. 2025. <em>Scoop: Stephen Miller, Noem Tell ICE to Supercharge Immigrant Arrests</em>. Axios. <a href="https://www.axios.com/2025/05/28/immigration-ice-deportations-stephen-miller">https://www.axios.com/2025/05/28/immigration-ice-deportations-stephen-miller</a>.
+</div>
+<div id="ref-bier2025" class="csl-entry" role="listitem">
+Bier, David J. 2025. <em>5% of ICE Detainees Have Violent Convictions, 73% No Convictions</em>. Cato Institute Blog. <a href="https://www.cato.org/blog/5-ice-detainees-have-violent-convictions-73-no-convictions">https://www.cato.org/blog/5-ice-detainees-have-violent-convictions-73-no-convictions</a>.
+</div>
+<div id="ref-eo14159" class="csl-entry" role="listitem">
+Executive Office of the President. 2025. <em>Executive Order 14159: Protecting the American People Against Invasion</em>. Federal Register, vol. 90, no. 18, pp. 8443–8448. <a href="https://www.govinfo.gov/content/pkg/FR-2025-01-29/html/2025-02006.htm">https://www.govinfo.gov/content/pkg/FR-2025-01-29/html/2025-02006.htm</a>.
+</div>
+<div id="ref-garciahernandez2019" class="csl-entry" role="listitem">
+García Hernández, César Cuauhtémoc. 2019. <em>Migrating to Prison: America’s Obsession with Locking up Immigrants</em>. The New Press.
+</div>
+<div id="ref-ryo2018" class="csl-entry" role="listitem">
+Ryo, Emily, and Ian Peacock. 2018. <em>The Landscape of Immigration Detention in the United States</em>. American Immigration Council. <a href="https://www.americanimmigrationcouncil.org/report/landscape-immigration-detention-united-states/">https://www.americanimmigrationcouncil.org/report/landscape-immigration-detention-united-states/</a>.
+</div>
+<div id="ref-stumpf2006" class="csl-entry" role="listitem">
+Stumpf, Juliet. 2006. <span>“The Crimmigration Crisis: Immigrants, Crime, and Sovereign Power.”</span> <em>American University Law Review</em> 56 (2): 367–419. <a href="https://digitalcommons.wcl.american.edu/aulr/vol56/iss2/3/">https://digitalcommons.wcl.american.edu/aulr/vol56/iss2/3/</a>.
+</div>
+<div id="ref-ice2025" class="csl-entry" role="listitem">
+U.S. Immigration and Customs Enforcement. 2025. <em>Detention Statistics, FY2025 (FY25_detentionStats09242025.xlsx)</em>. <a href="https://www.ice.gov/detain/detention-management">https://www.ice.gov/detain/detention-management</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/drnikko\.github\.io\/sds316\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

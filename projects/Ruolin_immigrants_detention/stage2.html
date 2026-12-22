@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ruolin Kang">
+
+<title>Stage 2 – SDS316 - Fall 2026</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2ec721191f9b48d08d9b58fbcc6ca4b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">SDS316 - Fall 2026</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../syllabus.html"> <i class="bi bi-file-earmark" role="img">
+</i> 
+<span class="menu-text">Syllabus</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../assignments.html"> <i class="bi bi-list-task" role="img">
+</i> 
+<span class="menu-text">Assignments</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../lectures.html"> <i class="bi bi-chat" role="img">
+</i> 
+<span class="menu-text">Lectures</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../schedule.html"> <i class="bi bi-calendar-minus" role="img">
+</i> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> <i class="bi bi-rocket-takeoff" role="img">
+</i> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-tools" role="img">
+</i> 
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../../datasets.html"><i class="bi bi-table" role="img">
+</i> 
+ <span class="dropdown-text">Datasets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../tech-stack.html"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="dropdown-text">Working Environment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../examples.html"><i class="bi bi-bar-chart-steps" role="img">
+</i> 
+ <span class="dropdown-text">Examples</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../class-log.html"><i class="bi bi-box-arrow-in-right" role="img">
+</i> 
+ <span class="dropdown-text">Class Log</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://docs.google.com/document/d/1PpndXanj3ffEbUn9nla2POWdhno5BHOCkrkRx4DyzTc/edit?tab=t.0#heading=h.5xdobrmir9r2"> <i class="bi bi-envelope" role="img" aria-label="Contact and Office Hours">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/drnikko/sds316"> <i class="bi bi-github" role="img" aria-label="Github">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#stage-2-exploring-the-dataset" id="toc-stage-2-exploring-the-dataset" class="nav-link active" data-scroll-target="#stage-2-exploring-the-dataset">Stage 2: Exploring the Dataset</a>
+  <ul class="collapse">
+  <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a>
+  <ul class="collapse">
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset">Dataset</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research Questions</a></li>
+  </ul></li>
+  <li><a href="#question-1-how-many-people-are-in-ice-detention" id="toc-question-1-how-many-people-are-in-ice-detention" class="nav-link" data-scroll-target="#question-1-how-many-people-are-in-ice-detention">QUESTION #1: How many people are in ICE detention?</a></li>
+  <li><a href="#question-2-how-many-of-them-have-a-criminal-conviction" id="toc-question-2-how-many-of-them-have-a-criminal-conviction" class="nav-link" data-scroll-target="#question-2-how-many-of-them-have-a-criminal-conviction">QUESTION #2: How many of them have a criminal conviction?</a></li>
+  <li><a href="#question-3-who-arrested-them-ice-or-cbp" id="toc-question-3-who-arrested-them-ice-or-cbp" class="nav-link" data-scroll-target="#question-3-who-arrested-them-ice-or-cbp">QUESTION #3: Who arrested them, ICE or CBP?</a></li>
+  <li><a href="#question-4-how-serious-are-the-convictions" id="toc-question-4-how-serious-are-the-convictions" class="nav-link" data-scroll-target="#question-4-how-serious-are-the-convictions">QUESTION #4: How serious are the convictions?</a></li>
+  <li><a href="#question-5-does-no-ice-threat-level-really-mean-no-conviction" id="toc-question-5-does-no-ice-threat-level-really-mean-no-conviction" class="nav-link" data-scroll-target="#question-5-does-no-ice-threat-level-really-mean-no-conviction">QUESTION #5: Does “No ICE Threat Level” really mean no conviction?</a></li>
+  <li><a href="#question-6-how-much-did-detention-grow-during-fy2025" id="toc-question-6-how-much-did-detention-grow-during-fy2025" class="nav-link" data-scroll-target="#question-6-how-much-did-detention-grow-during-fy2025">QUESTION #6: How much did detention grow during FY2025?</a></li>
+  <li><a href="#question-7-is-the-growth-from-ice-arrests-or-cbp-arrests" id="toc-question-7-is-the-growth-from-ice-arrests-or-cbp-arrests" class="nav-link" data-scroll-target="#question-7-is-the-growth-from-ice-arrests-or-cbp-arrests">QUESTION #7: Is the growth from ICE arrests or CBP arrests?</a></li>
+  <li><a href="#question-8-within-ice-arrests-which-group-grew-the-most" id="toc-question-8-within-ice-arrests-which-group-grew-the-most" class="nav-link" data-scroll-target="#question-8-within-ice-arrests-which-group-grew-the-most">QUESTION #8: Within ICE arrests, which group grew the most?</a></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Stage 2</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ruolin Kang </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="stage-2-exploring-the-dataset" class="level1">
+<h1>Stage 2: Exploring the Dataset</h1>
+<section id="about" class="level2">
+<h2 class="anchored" data-anchor-id="about">About</h2>
+<section id="dataset" class="level3">
+<h3 class="anchored" data-anchor-id="dataset">Dataset</h3>
+<p>The dataset is ICE’s <a href="https://www.ice.gov/detain/detention-management">FY2025 Detention Statistics</a>, published by U.S. Immigration and Customs Enforcement. It covers Fiscal Year 2025 (October 2024 – September 2025).</p>
+<p>ICE only gives it out as an Excel file (<code>FY25_detentionStats09242025.xlsx</code>) with 10 tabs. I saved the tabs I might use as CSV files (with <code>excel_to_csv.py</code>) and put them in the <code>data</code> folder:</p>
+<ul>
+<li><code>data/detention_fy25.csv</code>: the <code>Detention FY25</code> tab</li>
+<li><code>data/facilities_fy25.csv</code>: the <code>Facilities FY25</code> tab</li>
+<li><code>data/footnotes.csv</code>: definitions</li>
+<li><code>data/monthly_bond_statistics.csv</code> and <code>data/atd_fy25.csv</code>: not used yet</li>
+</ul>
+</section>
+<section id="research-questions" class="level3">
+<h3 class="anchored" data-anchor-id="research-questions">Research Questions</h3>
+<p>With this data set, I’m curious to see who is actually in ICE detention. Detention is often described as a way to hold people who are “a danger to public safety”, and I wanted to see whether the numbers support that. This dataset only has summary tables, not records for each person. So far, my research questions are: what does ICE’s detained population look like, and how did it change during FY2025? I plan to make it more specific once I see what the data can and can’t answer.</p>
+<div id="e25b8b72" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyprojroot <span class="im">import</span> here </span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the data using here() with the path from the project root</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>file_path <span class="op">=</span> here(<span class="st">"projects/Ruolin_immigrants_detention/data/detention_fy25.csv"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>detention <span class="op">=</span> pd.read_csv(file_path, sep<span class="op">=</span><span class="st">','</span>, header<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>detention.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">0</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+<th data-quarto-table-cell-role="th">5</th>
+<th data-quarto-table-cell-role="th">6</th>
+<th data-quarto-table-cell-role="th">7</th>
+<th data-quarto-table-cell-role="th">8</th>
+<th data-quarto-table-cell-role="th">9</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">12</th>
+<th data-quarto-table-cell-role="th">13</th>
+<th data-quarto-table-cell-role="th">14</th>
+<th data-quarto-table-cell-role="th">15</th>
+<th data-quarto-table-cell-role="th">16</th>
+<th data-quarto-table-cell-role="th">17</th>
+<th data-quarto-table-cell-role="th">18</th>
+<th data-quarto-table-cell-role="th">19</th>
+<th data-quarto-table-cell-role="th">20</th>
+<th data-quarto-table-cell-role="th">21</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>U.S. Immigration and Customs Enforcement</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>These statistics are made available to the pub...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ICE DETENTION DATA, FY2025</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>ICE Currently Detained by Processing Dispositi...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>Average Time from USCIS Fear Decision Service ...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>Aliens with USCIS-Established Fear Decisions i...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Processing Disposition</td>
+<td>FSC</td>
+<td>Adult</td>
+<td>Total</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>ICE Release Fiscal Year</td>
+<td>NaN</td>
+<td>FSC</td>
+<td>Adult</td>
+<td>...</td>
+<td>NaN</td>
+<td>Detention Facility Type</td>
+<td>NaN</td>
+<td>Total Detained</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Total</td>
+<td>555</td>
+<td>59207</td>
+<td>59762</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>FY2025</td>
+<td>NaN</td>
+<td>0</td>
+<td>82.0788666263772</td>
+<td>...</td>
+<td>NaN</td>
+<td>Total</td>
+<td>NaN</td>
+<td>4622</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>10 rows × 22 columns</p>
+</div>
+</div>
+</div>
+<div id="bd022999" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>detention.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>(201, 22)</code></pre>
+</div>
+</div>
+<p>201 rows and 22 columns</p>
+<div id="030dbf90" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the table titles all have " by " in them, like "ICE Currently Detained by ..."</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>titles <span class="op">=</span> detention[detention[<span class="dv">0</span>].<span class="bu">str</span>.contains(<span class="st">' by '</span>, na<span class="op">=</span><span class="va">False</span>)][<span class="dv">0</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(titles)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>7      ICE Currently Detained by Processing Dispositi...
+17     ICE Currently Detained by Criminality and Arre...
+26     ICE Initial Book-Ins by Facility Type and Crim...
+35     ICE Final Book Outs by Release Reason, Month a...
+42                                       Bond Set by ICE
+46                                        Bond Set by IJ
+70                                  Relief Granted by IJ
+89     ICE Average Daily Population by Arresting Agen...
+106    ICE Average Length of Stay by Arresting Agency...
+123    ICE Average Daily Population by Facility Type ...
+129    ICE Average Length of Stay by Facility Type an...
+135    ICE Average Length of Stay Adult Facility Type...
+158    ICE Currently Detained of Stateless Aliens by ...
+Name: 0, dtype: str</code></pre>
+</div>
+</div>
+<p>The tables that sound useful for my questions:</p>
+<ul>
+<li>ICE Currently Detained by Criminality and Arresting Agency</li>
+<li>ICE Average Daily Population by Arresting Agency, Month and Criminality</li>
+</ul>
+</section>
+</section>
+<section id="question-1-how-many-people-are-in-ice-detention" class="level2">
+<h2 class="anchored" data-anchor-id="question-1-how-many-people-are-in-ice-detention">QUESTION #1: How many people are in ICE detention?</h2>
+<div id="2a8c6d01" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(detention.iloc[<span class="dv">17</span>:<span class="dv">23</span>, <span class="dv">0</span>:<span class="dv">6</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                                    0      1  \
+17  ICE Currently Detained by Criminality and Arre...    NaN   
+18                                        Criminality    ICE   
+19                                              Total  46015   
+20                                 Convicted Criminal  15725   
+21                           Pending Criminal Charges  13767   
+22                         Other Immigration Violator  16523   
+
+                     2      3                    4      5  
+17                 NaN    NaN                  NaN    NaN  
+18         Percent ICE    CBP          Percent CBP  Total  
+19  0.7699708845085506  13747  0.23002911549144942  59762  
+20  0.9246192744164168   1282  0.07538072558358323  17007  
+21   0.917249650209874   1242  0.08275034979012592  15009  
+22  0.5955092625964102  11223   0.4044907374035897  27746  </code></pre>
+</div>
+</div>
+<div id="dbeab985" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>criminality <span class="op">=</span> detention.iloc[<span class="dv">19</span>:<span class="dv">23</span>, [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>]].copy()</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>criminality.columns <span class="op">=</span> [<span class="st">'Criminality'</span>, <span class="st">'ICE'</span>, <span class="st">'CBP'</span>, <span class="st">'Total'</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>criminality</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Criminality</th>
+<th data-quarto-table-cell-role="th">ICE</th>
+<th data-quarto-table-cell-role="th">CBP</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">19</th>
+<td>Total</td>
+<td>46015</td>
+<td>13747</td>
+<td>59762</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Convicted Criminal</td>
+<td>15725</td>
+<td>1282</td>
+<td>17007</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Pending Criminal Charges</td>
+<td>13767</td>
+<td>1242</td>
+<td>15009</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Other Immigration Violator</td>
+<td>16523</td>
+<td>11223</td>
+<td>27746</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="6c7c5db4" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>criminality.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.DataFrame'&gt;
+RangeIndex: 4 entries, 19 to 22
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   Criminality  4 non-null      str  
+ 1   ICE          4 non-null      str  
+ 2   CBP          4 non-null      str  
+ 3   Total        4 non-null      str  
+dtypes: str(4)
+memory usage: 260.0 bytes</code></pre>
+</div>
+</div>
+<p>The numbers are stored as <code>object</code>, not numbers. I think it’s because those columns also have words in other rows of the file.</p>
+<div id="d6f1b493" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>criminality[<span class="st">'ICE'</span>] <span class="op">=</span> pd.to_numeric(criminality[<span class="st">'ICE'</span>])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>criminality[<span class="st">'CBP'</span>] <span class="op">=</span> pd.to_numeric(criminality[<span class="st">'CBP'</span>])</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>criminality[<span class="st">'Total'</span>] <span class="op">=</span> pd.to_numeric(criminality[<span class="st">'Total'</span>])</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>total_detained <span class="op">=</span> criminality.iloc[<span class="dv">0</span>][<span class="st">'Total'</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total people detained: "</span>, total_detained)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Total people detained:  59762</code></pre>
+</div>
+</div>
+<p>There are 59,762 people in ICE detention. In the footnotes, I found that this is a count from one day (September 21, 2025).</p>
+</section>
+<section id="question-2-how-many-of-them-have-a-criminal-conviction" class="level2">
+<h2 class="anchored" data-anchor-id="question-2-how-many-of-them-have-a-criminal-conviction">QUESTION #2: How many of them have a criminal conviction?</h2>
+<p>The table has three categories. From <code>footnotes.csv</code>, they are based on what is in ICE’s records when the person is arrested:</p>
+<p>Convicted Criminal - has a criminal conviction Pending Criminal Charges - has criminal charges, but no conviction (yet) Other Immigration Violator - no known conviction AND no pending charges</p>
+<div id="7f08c447" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># drop the Total row so we just have the three categories</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>groups <span class="op">=</span> criminality.iloc[<span class="dv">1</span>:<span class="dv">4</span>].copy()</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># percent of all detainees</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>groups[<span class="st">'Percent'</span>] <span class="op">=</span> groups[<span class="st">'Total'</span>] <span class="op">/</span> total_detained <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(groups[[<span class="st">'Criminality'</span>, <span class="st">'Total'</span>, <span class="st">'Percent'</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Criminality  Total    Percent
+20          Convicted Criminal  17007  28.457883
+21    Pending Criminal Charges  15009  25.114621
+22  Other Immigration Violator  27746  46.427496</code></pre>
+</div>
+</div>
+<p>I orginally convicted people would be the biggest group, but the biggest group is people with no conviction and no charges (Other Immigration Violator).</p>
+<p>People with pending charges haven’t been convicted either, I want to added them to the “no conviction” group.</p>
+<div id="978b6218" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>convicted <span class="op">=</span> groups.iloc[<span class="dv">0</span>][<span class="st">'Total'</span>]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>no_conviction <span class="op">=</span> groups.iloc[<span class="dv">1</span>][<span class="st">'Total'</span>] <span class="op">+</span> groups.iloc[<span class="dv">2</span>][<span class="st">'Total'</span>]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Convicted: "</span>, convicted)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"No conviction: "</span>, no_conviction)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Percentage with no conviction: "</span>, no_conviction <span class="op">/</span> total_detained <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Convicted:  17007
+No conviction:  42755
+Percentage with no conviction:  71.54211706435527</code></pre>
+</div>
+</div>
+<p>About 71.5% had no criminal conviction. That’s about 5 out of every 7 people.</p>
+<div id="b0dd1de5" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>plt.barh([<span class="st">'Convicted'</span>, <span class="st">'No conviction'</span>], [convicted, no_conviction], color<span class="op">=</span>[<span class="st">'#257de0'</span>, <span class="st">'#f47230'</span>])</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co"># write the percent at the end of each bar</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>plt.text(convicted <span class="op">+</span> <span class="dv">300</span>, <span class="dv">0</span>, <span class="ss">f"</span><span class="sc">{</span>convicted <span class="op">/</span> total_detained <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>, va<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>plt.text(no_conviction <span class="op">+</span> <span class="dv">300</span>, <span class="dv">1</span>, <span class="ss">f"</span><span class="sc">{</span>no_conviction <span class="op">/</span> total_detained <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>, va<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis() <span class="co"># puts Convicted at the top</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'ICE detained population: convicted vs. no conviction (September 21, 2025)'</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Number of people detained'</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="dv">0</span>, <span class="dv">50000</span>) <span class="co"># leave room for the labels</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="stage2_files/figure-html/cell-11-output-1.png" width="860" height="278" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="question-3-who-arrested-them-ice-or-cbp" class="level2">
+<h2 class="anchored" data-anchor-id="question-3-who-arrested-them-ice-or-cbp">QUESTION #3: Who arrested them, ICE or CBP?</h2>
+<p>The table also has the arresting agency. ICE arrests are mostly inside the U.S., and CBP arrests are mostly at or near the border. I wondered whether the split is the same for every group.</p>
+<div id="0d71986c" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>groups[<span class="st">'Percent CBP'</span>] <span class="op">=</span> groups[<span class="st">'CBP'</span>] <span class="op">/</span> groups[<span class="st">'Total'</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(groups[[<span class="st">'Criminality'</span>, <span class="st">'ICE'</span>, <span class="st">'CBP'</span>, <span class="st">'Percent CBP'</span>]])</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Overall percent arrested by CBP: "</span>, criminality.iloc[<span class="dv">0</span>][<span class="st">'CBP'</span>] <span class="op">/</span> total_detained <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Criminality    ICE    CBP  Percent CBP
+20          Convicted Criminal  15725   1282     7.538073
+21    Pending Criminal Charges  13767   1242     8.275035
+22  Other Immigration Violator  16523  11223    40.449074
+Overall percent arrested by CBP:  23.00291154914494</code></pre>
+</div>
+</div>
+<p>There’s a difference. For people with convictions or charges, more than 90% were arrested by ICE. For <code>Other Immigration Violator</code>, about 40% were arrested by CBP. This means a big part of the no-record group were arrested from the border, not from arrests inside the country.</p>
+</section>
+<section id="question-4-how-serious-are-the-convictions" class="level2">
+<h2 class="anchored" data-anchor-id="question-4-how-serious-are-the-convictions">QUESTION #4: How serious are the convictions?</h2>
+<p>The <code>Detention FY25</code> file doesn’t say anything about how serious the crimes are, but the facilities file has columns for ICE Threat Level.</p>
+<div id="25beeb0c" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>facilities <span class="op">=</span> pd.read_csv(here(<span class="st">"projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"</span>), sep<span class="op">=</span><span class="st">','</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>facilities.head(<span class="dv">8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Unnamed: 1</th>
+<th data-quarto-table-cell-role="th">Unnamed: 2</th>
+<th data-quarto-table-cell-role="th">Unnamed: 3</th>
+<th data-quarto-table-cell-role="th">Unnamed: 4</th>
+<th data-quarto-table-cell-role="th">Unnamed: 5</th>
+<th data-quarto-table-cell-role="th">Unnamed: 6</th>
+<th data-quarto-table-cell-role="th">Unnamed: 7</th>
+<th data-quarto-table-cell-role="th">Unnamed: 8</th>
+<th data-quarto-table-cell-role="th">Unnamed: 9</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">Unnamed: 18</th>
+<th data-quarto-table-cell-role="th">Unnamed: 19</th>
+<th data-quarto-table-cell-role="th">Unnamed: 20</th>
+<th data-quarto-table-cell-role="th">Unnamed: 21</th>
+<th data-quarto-table-cell-role="th">Unnamed: 22</th>
+<th data-quarto-table-cell-role="th">Unnamed: 23</th>
+<th data-quarto-table-cell-role="th">Unnamed: 24</th>
+<th data-quarto-table-cell-role="th">Unnamed: 25</th>
+<th data-quarto-table-cell-role="th">Unnamed: 26</th>
+<th data-quarto-table-cell-role="th">Unnamed: 27</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>These statistics are made available to the pub...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>ICE FACILITIES DATA, FY25</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>ICE Enforcement and Removal Operations Data, F...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>This list is limited to facilities that have a...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>Facility Average Length of Stay</td>
+<td>FY25 ADP: Detainee Classification Level</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>FY25 ADP: Mandatory</td>
+<td>Contract Facility Inspections Information</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Data Source: ICE Integrated Decision Support (...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Name</td>
+<td>Address</td>
+<td>City</td>
+<td>State</td>
+<td>Zip</td>
+<td>AOR</td>
+<td>Type Detailed</td>
+<td>Male/Female</td>
+<td>FY25 ALOS</td>
+<td>Level A</td>
+<td>...</td>
+<td>ICE Threat Level 2</td>
+<td>ICE Threat Level 3</td>
+<td>No ICE Threat Level</td>
+<td>Mandatory</td>
+<td>Guaranteed Minimum</td>
+<td>Last Inspection Type</td>
+<td>Last Inspection End Date</td>
+<td>Pending FY25 Inspection</td>
+<td>Last Inspection Standard</td>
+<td>Last Final Rating</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>ALAMANCE COUNTY DETENTION FACILITY</td>
+<td>109 SOUTH MAPLE STREET</td>
+<td>GRAHAM</td>
+<td>NC</td>
+<td>27253</td>
+<td>ATL</td>
+<td>IGSA</td>
+<td>Male</td>
+<td>2.60395738203957</td>
+<td>7.87392550143283</td>
+<td>...</td>
+<td>0.154727793696275</td>
+<td>0.120343839541547</td>
+<td>23.392550143266</td>
+<td>19.6848137535814</td>
+<td>40</td>
+<td>ODO</td>
+<td>2024-09-19 00:00:00</td>
+<td>NaN</td>
+<td>NDS 2019</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>FCI ATLANTA</td>
+<td>601 MCDONOUGH BOULEVARD, SE</td>
+<td>ATLANTA</td>
+<td>GA</td>
+<td>30315</td>
+<td>ATL</td>
+<td>BOP</td>
+<td>Female/Male</td>
+<td>17.3126861226921</td>
+<td>32.4097421203438</td>
+<td>...</td>
+<td>0.988538681948424</td>
+<td>0.805157593123209</td>
+<td>85.5300859598854</td>
+<td>60.699140401146</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>8 rows × 28 columns</p>
+</div>
+</div>
+</div>
+<p>The first rows are notes. The real column names are on row 7 of the file, so I used <code>header=6</code>.</p>
+<div id="551db9a7" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>facilities <span class="op">=</span> pd.read_csv(here(<span class="st">"projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"</span>), sep<span class="op">=</span><span class="st">','</span>, header<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Number of facilities: "</span>, <span class="bu">len</span>(facilities))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facilities.columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Number of facilities:  189
+Index(['Name', 'Address', 'City', 'State', 'Zip', 'AOR', 'Type Detailed',
+       'Male/Female', 'FY25 ALOS', 'Level A', 'Level B', 'Level C', 'Level D',
+       'Male Crim', 'Male Non-Crim', 'Female Crim', 'Female Non-Crim',
+       'ICE Threat Level 1', 'ICE Threat Level 2', 'ICE Threat Level 3',
+       'No ICE Threat Level', 'Mandatory', 'Guaranteed Minimum',
+       'Last Inspection Type', 'Last Inspection End Date',
+       'Pending FY25 Inspection', 'Last Inspection Standard',
+       'Last Final Rating'],
+      dtype='str')</code></pre>
+</div>
+</div>
+<p>189 facilities, and one row per facility. <code>footnotes.csv</code>:</p>
+<p>ICE Threat Level 1 - most severe ICE Threat Level 2 ICE Threat Level 3 - least severe No ICE Threat Level - “If a detainee has no criminal convictions”</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The numbers in this file are average daily population (ADP), which is the number of people held on an average day in FY2025. They’re a different unit from the one-day count in Questions 1–3, so I can’t compare them.</p>
+</div>
+</div>
+<div id="24f164b5" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>threat <span class="op">=</span> facilities[[<span class="st">'ICE Threat Level 1'</span>, <span class="st">'ICE Threat Level 2'</span>, <span class="st">'ICE Threat Level 3'</span>, <span class="st">'No ICE Threat Level'</span>]].<span class="bu">sum</span>()</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>threat_percent <span class="op">=</span> threat <span class="op">/</span> threat.<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(threat)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(threat_percent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ICE Threat Level 1      3144.744986
+ICE Threat Level 2      1748.805158
+ICE Threat Level 3      2383.257880
+No ICE Threat Level    40273.699140
+dtype: float64
+ICE Threat Level 1      6.613484
+ICE Threat Level 2      3.677784
+ICE Threat Level 3      5.012056
+No ICE Threat Level    84.696676
+dtype: float64</code></pre>
+</div>
+</div>
+<p>Only 6.6% are at Level 1, the most severe group.</p>
+<div id="e7846355" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>plt.pie(threat, labels<span class="op">=</span>threat.index)   <span class="co"># first try, the small slices were hard to read</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="stage2_files/figure-html/cell-16-output-1.png" width="582" height="389" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="f17f5fd9" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="op">=</span> threat_percent[<span class="st">'ICE Threat Level 1'</span>]</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="op">=</span> threat_percent[<span class="st">'ICE Threat Level 2'</span>]</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>p3 <span class="op">=</span> threat_percent[<span class="st">'ICE Threat Level 3'</span>]</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="co"># when rounded each one by itself I got 7 + 4 + 5 + 85 = 101 squares,</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="co"># so I round the running total</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>n1 <span class="op">=</span> <span class="bu">round</span>(p1)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>n2 <span class="op">=</span> <span class="bu">round</span>(p1 <span class="op">+</span> p2) <span class="op">-</span> n1</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>n3 <span class="op">=</span> <span class="bu">round</span>(p1 <span class="op">+</span> p2 <span class="op">+</span> p3) <span class="op">-</span> n1 <span class="op">-</span> n2</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>n_none <span class="op">=</span> <span class="dv">100</span> <span class="op">-</span> n1 <span class="op">-</span> n2 <span class="op">-</span> n3</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Squares:"</span>, n1, n2, n3, n_none)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co"># one color per square</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>square_colors <span class="op">=</span> [<span class="st">'#0f4a96'</span>] <span class="op">*</span> n1 <span class="op">+</span> [<span class="st">'#2370cd'</span>] <span class="op">*</span> n2 <span class="op">+</span> [<span class="st">'#84b9f3'</span>] <span class="op">*</span> n3 <span class="op">+</span> [<span class="st">'#b5b5b5'</span>] <span class="op">*</span> n_none</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a><span class="co"># x and y position of each square in a 10 x 10 grid</span></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [i <span class="op">%</span> <span class="dv">10</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>)]</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="dv">9</span> <span class="op">-</span> i <span class="op">//</span> <span class="dv">10</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>)]</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>plt.scatter(x, y, c<span class="op">=</span>square_colors, marker<span class="op">=</span><span class="st">'s'</span>, s<span class="op">=</span><span class="dv">600</span>)</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>plt.scatter([], [], color<span class="op">=</span><span class="st">'#0f4a96'</span>, marker<span class="op">=</span><span class="st">'s'</span>, label<span class="op">=</span><span class="ss">f'ICE Threat Level 1 (</span><span class="sc">{</span>p1<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>plt.scatter([], [], color<span class="op">=</span><span class="st">'#2370cd'</span>, marker<span class="op">=</span><span class="st">'s'</span>, label<span class="op">=</span><span class="ss">f'ICE Threat Level 2 (</span><span class="sc">{</span>p2<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>plt.scatter([], [], color<span class="op">=</span><span class="st">'#84b9f3'</span>, marker<span class="op">=</span><span class="st">'s'</span>, label<span class="op">=</span><span class="ss">f'ICE Threat Level 3 (</span><span class="sc">{</span>p3<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>plt.scatter([], [], color<span class="op">=</span><span class="st">'#b5b5b5'</span>, marker<span class="op">=</span><span class="st">'s'</span>, label<span class="op">=</span><span class="ss">f'No ICE Threat Level (</span><span class="sc">{</span><span class="dv">100</span> <span class="op">-</span> p1 <span class="op">-</span> p2 <span class="op">-</span> p3<span class="sc">:.1f}</span><span class="ss">%)'</span>)</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">'upper center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="dv">0</span>), ncol<span class="op">=</span><span class="dv">2</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'All detainees by ICE Threat Level (each square ≈ 1</span><span class="sc">% o</span><span class="st">f FY2025 ADP)'</span>)</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'equal'</span>)</span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'off'</span>)</span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Squares: 7 3 5 85</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="stage2_files/figure-html/cell-17-output-2.png" width="758" height="565" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At first I was wanting to make a pie chart, but Level 2 and 3 are close in percentage and it’s hard to tell the difference by looking at the chart. So I made a “waffle chart” (100 squares, where each square is about 1%.) Matplotlib doesn’t have a waffle chart, so I drew 100 square markers with <code>plt.scatter</code>.</p>
+</div>
+</div>
+</section>
+<section id="question-5-does-no-ice-threat-level-really-mean-no-conviction" class="level2">
+<h2 class="anchored" data-anchor-id="question-5-does-no-ice-threat-level-really-mean-no-conviction">QUESTION #5: Does “No ICE Threat Level” really mean no conviction?</h2>
+<p>The footnote says “No ICE Threat Level” is for people with no convictions. But the facilities file also has <code>Male Crim</code> and <code>Female Crim</code> columns, which count people with convictions. If the footnote is right, I assume Male Crim + Female Crim should be about the same as Level 1 + 2 + 3.</p>
+<div id="d05ef02c" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>crim_total <span class="op">=</span> facilities[<span class="st">'Male Crim'</span>].<span class="bu">sum</span>() <span class="op">+</span> facilities[<span class="st">'Female Crim'</span>].<span class="bu">sum</span>()</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>leveled <span class="op">=</span> threat[<span class="st">'ICE Threat Level 1'</span>] <span class="op">+</span> threat[<span class="st">'ICE Threat Level 2'</span>] <span class="op">+</span> threat[<span class="st">'ICE Threat Level 3'</span>]</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"People with a conviction: "</span>, crim_total)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"People with a threat level 1-3: "</span>, leveled)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Convicted but no threat level: "</span>, crim_total <span class="op">-</span> leveled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>People with a conviction:  14160.297994269371
+People with a threat level 1-3:  7276.808022922636
+Convicted but no threat level:  6883.489971346735</code></pre>
+</div>
+</div>
+<p>The two don’t match. About 14,160 people have a conviction, but only about 7,277 have a threat level. So about 6,883 convicted people never got a threat level, but they are counted in “No ICE Threat Level”. I can’t find out why from this dataset, but I will be adding it to my limitations.</p>
+<p>What would it look like if I only look at people with a conviction.</p>
+<div id="7867e718" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>no_level <span class="op">=</span> crim_total <span class="op">-</span> leveled</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>level_names <span class="op">=</span> [<span class="st">'ICE Threat Level 1'</span>, <span class="st">'ICE Threat Level 2'</span>, <span class="st">'ICE Threat Level 3'</span>, <span class="st">'No threat level assigned'</span>]</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>level_values <span class="op">=</span> [threat[<span class="st">'ICE Threat Level 1'</span>], threat[<span class="st">'ICE Threat Level 2'</span>], threat[<span class="st">'ICE Threat Level 3'</span>], no_level]</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(level_names[i], <span class="st">": "</span>, level_values[i] <span class="op">/</span> crim_total <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ICE Threat Level 1 :  22.208183662137753
+ICE Threat Level 2 :  12.350059005120212
+ICE Threat Level 3 :  16.83056303349451
+No threat level assigned :  48.61119429924753</code></pre>
+</div>
+</div>
+<p>Only about 22% of convicted detainees are Level 1, and almost half (49%) don’t have a level.</p>
+<div id="242f099e" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">4</span>))</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>plt.barh(level_names, level_values, color<span class="op">=</span>[<span class="st">'#0f4a96'</span>, <span class="st">'#2370cd'</span>, <span class="st">'#84b9f3'</span>, <span class="st">'#b5b5b5'</span>])</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>):</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    plt.text(level_values[i] <span class="op">+</span> <span class="dv">80</span>, i, <span class="ss">f"</span><span class="sc">{</span>level_values[i] <span class="op">/</span> crim_total <span class="op">*</span> <span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>, va<span class="op">=</span><span class="st">'center'</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>plt.gca().invert_yaxis()</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Convicted detainees by ICE Threat Level (FY2025 ADP)'</span>)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Average daily population (FY2025)'</span>)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="dv">0</span>, <span class="dv">7800</span>)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="stage2_files/figure-html/cell-20-output-1.png" width="863" height="374" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="question-6-how-much-did-detention-grow-during-fy2025" class="level2">
+<h2 class="anchored" data-anchor-id="question-6-how-much-did-detention-grow-during-fy2025">QUESTION #6: How much did detention grow during FY2025?</h2>
+<div id="321ce5c0" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(detention.iloc[<span class="dv">89</span>:<span class="dv">103</span>, <span class="dv">0</span>:<span class="dv">13</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                                                    0                 1   \
+89   ICE Average Daily Population by Arresting Agen...               NaN   
+90                                              Agency               Oct   
+91                                         CBP Average  24426.5806451613   
+92                                  Convicted Criminal  1419.90322580645   
+93                            Pending Criminal Charges  782.290322580645   
+94                          Other Immigration Violator  22224.3870967742   
+95                                       ICE Average    14285.1935483871   
+96                                  Convicted Criminal  9288.09677419355   
+97                            Pending Criminal Charges              4132   
+98                          Other Immigration Violator  865.096774193548   
+99                                            Average   38711.7741935484   
+100                                 Convicted Criminal             10708   
+101                           Pending Criminal Charges  4914.29032258064   
+102                         Other Immigration Violator  23089.4838709677   
+
+                   2                 3                 4                 5   \
+89                NaN               NaN               NaN               NaN   
+90                Nov               Dec               Jan               Feb   
+91   24395.1333333333  24341.9032258065  24666.7741935484  21535.7857142857   
+92               1431  1400.74193548387              1493  1364.07142857143   
+93   777.633333333333  759.548387096774  750.225806451613             709.5   
+94            22186.5  22181.6129032258  22423.5483870968  19462.2142857143   
+95   14594.8333333333  14792.8064516129  15535.8064516129  21575.9642857143   
+96             9438.7  9503.45161290323  9772.93548387097  11599.7142857143   
+97   4290.33333333333  4420.16129032258  4721.61290322581           6811.25   
+98              865.8  869.193548387097  1041.25806451613              3165   
+99   38989.9666666667  39134.7096774194  40202.5806451613          43111.75   
+100           10869.7  10904.1935483871   11265.935483871  12963.7857142857   
+101  5067.96666666667  5179.70967741936  5471.83870967742           7520.75   
+102           23052.3  23050.8064516129  23464.8064516129  22627.2142857143   
+
+                   6                 7                 8                 9   \
+89                NaN               NaN               NaN               NaN   
+90                Mar               Apr               May               Jun   
+91   19887.1935483871  18785.1666666667  17532.4193548387           16477.6   
+92   1331.70967741935            1546.3  1480.22580645161  1463.86666666667   
+93                770  874.833333333333  1039.87096774194  1007.23333333333   
+94   17785.4838709677  16364.0333333333  15012.3225806452           14006.5   
+95   27783.2903225806           30713.6   32781.064516129             40915   
+96   13547.9677419355  14394.1666666667  14637.9677419355  15719.1666666667   
+97   9381.45161290323  11008.2333333333  12080.4516129032  13377.2666666667   
+98   4853.87096774194            5311.2  6062.64516129032  11818.5666666667   
+99   47670.4838709677  49498.7666666667  50313.4838709677           57392.6   
+100  14879.6774193548  15940.4666666667  16118.1935483871  17183.0333333333   
+101  10151.4516129032  11883.0666666667  13120.3225806452           14384.5   
+102  22639.3548387097  21675.2333333333  21074.9677419355  25825.0666666667   
+
+                   10                11        12  
+89                NaN               NaN       NaN  
+90                Jul               Aug       Sep  
+91   14869.9677419355  14031.4516129032   13396.4  
+92   1286.35483870968  1348.03225806452   1193.75  
+93   827.451612903226  934.935483870968    959.25  
+94   12756.1612903226  11748.4838709677   11243.4  
+95   43446.8387096774  46898.5483870968  46920.95  
+96   16116.2580645161  17039.5806451613   16338.3  
+97   13492.3870967742  14369.2580645161   14331.8  
+98   13838.1935483871  15489.7096774194  16250.85  
+99   58316.8064516129             60930  60317.35  
+100  17402.6129032258  18387.6129032258  17532.05  
+101  14319.8387096774  15304.1935483871  15291.05  
+102  26594.3548387097  27238.1935483871  27494.25  </code></pre>
+</div>
+</div>
+<p>The rows don’t have clear names, so I re-named them.</p>
+<div id="c2754d86" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> [<span class="st">'Oct'</span>, <span class="st">'Nov'</span>, <span class="st">'Dec'</span>, <span class="st">'Jan'</span>, <span class="st">'Feb'</span>, <span class="st">'Mar'</span>, <span class="st">'Apr'</span>, <span class="st">'May'</span>, <span class="st">'Jun'</span>, <span class="st">'Jul'</span>, <span class="st">'Aug'</span>, <span class="st">'Sep'</span>]</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> detention.iloc[<span class="dv">91</span>:<span class="dv">103</span>, <span class="dv">1</span>:<span class="dv">13</span>].copy()</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>monthly.columns <span class="op">=</span> months</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>monthly.index <span class="op">=</span> [<span class="st">'CBP Total'</span>, <span class="st">'CBP Convicted'</span>, <span class="st">'CBP Pending'</span>, <span class="st">'CBP Other'</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">'ICE Total'</span>, <span class="st">'ICE Convicted'</span>, <span class="st">'ICE Pending'</span>, <span class="st">'ICE Other'</span>,</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">'All Total'</span>, <span class="st">'All Convicted'</span>, <span class="st">'All Pending'</span>, <span class="st">'All Other'</span>]</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> monthly.astype(<span class="bu">float</span>) <span class="co"># text again, change it to numeric</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>monthly.<span class="bu">round</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Oct</th>
+<th data-quarto-table-cell-role="th">Nov</th>
+<th data-quarto-table-cell-role="th">Dec</th>
+<th data-quarto-table-cell-role="th">Jan</th>
+<th data-quarto-table-cell-role="th">Feb</th>
+<th data-quarto-table-cell-role="th">Mar</th>
+<th data-quarto-table-cell-role="th">Apr</th>
+<th data-quarto-table-cell-role="th">May</th>
+<th data-quarto-table-cell-role="th">Jun</th>
+<th data-quarto-table-cell-role="th">Jul</th>
+<th data-quarto-table-cell-role="th">Aug</th>
+<th data-quarto-table-cell-role="th">Sep</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CBP Total</th>
+<td>24427.0</td>
+<td>24395.0</td>
+<td>24342.0</td>
+<td>24667.0</td>
+<td>21536.0</td>
+<td>19887.0</td>
+<td>18785.0</td>
+<td>17532.0</td>
+<td>16478.0</td>
+<td>14870.0</td>
+<td>14031.0</td>
+<td>13396.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CBP Convicted</th>
+<td>1420.0</td>
+<td>1431.0</td>
+<td>1401.0</td>
+<td>1493.0</td>
+<td>1364.0</td>
+<td>1332.0</td>
+<td>1546.0</td>
+<td>1480.0</td>
+<td>1464.0</td>
+<td>1286.0</td>
+<td>1348.0</td>
+<td>1194.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CBP Pending</th>
+<td>782.0</td>
+<td>778.0</td>
+<td>760.0</td>
+<td>750.0</td>
+<td>710.0</td>
+<td>770.0</td>
+<td>875.0</td>
+<td>1040.0</td>
+<td>1007.0</td>
+<td>827.0</td>
+<td>935.0</td>
+<td>959.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CBP Other</th>
+<td>22224.0</td>
+<td>22186.0</td>
+<td>22182.0</td>
+<td>22424.0</td>
+<td>19462.0</td>
+<td>17785.0</td>
+<td>16364.0</td>
+<td>15012.0</td>
+<td>14006.0</td>
+<td>12756.0</td>
+<td>11748.0</td>
+<td>11243.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ICE Total</th>
+<td>14285.0</td>
+<td>14595.0</td>
+<td>14793.0</td>
+<td>15536.0</td>
+<td>21576.0</td>
+<td>27783.0</td>
+<td>30714.0</td>
+<td>32781.0</td>
+<td>40915.0</td>
+<td>43447.0</td>
+<td>46899.0</td>
+<td>46921.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ICE Convicted</th>
+<td>9288.0</td>
+<td>9439.0</td>
+<td>9503.0</td>
+<td>9773.0</td>
+<td>11600.0</td>
+<td>13548.0</td>
+<td>14394.0</td>
+<td>14638.0</td>
+<td>15719.0</td>
+<td>16116.0</td>
+<td>17040.0</td>
+<td>16338.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ICE Pending</th>
+<td>4132.0</td>
+<td>4290.0</td>
+<td>4420.0</td>
+<td>4722.0</td>
+<td>6811.0</td>
+<td>9381.0</td>
+<td>11008.0</td>
+<td>12080.0</td>
+<td>13377.0</td>
+<td>13492.0</td>
+<td>14369.0</td>
+<td>14332.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ICE Other</th>
+<td>865.0</td>
+<td>866.0</td>
+<td>869.0</td>
+<td>1041.0</td>
+<td>3165.0</td>
+<td>4854.0</td>
+<td>5311.0</td>
+<td>6063.0</td>
+<td>11819.0</td>
+<td>13838.0</td>
+<td>15490.0</td>
+<td>16251.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">All Total</th>
+<td>38712.0</td>
+<td>38990.0</td>
+<td>39135.0</td>
+<td>40203.0</td>
+<td>43112.0</td>
+<td>47670.0</td>
+<td>49499.0</td>
+<td>50313.0</td>
+<td>57393.0</td>
+<td>58317.0</td>
+<td>60930.0</td>
+<td>60317.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All Convicted</th>
+<td>10708.0</td>
+<td>10870.0</td>
+<td>10904.0</td>
+<td>11266.0</td>
+<td>12964.0</td>
+<td>14880.0</td>
+<td>15940.0</td>
+<td>16118.0</td>
+<td>17183.0</td>
+<td>17403.0</td>
+<td>18388.0</td>
+<td>17532.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">All Pending</th>
+<td>4914.0</td>
+<td>5068.0</td>
+<td>5180.0</td>
+<td>5472.0</td>
+<td>7521.0</td>
+<td>10151.0</td>
+<td>11883.0</td>
+<td>13120.0</td>
+<td>14384.0</td>
+<td>14320.0</td>
+<td>15304.0</td>
+<td>15291.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All Other</th>
+<td>23089.0</td>
+<td>23052.0</td>
+<td>23051.0</td>
+<td>23465.0</td>
+<td>22627.0</td>
+<td>22639.0</td>
+<td>21675.0</td>
+<td>21075.0</td>
+<td>25825.0</td>
+<td>26594.0</td>
+<td>27238.0</td>
+<td>27494.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>It stays around 39,000–40,000 until January, goes up from February to May, and then jumps by about 7,000 between May and June.</p>
+<p>The footnotes say the data only go through September 20, 2025, so September isn’t a full month. I compared October with August instead.</p>
+<div id="42ddc394" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>oct_total <span class="op">=</span> monthly.loc[<span class="st">'All Total'</span>, <span class="st">'Oct'</span>]</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>aug_total <span class="op">=</span> monthly.loc[<span class="st">'All Total'</span>, <span class="st">'Aug'</span>]</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"October 2024: "</span>, oct_total)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"August 2025: "</span>, aug_total)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Percent increase: "</span>, (aug_total <span class="op">-</span> oct_total) <span class="op">/</span> oct_total <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>October 2024:  38711.7741935484
+August 2025:  60930.0
+Percent increase:  57.39397449304824</code></pre>
+</div>
+</div>
+<p>Detention grew by 57% in less than a year.</p>
+</section>
+<section id="question-7-is-the-growth-from-ice-arrests-or-cbp-arrests" class="level2">
+<h2 class="anchored" data-anchor-id="question-7-is-the-growth-from-ice-arrests-or-cbp-arrests">QUESTION #7: Is the growth from ICE arrests or CBP arrests?</h2>
+<p>In Question 3, CBP arrests were a big part of the no-record group. So which agency is the growth coming from?</p>
+<div id="197681d3" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"ICE  October: "</span>, monthly.loc[<span class="st">'ICE Total'</span>, <span class="st">'Oct'</span>], <span class="st">" August: "</span>, monthly.loc[<span class="st">'ICE Total'</span>, <span class="st">'Aug'</span>])</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CBP  October: "</span>, monthly.loc[<span class="st">'CBP Total'</span>, <span class="st">'Oct'</span>], <span class="st">" August: "</span>, monthly.loc[<span class="st">'CBP Total'</span>, <span class="st">'Aug'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ICE  October:  14285.1935483871  August:  46898.5483870968
+CBP  October:  24426.5806451613  August:  14031.4516129032</code></pre>
+</div>
+</div>
+<p>They go in opposite directions. ICE arrests more than tripled, while CBP arrests went down. So the growth came from arrests inside the country, not from the border.</p>
+</section>
+<section id="question-8-within-ice-arrests-which-group-grew-the-most" class="level2">
+<h2 class="anchored" data-anchor-id="question-8-within-ice-arrests-which-group-grew-the-most">QUESTION #8: Within ICE arrests, which group grew the most?</h2>
+<div id="ceecea3d" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> group <span class="kw">in</span> [<span class="st">'ICE Convicted'</span>, <span class="st">'ICE Pending'</span>, <span class="st">'ICE Other'</span>]:</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> monthly.loc[group, <span class="st">'Oct'</span>]</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> monthly.loc[group, <span class="st">'Aug'</span>]</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(group, <span class="st">": "</span>, <span class="bu">round</span>(start), <span class="st">"-&gt;"</span>, <span class="bu">round</span>(end), <span class="st">" = "</span>, <span class="bu">round</span>(end <span class="op">/</span> start, <span class="dv">1</span>), <span class="st">"times bigger"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ICE Convicted :  9288 -&gt; 17040  =  1.8 times bigger
+ICE Pending :  4132 -&gt; 14369  =  3.5 times bigger
+ICE Other :  865 -&gt; 15490  =  17.9 times bigger</code></pre>
+</div>
+</div>
+<p><code>ICE Other</code> (no conviction, no charges) grew almost 18 times, while convicted people didn’t even double.</p>
+<p>What share of ICE detainees had no conviction (pending + other) in October and in August?</p>
+<div id="8e556b69" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> month <span class="kw">in</span> [<span class="st">'Oct'</span>, <span class="st">'Aug'</span>]:</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    no_conv <span class="op">=</span> monthly.loc[<span class="st">'ICE Pending'</span>, month] <span class="op">+</span> monthly.loc[<span class="st">'ICE Other'</span>, month]</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(month, <span class="st">": "</span>, no_conv <span class="op">/</span> monthly.loc[<span class="st">'ICE Total'</span>, month] <span class="op">*</span> <span class="dv">100</span>, <span class="st">"% with no conviction"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Oct :  34.9809525314955 % with no conviction
+Aug :  63.667146998841005 % with no conviction</code></pre>
+</div>
+</div>
+<p>It flipped. In October, most ICE detainees had a conviction. By August, most didn’t.</p>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next</h2>
+<ul>
+<li>Find out what happened between May and June 2025, when the no-conviction group almost doubled in one month.</li>
+<li>Look at the <code>ICE Final Book Outs by Release Reason</code> table (row 35) to see what happens to people after detention: are they removed, released, or paroled?</li>
+<li>Look into why about 6,883 convicted people have no threat level.</li>
+<li>Need to test if there’s significance between the differences.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/drnikko\.github\.io\/sds316\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
