@@ -1,18 +1,196 @@
 ---
-title: "Influence of Race on Domestic Violence Arrests and Convictions"
+title: "Racial Discrimination in Domestic Violence Prosecution in NYC"
 author:
 - "Catherine Xu"
-date: 2026-10-22
+date: 2026-12-9
 description: "Examining the relationship between race and involvement with thejustice system for domestic violence crimes."
 categories: [Legal Background, Data Sources, Role of Race, Arrests vs. Convictions, Discussion] # These are some of the categories you might use
 image: "images/gavel.jpg" # Required thumbnail for grid view - CHANGE THIS (this file does not exist )
 ---
 
 
-## Project Overview
+## Introduction
 
-My research question will address the issue of whether or not race plays a role in the rate of domestic violence-related arrests and the length and/or severity of charges, and if so in what ways/to what extent is it indicative of a broader pattern of racial discrimination within US criminal courts and legal decision-making? I will provide background for my topic by identifying the legal frameworks surrounding what constitutes domestic violence in criminal law, and then I will try to find relevant demographic data for arrests and convictions in domestic violence crimes to identify what role race may play in justice decisions for these crimes and in what specific ways this bias manifests. I will also be extending my analysis to examine whether or not sex and socioeconomic status (as measured by poverty/unemployment) serve as confounding factors or otherwise moderate the role of racial bias in the prosecution of domestic violence.
+This research project will address the role race plays, if any, in the rate of domestic violence offense reports made to the NYPD across all boroughs of NYC, and if so in what ways/to what extent is it indicative of a broader pattern of racial discrimination within US criminal justice and the use of police discretion? Although several prior studies have not obtained evidence of differential treatment in domestic violence arrests [@shernock2012], 
 
+## Pie chart for EDA
+```{python}
+import pandas as pd
+from pyprojroot import here
+
+
+file_path = here("projects/catherine project revamp//dataset/GBVdata.csv")
+df = pd.read_csv(file_path)
+
+count_borough = df["Borough Name"].value_counts()
+
+# Set Seaborn styling and choose a color palette
+sns.set_theme(style="whitegrid")
+colors = sns.color_palette("pastel")[0:5] # Using the first two colors of the pastel palette
+
+data = [count_borough] 
+labels = ['Bronx', 'Manhattan', 'Brooklyn', 'Queens', 'Staten Island']
+
+# Define data for the pie chart
+# Generate the plot
+plt.figure(figsize=(7, 7))
+plt.pie(df, labels=labels, colors=colors, autopct='%.2f%%', startangle=140, explode=[0.1, 0])
+plt.title("Borough Breakdown")
+
+# Equal aspect ratio ensures the pie is drawn as a perfect circle
+plt.axis('equal') 
+plt.show()
+```
+
+
+### Heatmap...
+
+```{python}
+#| echo: false
+#| fig-cap: "Method of Execution as a Percentage of Total by Race"
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1. Create a contingency table and normalize it by row ('index')
+# This turns raw counts into percentages within each racial group
+victim_proportions = (pd.crosstab(df["Victim Race"], df["Victim Sex"], normalize="all") * 100)
+
+
+suspect_proportions = (pd.crosstab(df["Suspect Race"], df["Suspect Sex"], normalize="all") * 100)
+
+# side-by-side heatmaps
+fig, axes = plt.subplots(1, 2, figsize = (14, 6))
+
+# 2. Plot the Heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    victim_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Blues",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Victim Demographics", pad=15)
+plt.ylabel("Victim Race")
+plt.xlabel("victim_proportions Sex")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    suspect_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Reds",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Suspect Demographics", pad=15)
+plt.ylabel("Suspect Race")
+plt.xlabel("Suspect Sex")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+```
+
+
+```{python}
+#| echo: false
+#| fig-cap: "Method of Execution as a Percentage of Total by Race"
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1. Create a contingency table and normalize it by row ('index')
+# This turns raw counts into percentages within each racial group
+borough_proportions = (pd.crosstab(df["Suspect Race"], df["Borough Name"], normalize="all") * 100)
+
+
+# 2. Plot the Heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    borough_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Blues",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Suspect Borough Locations", pad=15)
+plt.ylabel("Suspect Race")
+plt.xlabel("Borough Name")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+
+```
+
+```{python}
+borough_counts = df["Borough Name"].value_counts()
+
+print(borough_counts)
+```
+
+
+```{python}
+import geopandas as gpd
+
+borough_map = gpd.read_file("nyc_boroughs.geojson")
+
+print(borough_map.head())
+```
+
+
+```{python}
+import pandas as pd
+import statsmodels.formula.api as smf
+
+# Remove missing observations
+analysis_df = df.dropna(
+    subset=["Suspect Race", "Victim Race", "Borough Name"]
+).copy()
+
+# Multinomial logistic regression
+model = smf.mnlogit(
+    'Q("Suspect Race") ~ C(Q("Victim Race")) + C(Borough Name)',
+    data=analysis_df
+).fit()
+
+print(model.summary())
+```
+
+```{python}
+black_suspects = df[
+    df["Suspect Race"] == "Black"
+]
+
+borough_analysis = (
+    df.groupby("Borough Name")
+    .size()
+    .rename("Total Cases")
+    .to_frame()
+)
+
+borough_analysis["Black Suspect Cases"] = (
+    black_suspects.groupby("Borough Name").size()
+)
+
+borough_analysis["Black Suspect Cases"] = (
+    borough_analysis["Black Suspect Cases"].fillna(0)
+)
+
+borough_analysis["Black Suspect Percentage"] = (
+    borough_analysis["Black Suspect Cases"] /
+    borough_analysis["Total Cases"] * 100
+)
+
+print(borough_analysis.round(2))
+```
 
 ### Components
 - [Research Plan](research-plan.qmd)
