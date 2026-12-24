@@ -1,0 +1,177 @@
+---
+title: "How to Make Maps Using GeoJSON"
+description: "A review of how to work with GeoJSON files to create geographic data visualizations" # appears in the lecture notes round up
+author: "Catherine Xu"
+topics:
+- "GeoJSON "
+- "Making Maps"
+categories: ["lab"]
+format:
+  revealjs:
+    theme: [dracula, lab.scss]       
+    slide-number: true   # Displays slide numbers in the corner
+    transition: slide    # Clean slide transitions
+    controls: false       # Displays navigation controls on screen
+    highlight-style: dracula  # Matches syntax highlighting to the slide theme
+    code-line-numbers: true   # Adds line numbers to code blocks
+    code-copy: true           # Adds a 1-click "Copy" button for students
+    code-overflow: wrap       # Prevents long code lines from clipping off-screen
+    preview-links: auto       # OPENS LINKS IN AN IN-SLIDE POPUP OVERLAY!
+    scrollable: true          # Allows vertical scrolling if code output is tall
+
+---
+
+## Today's Plan
+
+-   Understanding and working with GeoJSON data
+-   Project final report due tomorrow, 12/15
+
+
+## What is GeoJSON? 
+- GIS file format built on JSON format.
+- JSON (JavaScript Object Notation): Readable, plain-text format that stores data in name-value pairs and arrays. Used to send and receive data from servers (APIs). 
+- GeoJSON: Represents geographic features/units such as counties, roads, location points (cities or addresses), etc.
+
+## GeoJSON Main Features
+- Points (addresses, specific location coordinates) 
+- Line strings (streets, highways, rivers)
+- Polygons (countries, counties or provinces, states)
+
+## JSON Example
+``` {json}
+{
+  "city": "Boston",
+  "state": "Massachusetts",
+  "population": 675647
+}
+```
+
+## GeoJSON Example
+``` {json}
+{
+  "type": "Feature",
+  "properties": {
+    "city": "Boston",
+    "population": 675647
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [-71.0589, 42.3601]
+  }
+}
+```
+
+Key differences: 
+
+- "type": "Feature" indicates geographic feature
+
+- "geometry" describes the type of geographic location/geoJSON data object
+
+- "coordinates" gives coordinates of location on map (longitude, latitude)
+
+
+## Step 1: Download GeoJSON file
+I will be using a sample GeoJSON file containing NYC borough boundaries. 
+
+You can also find and download a shapefile for your desired geographic unit or area. Shapefiles are available through several open geographic data sources such as GADM , Natural Earth, or the US Census Bureau. In my case I will just be downloading the GeoJSON file from NYC Open Data. 
+
+## Step 2: Open file in Positron 
+Save your shapefile or GeoJSON file to your project folder. Make sure you have geopandas and matplotlib installed in order to read the data and create visualizations. 
+
+```{python}
+import matplotlib.pyplot as plt # import the libraries 
+import geopandas as gpd
+from pyprojroot import here 
+
+file_path = here("lectures/shapefile-week15-catherine/nyc_boroughs.geojson")
+boroughs = gpd.read_file(file_path) # read the geojson file
+```
+
+Reading the GeoJSON file using gpd.read_file loads the geographic information into a GeoDataFrame, which is like a pandas data frame but with a 'geometry' column containing geographic boundary coordinates. 
+
+## Step 3: EDA 
+``` {python}
+# prints rows and columns (respectively) of geojson file after you load the file
+print(boroughs.head())
+print(boroughs.columns)
+```
+
+We want to find the column name used in the GeoJSON file that identifies each borough. We will need this variable to create our borough map. 
+
+## Step 4: Create a Map
+```{python}
+boroughs.plot(
+    column="boroname", # use column name for borough variable
+    categorical=True,
+    legend=True, # create a legend
+    cmap="Set2" 
+)
+
+
+plt.title("Map of New York City", fontsize=16)
+plt.axis("off")
+plt.show()
+```
+
+The following code walks through how to create a straightforward geographic visualization of NYC's boroughs. 
+
+## Creating a Chloropleth Map 
+Let's now use our GeoJSON data to create a chloropleth map. One way we can do this is by finding borough-level population data and merge this data with our GeoJSON file. 
+```{python}
+import pandas as pd
+
+file_path_population = here("lectures/shapefile-week15-catherine/nyc_population.csv")
+population_data = pd.read_csv(file_path_population)
+```  
+
+## Data Cleaning 
+Before I can merge my datasets, I need to clean my population dataset because it consists of columns for the borough-level population counts for each decade since 1950, as well as an extra row for the NYC total population, both of which I don't need for my map. So I will filter to just the columns I need from the dataset to create my chloropleth map, which are the borough names and the 2020 population counts. 
+
+```{python}
+# filter to just the columns I need to create my map
+population_2020 = population_data[["Borough", "2020"]]
+```
+
+```{python}
+# removing 'NYC Total' row 
+population_2020 = population_2020[population_2020["Borough"] != "NYC Total"]
+```
+
+I also need to use str.strip() to remove the white spaces before the borough names in my population dataset, and therefore standardize the format so that it matches with the borough name entries in my GeoJSON data.
+```{python}
+# use str.strip() to remove white spaces before borough names in population data
+population_2020["Borough"] = population_2020["Borough"].str.strip()
+```
+
+## Merging the Data
+Now that the population data is cleaned and the row names for the borough column match, we can merge it with our GeoJSON data file! 
+```{python}
+nyc = boroughs.merge(
+    population_2020,
+    left_on="boroname",
+    right_on="Borough"
+)
+```
+
+## Final Map 
+Now we get our final chloropleth map with the colors representing the population of each borough. 
+```{python}
+# convert population values from strings to integers so Staten Island is ordered correctly
+nyc["2020"] = (
+    nyc["2020"]
+    .astype(str)
+    .str.replace(",", "", regex=False)
+    .astype(int)
+)
+
+nyc.plot(
+    column="2020",
+    cmap="OrRd",
+    legend=True
+
+)
+
+plt.title("NYC Population by Borough (2020)")
+plt.axis("off")
+plt.show()
+```

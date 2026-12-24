@@ -1,0 +1,15 @@
+---
+title: "Racial Disparities and Overrepresentation in Domestic Violence Reports in NYC"
+author: 
+  - "Catherine Xu"
+date: 2026-12-15
+description: "Catherine's project links"
+categories: [Racial Discrimination, DEMOGRAPHICS]  
+image: "images/thumbnail.webp"    
+---
+
+
+### Components
+- [Research Plan](research-plan.qmd)
+- [Exploratory Data Analysis](stage2-copy.qmd)
+- [Reflection](stage2-writing-copy.qmd)

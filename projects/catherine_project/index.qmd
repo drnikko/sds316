@@ -1,0 +1,201 @@
+---
+title: "Racial Disparities and Overrepresentation in Domestic Violence Reports in NYC"
+author:
+- "Catherine Xu"
+date: 2026-12-15
+description: "Investigating demographic factors such as race, gender, and geography in relation to police response to domestic violence offenses."
+categories: [Racial Discrimination, Domestic Violence, Criminal Overrepresentation, Urban Demographics] # These are some of the categories you might use
+image: "images/gavel.jpg" # Required thumbnail for grid view - CHANGE THIS (this file does not exist )
+---
+
+
+## Introduction
+This research project will address the role race plays, if any, in the rate of domestic violence offense reports made to the NYPD across all boroughs of NYC, and analyze to what extent these report rates are indicative of a broader pattern of racial discrimination within US criminal justice and the use of police discretion. I am specifically interested in the representation and treatment of Black women in police response to domestic violence incidents. The Violence Against Women Act (VAWA) bill passed in 1993 expanded mandatory arrest provisions that enable police to make warrantless arrests, which increased the incidents of police violence in Black communities and the rate of what are termed "dual arrests," which entail cases where the police "cannot determine which person is the 'primary aggressor'", resulting in the arrest of both the perpetrator and the victim (Shinde 2021). 
+
+On top of the well-documented structural discrimination against Black people at all stages of the justice system, Black women and girls (in family domestic violence cases) are frequently and unfairly stereotyped as aggressors, even in situations where they were acting out of self-defense (Hodges 2021). According to Hirschel et al.'s Department of Justice report (2007), incidents between minority female victims and male offenders  were particularly unlikely to result in arrest, supporting Donald Black's 1976 theory that violence between minorities is viewed as "normal behavior," and thus are less likely to invoke police arrest powers. The numbers reinforce this particular form of racialized and gendered discrimination---Black women had 39% higher odds of intimate partner violence arrests compared to white women, and the disaprity is even slightly steeper for non-Black women of color at 43% (Cosse 2026). 
+
+In this project, I will be using New York City as a case study to examine the interplay of race, gender, and borough/geography and how these demographic factors moderate the rate of police response to domestic violence. I chose New York City because I believed it would be especially compelling to try answer my inquiry within the context of the most populous city in the United States, that is comprised of five unique boroughs that have distinct and at times starkly different racial/ethnic compositions and socioeconomic conditions (U.S. Census Bureau 2020).  
+
+## About the Data 
+The main dataset I used was from NYC Open Data, which recorded information for domestic violence incidents that the NYPD responded to for calendar years 2020 and 2021. Each row of the data is a domestic violence incident report (DIR), which is a form the police complete every time they respond to an incident, regardless of whether or not it resulted in an arrest. These reports are filed for any domestic violence offense, including felony assault, felony rape, or another act of domestic violence that does not fall under assault or rape. These incidents are recorded in the data simply as DIRs. 
+
+Each observation records demographic and location information for the incident, including the borough where it occurred, the victim's race, victim's sex, suspect's race, suspect's sex, victim's age, suspect's age. The categorical and binary indicator variables in this dataset included whether or not the suspect and victim were in an intimate partner relationship (IPV), and socioeconomic indicators, namely whether or not the precinct where the incident occurred is considered a high poverty area, has a low median income, or has a high unemployment rate. 
+
+The main variables I engaged with were the victim's race and sex, the suspect's race and sex, and the borough the incident occurred in, as well as the total population counts for each racial demographic in each borough. Most of the missing values in this dataset derive from the suspect reported age and victim reported age, as well as the economic variables that contain values of 1 if it is true that a given precinct is positive for high poverty, high unemployment rate, and/or low median income, and NULL/0 if it is not true. However, I did not do any data cleaning or wrangling for these variables, as I feel they are out of the scope of my research questions despite their relevance to structural racism. 
+
+## Exploratory Data Analysis 
+
+```{python}
+import pandas as pd 
+import seaborn as sns
+import matplotlib.pyplot as plt
+from pyprojroot import here
+
+file_path = here("projects/catherine_project/dataset/GBVdata.csv")
+df = pd.read_csv(file_path)
+```
+
+### Cleaning Missing Variables for Race and Sex
+```{python}
+#| echo: false
+#| fig-cap: "Missing Values"
+cols = ["Suspect Race", "Victim Race", "Suspect Sex", "Victim Sex"]   
+
+is_missing = df[cols].isna() | df[cols].isin(["Missing", "UNKNWN"])   
+
+missing_table = pd.DataFrame({
+    "Missing or unknown": is_missing.sum(),
+    "Percent": (is_missing.mean() * 100).round(1),
+})
+missing_table
+```
+
+This table shows the counts and proportion of missing values for suspect/victim race and suspect/victim sex. I will not be dropping these rows so that rows with missing race and/or sex identifiers for either the suspect or victim but a known borough location still count in my analysis of borough-level incident rates.
+
+### Counts of Suspect and Victim Race
+
+```{python}
+#| echo: false
+#| fig-cap: "Suspect and Victim Race Demographics"
+
+cols = ["Suspect Race", "Victim Race"]   
+fig, axes = plt.subplots(1, 2, figsize=(14, 10))
+
+for ax, col in zip(axes.flat, cols):
+    df[col].fillna("Missing").value_counts().plot(kind="bar", ax=ax)
+    ax.set_title(col.replace("_", " ").title())
+    ax.set_ylabel("Incidents")
+
+plt.tight_layout()
+plt.show()
+```
+
+From the bar charts showing the counts of each racial group for victims and suspects, Black victims and suspects are notably overrepresented compared to every other racial demographic. 
+
+### Borough Proportions 
+```{python}
+borough = df["Borough Name"].value_counts()      
+sns.set_theme(style="whitegrid")
+colors = sns.color_palette("pastel")[0:5]
+
+plt.figure(figsize=(7, 7))
+plt.pie(borough, labels=borough.index, autopct="%1.1f%%", startangle=90)
+plt.title("Share of Domestic Violence Incidents by Borough")
+plt.show()
+```
+
+This pie chart displays the incidents that occurred in each borough as a proportion of all incidents in the dataset. Brooklyn and the Bronx are nearly equal in terms of their share of incidents, with Staten Island having significantly smaller proportion of incidents than the other boroughs. However, I feel that this statistic seems suspect and will be confirming these suspicions with my population data. 
+
+
+
+## Results 
+
+### Result 1: Suspect and Victim Race Demographics
+```{python}
+#| echo: false
+#| fig-cap: "Suspect and Victim Race Demographics"
+
+import pandas as pd
+import seaborn as sns
+
+# 1. Create a contingency table and normalize it by row ('index')
+# This turns raw counts into percentages within each racial group
+victim_proportions = (pd.crosstab(df["Victim Race"], df["Victim Sex"], normalize="all") * 100)
+
+
+suspect_proportions = (pd.crosstab(df["Suspect Race"], df["Suspect Sex"], normalize="all") * 100)
+
+# side-by-side heatmaps
+fig, axes = plt.subplots(1, 2, figsize = (14, 6))
+
+# 2. Plot the Heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    victim_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Blues",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Victim Demographics", pad=15)
+plt.ylabel("Victim Race")
+plt.xlabel("victim_proportions Sex")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    suspect_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Reds",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Suspect Demographics", pad=15)
+plt.ylabel("Suspect Race")
+plt.xlabel("Suspect Sex")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+```
+
+In both of the heatmaps for suspect and victim demographics, Black female victims and Black male suspects are much more highly represented in domestic violence reports than any other racial group. In terms of suspect demographics, Black women are noticeably more involved as the aggressor in a domestic violence than white women (16.2% versus 9.2%), almost equal to the proportion of white male suspects (19.5%). On the other hand, the gap between Black men who are victimized versus white men who are victimized is much smaller (14.3% versus 8.7%) compared to the same gap in Black male suspects and white male suspects (36.1% versus 19.5%). While it is difficult to determine whether or not there was racial discrimination involved without a variable specifically detailing the police response (whether or not the incident resulted in an arrest), there does seem to be proportionally more incident reports involving either a Black victim or a Black suspect. 
+
+### Result 2: Suspect and Victim Borough Locations by Race
+```{python}
+#| echo: false
+#| fig-cap: "Suspect and Victim Borough Locations"
+
+# 1. Create a contingency table and normalize it by row ('index')
+# This turns raw counts into percentages within each racial group
+suspect_borough_proportions = (pd.crosstab(df["Suspect Race"], df["Borough Name"], normalize="all") * 100)
+
+victim_borough_proportions = (pd.crosstab(df["Victim Race"], df["Borough Name"], normalize="all") * 100)
+
+# side-by-side heatmaps
+fig, axes = plt.subplots(1, 2, figsize = (14, 6))
+
+# 2. Plot the Heatmap
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    suspect_borough_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Blues",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Suspect Borough Locations", pad=15)
+plt.ylabel("Suspect Race")
+plt.xlabel("Borough Name")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+
+plt.figure(figsize=(10, 6))
+sns.heatmap(
+    victim_borough_proportions, 
+    annot=True,          # Prints the exact percentage in each box
+    fmt=".1f",           # Rounds to 1 decimal place
+    cmap="Reds",        # Darker blue means a higher percentage
+    cbar_kws={'label': 'Percentage (%)'}
+)
+
+plt.title("Victim Borough Locations", pad=15)
+plt.ylabel("Victim Race")
+plt.xlabel("Borough Location")
+plt.xticks(rotation=45, ha='right')
+
+plt.show()
+```
+
+Most of the incidents reported were in Brooklyn or the Bronx, with a notable percentage gap between Black victims *and* suspects versus every other racial demographic. Specifically, the incident report rate was 18.6% for Black victims in Brooklyn and 18.7% for Black suspects in Brooklyn, and there were higher percentages of incidents involving a Black victim or suspect across *all* boroughs compared to every other borough, except white victim/suspect for Staten Island. 
+
+
+## How to Understand These Results
+Although it would have been most ideal to have population data for each broad racial demographic in each borough that was easier to aggregate (most of the data available are broken down into individual ethnicity groups), this [interactive map](https://www.citypopulation.de/en/usa/newyorkcity/) displays the proportions of each broad racial group for each borough in New York City. Comparing my results to these population counts, it does seem that the higher report rates for Black victims and suspects in the Bronx match up with the higher Black population in the Bronx. However, for a white population of 38% versus a Black population of 28% for Brooklyn, the report rates for incidents involving a Black individual seem disproportionately high compared to the report rates for incidents involving a white individual. For Staten Island, when we consider the fact that the white population is 60% compared to just 10% for the Black population, it is quite concerning that the incident rate for Black victims and suspects is nearing the incident rate for white victims. I am aware of a higher proportion of law enforcement on Staten Island, so it would be interesting to further research/investigate whether factors like qualified immunity and police officers covering up for each other factors into these rates at all.
+
+As for the sex/gender component, it seems also that Black women are disproprotionately represented among suspects that are female, with incident rates for Black women nearing that of white men and almost doubling that of white women. Considering that men/males are overwhelmingly the perpetrators of domestic violence crimes, the gap between white male suspects and Black male suspects also appears to be disproportionate. 
